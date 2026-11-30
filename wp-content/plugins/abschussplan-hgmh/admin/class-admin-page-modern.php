@@ -4357,7 +4357,7 @@ class AHGMH_Admin_Page_Modern {
                              LEFT JOIN $jm jm ON e.id = jm.jagdbezirk_id
                              LEFT JOIN $m m ON jm.meldegruppe_id = m.id
                              WHERE w.name = %s AND s.category = %s AND m.name = %s
-                             AND s.status = 'approved'",
+                             AND s.status IN ('" . implode("','", AHGMH_Database_Handler::COUNTED_STATUSES) . "')",
                             $wildart, $category, $meldegruppe
                         ));
                         $ist_values[$meldegruppe][$category] = intval($count);

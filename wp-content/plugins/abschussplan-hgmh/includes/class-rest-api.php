@@ -389,9 +389,9 @@ class AHGMH_REST_API {
         $allow_exceeding_key = 'abschuss_category_allow_exceeding_' . sanitize_key($species);
         $allow_exceeding = get_option($allow_exceeding_key, array());
 
-        // Get current counts (Bug #13b & #14: only approved submissions for public API)
+        // Get current counts (approved + verified pending, see COUNTED_STATUSES)
         $database = abschussplan_hgmh()->database;
-        $counts = $database->get_category_counts($species, '', '', true);
+        $counts = $database->get_category_counts($species);
 
         // Build response
         $categories_data = array();
