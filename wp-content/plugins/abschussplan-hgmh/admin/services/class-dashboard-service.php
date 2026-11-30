@@ -182,7 +182,7 @@ class AHGMH_Dashboard_Service {
         $count = $wpdb->get_var($wpdb->prepare(
             "SELECT COUNT(*) FROM $s s
              INNER JOIN $w w ON s.wildart_id = w.id
-             WHERE w.name = %s AND s.status = 'approved'",
+             WHERE w.name = %s AND s.status IN ('" . implode("','", AHGMH_Database_Handler::COUNTED_STATUSES) . "')",
             $species
         ));
 

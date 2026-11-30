@@ -18,6 +18,13 @@ class AHGMH_Database_Handler {
     private $table_name;
 
     /**
+     * Statuses that count towards the IST value of a limit.
+     * Approved and verified-but-not-yet-moderated submissions count;
+     * unverified public submissions (pending_email) and rejected ones do not.
+     */
+    const COUNTED_STATUSES = array( 'approved', 'pending', 'pending_approval', 'email_verified', 'verified' );
+
+    /**
      * Constructor
      */
     public function __construct() {
@@ -317,6 +324,17 @@ class AHGMH_Database_Handler {
     }
 
     /**
+     * WHERE fragment restricting a query to statuses that count towards IST values.
+     *
+     * @param string $alias Table alias of the submissions table
+     * @return string SQL snippet
+     */
+    private function counted_status_sql($alias = 's') {
+        $statuses = "'" . implode("','", self::COUNTED_STATUSES) . "'";
+        return "$alias.status IN ($statuses)";
+    }
+
+    /**
      * Shared JOIN fragment for enriched submission queries.
      *
      * @return string SQL snippet
@@ -447,7 +465,7 @@ class AHGMH_Database_Handler {
         $query = $wpdb->prepare(
             "SELECT COUNT(*) FROM $this->table_name s
              INNER JOIN $w w ON s.wildart_id = w.id
-             WHERE w.name = %s AND s.category = %s",
+             WHERE w.name = %s AND s.category = %s AND " . $this->counted_status_sql(),
             $species, $category
         );
 
@@ -547,14 +565,14 @@ class AHGMH_Database_Handler {
 
     /**
      * Get submission counts per category.
+     * Only statuses in COUNTED_STATUSES are counted.
      *
      * @param string $species      Wildart name (optional)
      * @param string $meldegruppe  Meldegruppe name (optional)
      * @param string $jagdbezirk   Eigenjagdbezirk name (optional)
-     * @param bool   $approved_only Only count approved submissions
      * @return array category => count
      */
-    public function get_category_counts($species = '', $meldegruppe = '', $jagdbezirk = '', $approved_only = false) {
+    public function get_category_counts($species = '', $meldegruppe = '', $jagdbezirk = '') {
         global $wpdb;
 
         $w  = $wpdb->prefix . 'hgmh_wildarten';
@@ -568,11 +586,7 @@ class AHGMH_Database_Handler {
                   LEFT JOIN $e e  ON s.eigenjagdbezirk_id = e.id
                   LEFT JOIN $jm jm ON e.id = jm.jagdbezirk_id
                   LEFT JOIN $m m  ON jm.meldegruppe_id = m.id
-                  WHERE s.category != ''";
-
-        if ($approved_only) {
-            $query .= " AND s.status = 'approved'";
-        }
+                  WHERE s.category != '' AND " . $this->counted_status_sql();
 
         if (!empty($species)) {
             $query .= $wpdb->prepare(" AND w.name = %s", $species);
@@ -1551,8 +1565,8 @@ class AHGMH_Database_Handler {
                 }
                 $combined_limits[$category] += $limit_value;
                 
-                // Get counts for this species/category (Bug #13b & #14: only approved submissions)
-                $category_counts = $this->get_category_counts($species, '', '', true);
+                // Get counts for this species/category (COUNTED_STATUSES: approved + verified pending)
+                $category_counts = $this->get_category_counts($species);
                 $count_value = isset($category_counts[$category]) ? (int) $category_counts[$category] : 0;
                 
                 // Accumulate counts
@@ -1624,8 +1638,8 @@ class AHGMH_Database_Handler {
             }
         }
         
-        // Bug #13b & #14: only count approved submissions for public summary
-        $counts = $this->get_category_counts($species, '', '', true);
+        // Count approved + verified pending submissions (COUNTED_STATUSES)
+        $counts = $this->get_category_counts($species);
 
         return array(
             'categories' => $categories,
@@ -1683,8 +1697,8 @@ class AHGMH_Database_Handler {
                     $combined_limits[$category] = $limit_value;
                 }
                 
-                // Get counts for this species/category/meldegruppe (Bug #13b & #14: only approved, direct filtering as jagdbezirk)
-                $category_counts = $this->get_category_counts($species, '', $meldegruppe, true);
+                // Get counts for this species/category/meldegruppe (COUNTED_STATUSES, direct filtering as jagdbezirk)
+                $category_counts = $this->get_category_counts($species, '', $meldegruppe);
                 $count_value = isset($category_counts[$category]) ? (int) $category_counts[$category] : 0;
                 
                 // Accumulate counts across species for this jagdbezirk
@@ -1752,8 +1766,8 @@ class AHGMH_Database_Handler {
         $exceeding_key = 'abschuss_category_allow_exceeding_' . sanitize_key($species);
         $allow_exceeding = get_option($exceeding_key, array());
         
-        // Get counts for specific species + meldegruppe (Bug #13b & #14: only approved, direct filtering as jagdbezirk)
-        $counts = $this->get_category_counts($species, '', $meldegruppe, true);
+        // Get counts for specific species + meldegruppe (COUNTED_STATUSES, direct filtering as jagdbezirk)
+        $counts = $this->get_category_counts($species, '', $meldegruppe);
 
         return array(
             'categories' => $categories,
@@ -2141,6 +2155,7 @@ class AHGMH_Database_Handler {
             WHERE w.name = %s
               AND s.category = %s
               AND m.name = %s
+              AND " . $this->counted_status_sql() . "
         ", sanitize_text_field($species), sanitize_text_field($category), sanitize_text_field($meldegruppe)));
     }
     
