@@ -1,0 +1,14 @@
+== [abschuss_limits species="Rotwild"] als admin
+<div class="ahgmh-limits-redirect" style="padding: 20px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; margin: 15px 0;">
+                <h4 style="margin: 0 0 15px 0; color: #2271b1;">⚙️ Limits-Verwaltung</h4>
+                <p style="margin: 0 0 15px 0;">Für die vollständige Limits-Verwaltung nutzen Sie das Admin-Panel:</p>
+                <p style="margin: 0;">
+                    <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-settings#wildart-config" class="button button-primary" style="text-decoration: none;">
+                        🔗 Zum Admin-Panel
+                    </a>
+                </p>
+            </div>
+
+== Eingereihte Plugin-Assets
+  scripts:
+  styles:

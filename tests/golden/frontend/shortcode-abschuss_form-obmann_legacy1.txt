@@ -1,0 +1,6 @@
+== [abschuss_form species="Rotwild"] als obmann_legacy1
+<div class="ahgmh-permission-denied alert alert-warning"><h4><i class="bi bi-exclamation-triangle"></i> Zugriff verweigert</h4><p>Sie sind nicht als Obmann für Rotwild eingetragen.</p></div>
+
+== Eingereihte Plugin-Assets
+  scripts:
+  styles:

@@ -1,0 +1,6 @@
+== [abschuss_admin] als moderator
+<div class="ahgmh-permission-denied alert alert-warning"><h4><i class="bi bi-exclamation-triangle"></i> Zugriff verweigert</h4><p>Nur Vorstände haben Zugriff auf die Verwaltung.</p></div>
+
+== Eingereihte Plugin-Assets
+  scripts:
+  styles:

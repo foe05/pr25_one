@@ -1,0 +1,6 @@
+== [abschuss_summary species="Rehwild Süd"] als besucher
+<div class="alert alert-warning">Sie sind nicht als Obmann für Rehwild Süd eingetragen.</div>
+
+== Eingereihte Plugin-Assets
+  scripts:
+  styles:

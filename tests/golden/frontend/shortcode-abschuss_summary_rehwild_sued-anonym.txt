@@ -1,0 +1,68 @@
+== [abschuss_summary species="Rehwild Süd"] als anonym
+
+<div class="abschuss-summary-container">
+    
+    <div class="card">
+        <div class="card-header">
+            <h3 class="mb-0">Aktuelle Abschusszahlen</h3>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Kategorie</th>
+                            <th scope="col">Abschuss (Ist)</th>
+                            <th scope="col">Abschuss (Plan)</th>
+                            <th scope="col">Frei</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                                                <tr>
+                                <td>Rehkitz</td>
+                                <td><strong>1</strong></td>
+                                <td>0</td>
+                                <td>
+                                                                            <span class="text-muted">Unbegrenzt</span>
+                                                                    </td>
+                                <td>
+                                    <span class="badge ahgmh-status-badge bg-secondary text-white">
+                                        Unbegrenzt                                    </span>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <td>Schmalreh</td>
+                                <td><strong>2</strong></td>
+                                <td>0</td>
+                                <td>
+                                                                            <span class="text-muted">Unbegrenzt</span>
+                                                                    </td>
+                                <td>
+                                    <span class="badge ahgmh-status-badge bg-secondary text-white">
+                                        Unbegrenzt                                    </span>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <td>Bock &amp; Jährling</td>
+                                <td><strong>2</strong></td>
+                                <td>0</td>
+                                <td>
+                                                                            <span class="text-muted">Unbegrenzt</span>
+                                                                    </td>
+                                <td>
+                                    <span class="badge ahgmh-status-badge bg-secondary text-white">
+                                        Unbegrenzt                                    </span>
+                                </td>
+                            </tr>
+                                            </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+== Eingereihte Plugin-Assets
+  scripts:
+  styles:

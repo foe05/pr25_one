@@ -1,0 +1,6 @@
+== [abschuss_summary species="Rotwild"] als obmann_legacy1
+<div class="alert alert-warning">Sie sind nicht als Obmann für Rotwild eingetragen.</div>
+
+== Eingereihte Plugin-Assets
+  scripts:
+  styles:

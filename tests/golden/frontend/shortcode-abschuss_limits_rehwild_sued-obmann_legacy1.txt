@@ -1,0 +1,6 @@
+== [abschuss_limits species="Rehwild Süd"] als obmann_legacy1
+<div class="ahgmh-permission-denied alert alert-warning"><h4><i class="bi bi-exclamation-triangle"></i> Zugriff verweigert</h4><p>Nur der Vorstand kann Limits für die Hegegemeinschaft verwalten.</p></div>
+
+== Eingereihte Plugin-Assets
+  scripts:
+  styles:
