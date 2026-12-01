@@ -21,7 +21,8 @@ if [ "$suite" = all ]; then suites="frontend admin ajax"; else suites="$suite"; 
 
 export HOST_UID=$(id -u) HOST_GID=$(id -g)
 C="docker compose -f compose.test.yml -p pr25-test"
-$C build php >/dev/null || exit 1
+trap '$C down >/dev/null 2>&1' EXIT
+build_out=$($C build php 2>&1) || { echo "$build_out" >&2; exit 1; }
 
 rc=0
 for s in $suites; do
@@ -34,5 +35,4 @@ for s in $suites; do
 		[ -x vendor/bin/phpunit ] || composer install --no-interaction --no-progress --quiet || exit 1
 		vendor/bin/phpunit --testsuite "$0" "$@"' "$s" "$@" || rc=1
 done
-$C down >/dev/null 2>&1
 exit $rc
