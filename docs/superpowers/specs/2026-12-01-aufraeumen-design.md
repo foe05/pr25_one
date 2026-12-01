@@ -133,9 +133,13 @@ Ausnahme: die oben unter „Gewollte Verhaltensänderungen“ genannten Teile, d
 - Übersetzbare Zeichenketten (msgids) und Text-Domain – beim Verschieben von Code Wortlaut nicht ändern.
 - Klassennamen, auf die Code außerhalb des Plugins zugreifen könnte, bleiben per `class_alias` erhalten, wenn sie
   wegfallen (z. B. `HGMH_Moderation_Service`). Builder-Entscheidung, ob ein Name das braucht.
-- Lauffähig unter PHP 7.4 bis 8.3 und WordPress 5.0+ laut Header; geprüft wird mit PHP 7.4, 8.2 und 8.3 auf
-  aktuellem WordPress 6.x (Produktivversionen unbekannt; Johannes kann sie unter Werkzeuge → Website-Zustand
-  nachsehen und nachreichen).
+- **Produktiv laufen PHP 8.4 und WordPress 7.1.5** (Angabe Johannes, 01.12.2026). Diese Kombination ist die
+  maßgebliche Testumgebung; Referenzdateien werden dort erzeugt.
+- Laut Header weiter lauffähig ab PHP 7.4 / WordPress 5.0: zusätzlich ein Testlauf mit PHP 7.4 und der neuesten
+  WordPress-Version, die PHP 7.4 noch unterstützt, sowie `php -l` aller Dateien unter 7.4. Header
+  `Tested up to` auf 7.1.
+- Deprecation-Hinweise, die unter PHP 8.4 / WordPress 7.1 auftreten, werden beim Aufräumen beseitigt, sofern sich
+  die Ausgabe dabei nicht ändert (Entscheidung Claude).
 
 ### Schritt 0 – Test- und Dev-Umgebung
 
@@ -235,7 +239,7 @@ Hauptdatei auf Konstanten, Laden und Start reduzieren. Laden weiter ohne Compose
 
 ### Schritt 8 – Abschluss
 
-- Alle Tests grün unter PHP 7.4, 8.2 und 8.3; Upgrade-Pfad-Test grün; `php -l` aller Dateien unter 7.4.
+- Alle Tests grün unter PHP 8.4 + WordPress 7.1.5 und unter PHP 7.4; Upgrade-Pfad-Test grün; `php -l` aller Dateien unter 7.4.
 - Version 26.12.0 in Header, Konstante, README, CHANGELOG; `AHGMH_DB_VERSION` unverändert `12`.
 - `.pot` neu erzeugen; msgids müssen gleich bleiben (Diff prüfen).
 - Dev-Instanz mit Beispieldaten starten, Johannes klickt sich per SSH-Tunnel durch (Formular, Tabelle mit
