@@ -1,0 +1,58 @@
+== [abschuss_summary_table species="Rotwild" meldegruppe="Nord"] als anonym
+
+<div class="abschuss-table-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Abschussmeldungen</h2>
+    </div>
+
+            <div class="table-responsive">
+            <table class="table table-striped abschuss-table">
+                <caption class="visually-hidden">Zusammenfassung der Abschussmeldungen</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Abschussdatum</th>
+                        <th scope="col">Wildart</th>
+                        <th scope="col">Abschuss</th>
+                        <th scope="col">WUS</th>
+                        <th scope="col">Meldegruppe</th>
+                        <th scope="col">Bemerkung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                            <tr>
+                            <td data-label="Abschussdatum">
+                                15.08.26                            </td>
+                            <td data-label="Wildart">Rotwild</td>
+                            <td data-label="Abschuss">Hirschkalb (AK 0)</td>
+                            <td data-label="WUS">1000112</td>
+                            <td data-label="Meldegruppe">Nord</td>
+                            <td data-label="Bemerkung">Stück im Bärengrund geborgen, Gewicht 38 kg</td>
+                        </tr>
+                                            <tr>
+                            <td data-label="Abschussdatum">
+                                09.05.26                            </td>
+                            <td data-label="Wildart">Rotwild</td>
+                            <td data-label="Abschuss">Wildkalb (AK0)</td>
+                            <td data-label="WUS">1000102</td>
+                            <td data-label="Meldegruppe">Nord</td>
+                            <td data-label="Bemerkung">Nachsuche mit Hund</td>
+                        </tr>
+                                            <tr>
+                            <td data-label="Abschussdatum">
+                                02.05.26                            </td>
+                            <td data-label="Wildart">Rotwild</td>
+                            <td data-label="Abschuss">Schmaltier (AK 1)</td>
+                            <td data-label="WUS">1000101</td>
+                            <td data-label="Meldegruppe">Nord</td>
+                            <td data-label="Bemerkung"></td>
+                        </tr>
+                                    </tbody>
+            </table>
+        </div>
+
+            </div>
+
+
+== Eingereihte Plugin-Assets
+  scripts:
+  styles:

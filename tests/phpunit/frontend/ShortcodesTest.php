@@ -31,6 +31,16 @@ class ShortcodesTest extends AHGMH_TestCase {
 			// Das Plugin liest bei abschuss_limits das Attribut "wildart" (die Referenz nennt "species").
 			'abschuss_limits_wildart'         => '[abschuss_limits wildart="Rotwild"]',
 			'abschuss_limits_wildart_rehwild_sued' => '[abschuss_limits wildart="Rehwild Süd"]',
+			// meldegruppe-Varianten: abschuss_summary filtert nach Jagdbezirk-Namen, abschuss_summary_table nach Meldegruppe;
+			// "Revier_Nord" (Beispiel der Referenz) existiert in den Fixtures nicht -> Randfall.
+			'abschuss_table_page'             => '[abschuss_table species="Rotwild" limit="5" page="2"]',
+			'abschuss_summary_table_mg'       => '[abschuss_summary_table meldegruppe="Nord"]',
+			'abschuss_summary_table_species_mg' => '[abschuss_summary_table species="Rotwild" meldegruppe="Nord"]',
+			'abschuss_summary_table_mg_unbekannt' => '[abschuss_summary_table meldegruppe="Revier_Nord"]',
+			'abschuss_summary_mg'             => '[abschuss_summary meldegruppe="Eichenhain"]',
+			'abschuss_summary_species_mg'     => '[abschuss_summary species="Rotwild" meldegruppe="Eichenhain"]',
+			'abschuss_summary_mg_unbekannt'   => '[abschuss_summary meldegruppe="Revier_Nord"]',
+			'abschuss_summary_species_mg_unbekannt' => '[abschuss_summary species="Rotwild" meldegruppe="Revier_Nord"]',
 			'abschuss_admin'                  => '[abschuss_admin]',
 		);
 	}

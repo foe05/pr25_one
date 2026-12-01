@@ -1,0 +1,6 @@
+== [abschuss_summary meldegruppe="Revier_Nord"] als obmann_legacy1
+<div class="alert alert-info">Sie haben keine Meldegruppen-Zuweisungen.</div>
+
+== Eingereihte Plugin-Assets
+  scripts:
+  styles:

@@ -1,0 +1,6 @@
+== [abschuss_summary meldegruppe="Eichenhain"] als moderator
+<div class="alert alert-info">Sie haben keine Meldegruppen-Zuweisungen.</div>
+
+== Eingereihte Plugin-Assets
+  scripts:
+  styles:

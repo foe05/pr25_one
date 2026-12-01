@@ -1,0 +1,25 @@
+== [abschuss_summary_table meldegruppe="Revier_Nord"] als obmann_legacy1
+
+<div class="abschuss-table-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Abschussmeldungen</h2>
+    </div>
+
+            <div class="abschuss-empty" role="status">
+            <div class="abschuss-empty-icon">
+                <i class="bi bi-inbox" aria-hidden="true"></i>
+            </div>
+            <h3 class="abschuss-empty-heading">
+                Keine Abschussmeldungen vorhanden            </h3>
+            <p class="abschuss-empty-description">
+                Es wurden noch keine Meldungen für diese Wildart erfasst. Melden Sie Ihren ersten Abschuss, um die Übersicht zu starten.            </p>
+                            <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh" class="abschuss-empty-cta">
+                    <i class="bi bi-plus-circle" aria-hidden="true"></i>
+                    Erste Meldung erfassen                </a>
+                    </div>
+    </div>
+
+
+== Eingereihte Plugin-Assets
+  scripts:
+  styles:
