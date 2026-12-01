@@ -20,6 +20,10 @@ $ahgmh_tests_dir = getenv( 'WP_TESTS_DIR' ) ?: '/wp/tests';
 require_once dirname( __DIR__, 2 ) . '/vendor/autoload.php';
 require_once $ahgmh_tests_dir . '/includes/functions.php';
 
+// Ohne PHPUnit-Abhaengigkeit, daher schon vor dem WP-Start ladbar (Schnappschuss unten braucht sie).
+require_once __DIR__ . '/includes/class-normalizer.php';
+require_once __DIR__ . '/includes/class-fixtures.php';
+
 /*
  * Deterministische Nonces (pluggable, vor dem Laden von WP definiert), damit Ausgaben
  * in Golden-Master-Tests stabil sind.
@@ -54,7 +58,16 @@ tests_add_filter(
 			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $prefix ) . '%' ) ); // phpcs:ignore
 		}
 		do_action( 'activate_abschussplan-hgmh/abschussplan-hgmh.php' );
+
+		// Schnappschuss direkt nach der Aktivierung (SchemaTest), unabhaengig von Testreihenfolge und Seeds.
+		$GLOBALS['ahgmh_activation_snapshot'] = array(
+			'schema'  => AHGMH_Test_Fixtures::dump_schema(),
+			'options' => AHGMH_Test_Fixtures::dump_options(),
+		);
 	}
 );
 
 require $ahgmh_tests_dir . '/includes/bootstrap.php';
+
+require_once __DIR__ . '/includes/trait-golden.php';
+require_once __DIR__ . '/includes/class-testcase.php';

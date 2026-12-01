@@ -1,0 +1,3 @@
+ahgmh_categories_damwild = a:8:{i:0;s:14:"Wildkalb (AK0)";i:1;s:17:"Schmaltier (AK 1)";i:2;s:14:"Alttier (AK 2)";i:3;s:17:"Hirschkalb (AK 0)";i:4;s:20:"Schmalspießer (AK1)";i:5;s:20:"Junger Hirsch (AK 2)";i:6;s:25:"Mittelalter Hirsch (AK 3)";i:7;s:19:"Alter Hirsch (AK 4)";}
+ahgmh_categories_rotwild = a:8:{i:0;s:14:"Wildkalb (AK0)";i:1;s:17:"Schmaltier (AK 1)";i:2;s:14:"Alttier (AK 2)";i:3;s:17:"Hirschkalb (AK 0)";i:4;s:20:"Schmalspießer (AK1)";i:5;s:20:"Junger Hirsch (AK 2)";i:6;s:25:"Mittelalter Hirsch (AK 3)";i:7;s:19:"Alter Hirsch (AK 4)";}
+ahgmh_species = a:2:{i:0;s:7:"Rotwild";i:1;s:7:"Damwild";}
