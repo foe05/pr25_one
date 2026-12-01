@@ -1,0 +1,6 @@
+== [abschuss_limits wildart="Rotwild"] als anonym
+<div class="ahgmh-login-required alert alert-info"><h4><i class="bi bi-lock"></i> Anmeldung erforderlich</h4><p>Um diese Funktion zu nutzen, müssen Sie sich anmelden.</p><a href="http://example.org/wp-login.php?redirect_to=http%3A%2F%2Fexample.org%2F%3Fpage_id%3D4242" class="btn btn-primary"><i class="bi bi-box-arrow-in-right"></i> Anmelden</a></div>
+
+== Eingereihte Plugin-Assets
+  scripts:
+  styles:

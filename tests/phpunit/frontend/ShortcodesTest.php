@@ -28,6 +28,9 @@ class ShortcodesTest extends AHGMH_TestCase {
 			'abschuss_summary_rehwild_sued'   => '[abschuss_summary species="Rehwild Süd"]',
 			'abschuss_limits'                 => '[abschuss_limits species="Rotwild"]',
 			'abschuss_limits_rehwild_sued'    => '[abschuss_limits species="Rehwild Süd"]',
+			// Das Plugin liest bei abschuss_limits das Attribut "wildart" (die Referenz nennt "species").
+			'abschuss_limits_wildart'         => '[abschuss_limits wildart="Rotwild"]',
+			'abschuss_limits_wildart_rehwild_sued' => '[abschuss_limits wildart="Rehwild Süd"]',
 			'abschuss_admin'                  => '[abschuss_admin]',
 		);
 	}
@@ -43,12 +46,15 @@ class ShortcodesTest extends AHGMH_TestCase {
 	}
 
 	/**
-	 * @dataProvider provide_cases
+	 * Rendert einen Fall in frischem Zustand. PHP-Meldungen werden nur gesammelt (nicht als Exception, nicht im HTML):
+	 * Pfad ab Plugin-Ordner, ohne Zeilennummer, PHP 7.4 und 8.x gleich benannt.
+	 *
+	 * @return array{0:string,1:array,2:array} HTML, Asset-Report, Meldungen
 	 */
-	public function test_shortcode_output( string $case, string $user ) {
+	private function render_case( string $case, string $user ): array {
 		$_GET = $_POST = $_REQUEST = array();
 		wp_set_current_user( 'anonym' === $user ? 0 : AHGMH_Test_Fixtures::user_id( $user ) );
-		$id = wp_insert_post( array(
+		$id = get_post( self::PAGE_ID ) ? self::PAGE_ID : wp_insert_post( array(
 			'import_id'    => self::PAGE_ID,
 			'post_title'   => 'Testseite',
 			'post_name'    => 'testseite',
@@ -63,12 +69,9 @@ class ShortcodesTest extends AHGMH_TestCase {
 		$code = self::cases()[ $case ];
 		$html = '';
 		$php  = array();
-		// PHP-Meldungen des Plugins gehoeren zum beobachtbaren Verhalten (ohne WP_DEBUG-Anzeige sieht der
-		// Besucher sie nicht, im Log stehen sie): festhalten statt PHPUnit-Exception, Pfad nur ab Plugin-Ordner, ohne Zeilennummer (bleibt bei Verschiebungen stabil).
-		$prev = set_error_handler( function ( $no, $msg, $file, $line ) use ( &$php ) {
-			// PHP 7.4 (Notice "Undefined index: x") und 8.x (Warning "Undefined array key "x"") angleichen.
+		set_error_handler( function ( $no, $msg, $file ) use ( &$php ) {
 			$msg   = preg_replace( '/^Undefined (?:index: (.+)|array key "(.+)")$/', 'Undefined array key "$1$2"', $msg );
-			$php[] = sprintf( '%s (%s)', $msg, preg_replace( '#^.*/abschussplan-hgmh/#', '', wp_normalize_path( $file ) ) );
+			$php[] = sprintf( '%s in %s', $msg, preg_replace( '#^.*/abschussplan-hgmh/#', '', wp_normalize_path( $file ) ) );
 			return true;
 		} );
 		try {
@@ -78,11 +81,28 @@ class ShortcodesTest extends AHGMH_TestCase {
 		} finally {
 			restore_error_handler();
 		}
+		return array( $html, $rep, $php );
+	}
 
-		$text = '== ' . $code . ' als ' . $user . "\n" . $html . "\n\n== Eingereihte Plugin-Assets\n" . $this->format_report( $rep );
-		if ( $php ) {
-			$text .= "\n== PHP-Meldungen beim Rendern (PHP 7.4 und 8.x gleich benannt, ohne Fehlerlevel)\n" . implode( "\n", $php ) . "\n";
-		}
+	/**
+	 * @dataProvider provide_cases
+	 */
+	public function test_shortcode_output( string $case, string $user ) {
+		list( $html, $rep ) = $this->render_case( $case, $user );
+		$text = '== ' . self::cases()[ $case ] . ' als ' . $user . "\n" . $html . "\n\n== Eingereihte Plugin-Assets\n" . $this->format_report( $rep );
 		$this->assertGolden( "shortcode-{$case}-{$user}", $text );
+	}
+
+	/** PHP-Meldungen beim Rendern, getrennt vom sichtbaren HTML (Produktion: display_errors aus). */
+	public function test_php_notices() {
+		$lines = array();
+		foreach ( $this->provide_cases() as $args ) {
+			list( , , $php ) = $this->render_case( $args[0], $args[1] );
+			foreach ( array_count_values( $php ) as $msg => $n ) {
+				$lines[] = sprintf( '%s-%s: %s (%dx)', $args[0], $args[1], $msg, $n );
+			}
+		}
+		sort( $lines, SORT_STRING );
+		$this->assertGolden( 'shortcode-php-notices', implode( "\n", $lines ) . "\n" );
 	}
 }
