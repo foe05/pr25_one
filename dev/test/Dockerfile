@@ -34,3 +34,6 @@ RUN git clone --depth 1 --branch ${WP_VERSION} --filter=blob:none --sparse https
 COPY wp-tests-config.php /wp/tests/wp-tests-config.php
 
 WORKDIR /repo
+
+# Container laeuft als Host-Benutzer: WP schreibt zur Laufzeit nach wp-content/uploads.
+RUN mkdir -p /wp/core/wp-content/uploads && chmod -R a+rwX /wp/core/wp-content /wp/tests

@@ -19,6 +19,7 @@ shift 2
 # Jede Suite laeuft in eigenem PHP-Prozess, weil der Kontext (WP_ADMIN/DOING_AJAX) beim Start feststeht.
 if [ "$suite" = all ]; then suites="frontend admin ajax"; else suites="$suite"; fi
 
+export HOST_UID=$(id -u) HOST_GID=$(id -g)
 C="docker compose -f compose.test.yml -p pr25-test"
 $C build php >/dev/null || exit 1
 

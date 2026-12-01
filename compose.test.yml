@@ -27,7 +27,10 @@ services:
       AHGMH_TEST_CONTEXT: ${AHGMH_TEST_CONTEXT:-frontend}
       AHGMH_GOLDEN_UPDATE: ${AHGMH_GOLDEN_UPDATE:-}
       WP_TESTS_DIR: /wp/tests
+      HOME: /tmp
+      COMPOSER_HOME: /tmp/composer
     volumes:
       - .:/repo
       - ./wp-content/plugins/abschussplan-hgmh:/wp/core/wp-content/plugins/abschussplan-hgmh
     working_dir: /repo
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
