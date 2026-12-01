@@ -1,0 +1,47 @@
+Seite ohne Plugin: 3 fremde Skripte, 4 fremde Styles ausgenommen
+
+== abschussplan_page_abschussplan-hgmh-data (abschussplan-hgmh-data)
+  scripts:
+    ahgmh-core | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/modules/core.js | localize: ahgmh_admin | footer
+    ahgmh-quick-actions | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/modules/quick-actions.js | footer
+  styles:
+    ahgmh-admin-modern | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/admin-modern.css
+    ahgmh-admin-modern-extracted | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/admin-modern-extracted.css
+
+== abschussplan_page_abschussplan-hgmh-import (abschussplan-hgmh-import)
+  scripts:
+    ahgmh-core | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/modules/core.js | localize: ahgmh_admin | footer
+  styles:
+    ahgmh-admin-modern | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/admin-modern.css
+    ahgmh-admin-modern-extracted | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/admin-modern-extracted.css
+
+== abschussplan_page_abschussplan-hgmh-settings (abschussplan-hgmh-settings)
+  scripts:
+    ahgmh-core | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/modules/core.js | localize: ahgmh_admin | footer
+  styles:
+    ahgmh-admin-modern | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/admin-modern.css
+    ahgmh-admin-modern-extracted | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/admin-modern-extracted.css
+
+== abschussplan_page_abschussplan-hgmh-wildarten (abschussplan-hgmh-wildarten)
+  scripts:
+    ahgmh-core | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/modules/core.js | localize: ahgmh_admin | footer
+    ahgmh-wildart-config | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/modules/wildart-config.js | footer
+  styles:
+    ahgmh-admin-modern | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/admin-modern.css
+    ahgmh-admin-modern-extracted | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/admin-modern-extracted.css
+
+== toplevel_page_abschussplan-hgmh (abschussplan-hgmh)
+  scripts:
+    ahgmh-core | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/modules/core.js | localize: ahgmh_admin | footer
+    ahgmh-dashboard | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/modules/dashboard.js | footer
+  styles:
+    ahgmh-admin-modern | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/admin-modern.css
+    ahgmh-admin-modern-extracted | http://example.org/wp-content/plugins/abschussplan-hgmh/admin/assets/admin-modern-extracted.css
+
+== index.php ((fremde Seite))
+  scripts:
+  styles:
+
+== edit.php ((fremde Seite))
+  scripts:
+  styles:

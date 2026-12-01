@@ -1,0 +1,9 @@
+/ahgmh/v1/categories GET
+/ahgmh/v1/export GET
+/ahgmh/v1/info GET
+/ahgmh/v1/jagdbezirke GET
+/ahgmh/v1/species GET
+/ahgmh/v1/submissions GET,POST
+/ahgmh/v1/submissions/my GET
+/ahgmh/v1/summary GET
+/ahgmh/v1/user/profile GET

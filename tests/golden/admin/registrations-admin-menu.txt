@@ -1,0 +1,6 @@
+MENU titel=Abschussplan cap=manage_options slug=abschussplan-hgmh
+  SUB titel=Dashboard seitentitel=Dashboard cap=manage_options slug=abschussplan-hgmh
+  SUB titel=Meldungen seitentitel=Meldungen verwalten cap=manage_options slug=abschussplan-hgmh-data
+  SUB titel=Einrichtung seitentitel=Einrichtung cap=manage_options slug=abschussplan-hgmh-wildarten
+  SUB titel=Export seitentitel=Export cap=manage_options slug=abschussplan-hgmh-import
+  SUB titel=Einstellungen seitentitel=Einstellungen cap=manage_options slug=abschussplan-hgmh-settings
