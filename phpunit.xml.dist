@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<phpunit
+	bootstrap="tests/phpunit/bootstrap.php"
+	backupGlobals="false"
+	colors="false"
+	convertErrorsToExceptions="true"
+	convertNoticesToExceptions="true"
+	convertWarningsToExceptions="true"
+	cacheResult="false"
+>
+	<testsuites>
+		<testsuite name="frontend"><directory suffix="Test.php">tests/phpunit/frontend</directory></testsuite>
+		<testsuite name="admin"><directory suffix="Test.php">tests/phpunit/admin</directory></testsuite>
+		<testsuite name="ajax"><directory suffix="Test.php">tests/phpunit/ajax</directory></testsuite>
+	</testsuites>
+</phpunit>

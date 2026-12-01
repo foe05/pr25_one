@@ -1,0 +1,33 @@
+name: pr25-test
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: wptests
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -proot --silent"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  php:
+    build:
+      context: dev/test
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.4}
+    image: pr25-test-php:${PHP_VERSION:-8.4}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      AHGMH_TEST_CONTEXT: ${AHGMH_TEST_CONTEXT:-frontend}
+      AHGMH_GOLDEN_UPDATE: ${AHGMH_GOLDEN_UPDATE:-}
+      WP_TESTS_DIR: /wp/tests
+    volumes:
+      - .:/repo
+      - ./wp-content/plugins/abschussplan-hgmh:/wp/core/wp-content/plugins/abschussplan-hgmh
+    working_dir: /repo

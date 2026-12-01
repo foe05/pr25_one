@@ -1,2 +1,6 @@
 # Auto Claude data directory
 .auto-claude/
+vendor/
+.phpunit.result.cache
+dist/
+.dev-credentials
