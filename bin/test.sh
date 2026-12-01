@@ -31,8 +31,11 @@ for s in $suites; do
 		echo "== $s: keine Tests, uebersprungen"; continue
 	fi
 	echo "== $s (PHP $PHP_VERSION)"
+	# Uhr eingefroren (R8): libfaketime nur fuer phpunit (nicht fuer composer); absolute Zeit ohne "@"
+	# steht still. MySQL bekommt dieselbe Zeit im Bootstrap (SET timestamp).
 	$C run --rm -T -e AHGMH_TEST_CONTEXT="$s" php sh -c '
 		[ -x vendor/bin/phpunit ] || composer install --no-interaction --no-progress --quiet || exit 1
-		vendor/bin/phpunit --testsuite "$0" "$@"' "$s" "$@" || rc=1
+		LD_PRELOAD=/usr/local/lib/libfaketime.so.1 FAKETIME="2026-12-01 10:00:00" TZ=UTC \
+			vendor/bin/phpunit --testsuite "$0" "$@"' "$s" "$@" || rc=1
 done
 exit $rc

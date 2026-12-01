@@ -39,6 +39,28 @@ if ( ! function_exists( 'wp_verify_nonce' ) ) {
 	}
 }
 
+/*
+ * Eingefrorene Uhr (R8): bin/test.sh startet phpunit unter libfaketime (FAKETIME="2026-12-01 10:00:00",
+ * TZ=UTC), PHP-time() steht also still. MySQL bekommt dieselbe Zeit per "SET timestamp", damit
+ * NOW()/CURRENT_TIMESTAMP (Spalten-Defaults, ON UPDATE) passen. "SET timestamp" gilt nur fuer die
+ * Sitzung, und WP_UnitTestCase::set_up_before_class() verbindet je Testklasse neu ($wpdb->db_connect()).
+ * Deshalb wird es vor der ersten Abfrage JEDER Verbindung gesetzt (also auch schon vor dem
+ * Zuruecksetzen/Aktivieren unten) – direkt per mysqli, ohne $wpdb-Zustand zu veraendern.
+ */
+tests_add_filter(
+	'query',
+	static function ( $query ) {
+		static $frozen_dbh = null; // Referenz halten, damit eine neue Verbindung sicher ein anderes Objekt ist.
+		global $wpdb;
+		if ( isset( $wpdb->dbh ) && $wpdb->dbh instanceof mysqli && $wpdb->dbh !== $frozen_dbh ) {
+			mysqli_query( $wpdb->dbh, 'SET timestamp = ' . time() );
+			$frozen_dbh = $wpdb->dbh;
+		}
+		return $query;
+	},
+	0
+);
+
 tests_add_filter(
 	'muplugins_loaded',
 	static function () {
@@ -70,4 +92,5 @@ tests_add_filter(
 require $ahgmh_tests_dir . '/includes/bootstrap.php';
 
 require_once __DIR__ . '/includes/trait-golden.php';
+require_once __DIR__ . '/includes/trait-real-tables.php';
 require_once __DIR__ . '/includes/class-testcase.php';

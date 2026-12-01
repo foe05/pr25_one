@@ -3,9 +3,10 @@
  * Normalisiert Ausgaben fuer Golden-Dateien.
  *
  * Ersetzt bewusst NUR: den Wert von AHGMH_PLUGIN_VERSION (<PLUGIN_VERSION>), $wp_version (<WP_VERSION>),
- * das heutige Datum in Y-m-d, d.m.Y und d.m.y (<HEUTE>) und eine Uhrzeit H:i:s direkt hinter <HEUTE>
- * (getrennt durch Leerzeichen oder "T") durch <ZEIT>. Alles andere bleibt unveraendert
- * (Nonces sind bereits im Bootstrap deterministisch).
+ * das heutige Datum in Y-m-d, d.m.Y und d.m.y (<HEUTE>) und eine Uhrzeit H:i:s oder H:i direkt hinter
+ * <HEUTE> (getrennt durch Leerzeichen oder "T") durch <ZEIT>. Alles andere bleibt unveraendert
+ * (Nonces sind bereits im Bootstrap deterministisch). Unter bin/test.sh ist die Uhr ohnehin auf
+ * 2026-12-01 10:00:00 UTC eingefroren (R8); die Ersetzung haelt Goldens zusaetzlich lesbar.
  *
  * Ohne PHPUnit-Abhaengigkeit (auch per `wp eval-file` nutzbar).
  */
@@ -25,7 +26,7 @@ final class AHGMH_Test_Normalizer {
 			$s = preg_replace( '/(?<!\d)' . preg_quote( $today, '/' ) . '(?!\d)/', '<HEUTE>', $s );
 		}
 
-		return preg_replace( '/<HEUTE>([ T])\d{2}:\d{2}:\d{2}(?!\d)/', '<HEUTE>$1<ZEIT>', $s );
+		return preg_replace( '/<HEUTE>([ T])\d{2}:\d{2}(?::\d{2})?(?![\d:])/', '<HEUTE>$1<ZEIT>', $s );
 	}
 
 	/**

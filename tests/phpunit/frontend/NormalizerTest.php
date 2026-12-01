@@ -14,9 +14,9 @@ class NormalizerTest extends WP_UnitTestCase {
 		$ymd = current_time( 'Y-m-d' );
 		$dmy = current_time( 'd.m.Y' );
 		$dmy2 = current_time( 'd.m.y' );
-		$in  = "a {$ymd} 12:34:56 b {$ymd}T01:02:03 c {$dmy} d {$dmy2} e 2026-05-02 10:11:12 f 10:11:12";
+		$in  = "a {$ymd} 12:34:56 b {$ymd}T01:02:03 c {$dmy} d {$dmy2} e 2026-05-02 10:11:12 f 10:11:12 g {$dmy} 10:11 Uhr h 02.05.2026 10:11";
 		$this->assertSame(
-			'a <HEUTE> <ZEIT> b <HEUTE>T<ZEIT> c <HEUTE> d <HEUTE> e 2026-05-02 10:11:12 f 10:11:12',
+			'a <HEUTE> <ZEIT> b <HEUTE>T<ZEIT> c <HEUTE> d <HEUTE> e 2026-05-02 10:11:12 f 10:11:12 g <HEUTE> <ZEIT> Uhr h 02.05.2026 10:11',
 			AHGMH_Test_Normalizer::normalize( $in )
 		);
 	}

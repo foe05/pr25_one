@@ -33,6 +33,14 @@ RUN git clone --depth 1 --branch ${WP_VERSION} --filter=blob:none --sparse https
 
 COPY wp-tests-config.php /wp/tests/wp-tests-config.php
 
+# Eingefrorene Uhr fuer PHPUnit (R8): bin/test.sh setzt LD_PRELOAD=/usr/local/lib/libfaketime.so.1
+# nur fuer den phpunit-Aufruf. Fester Pfad, weil Debian die Bibliothek unter dem Arch-Triplet ablegt.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libfaketime \
+ && ln -s "$(dpkg -L libfaketime | grep '/libfaketime\.so\.1$')" /usr/local/lib/libfaketime.so.1 \
+ && test -e /usr/local/lib/libfaketime.so.1 \
+ && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /repo
 
 # Container laeuft als Host-Benutzer: WP schreibt zur Laufzeit nach wp-content/uploads.
