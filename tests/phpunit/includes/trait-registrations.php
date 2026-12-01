@@ -9,7 +9,8 @@ trait AHGMH_Registrations {
 		return wp_normalize_path( WP_PLUGIN_DIR . '/abschussplan-hgmh/' );
 	}
 
-	protected function is_plugin_callback( $callback ): bool {
+	/** true/false; null, wenn der Callback nicht aufloesbar ist (dann kann nicht entschieden werden). */
+	protected function plugin_callback_state( $callback ): ?bool {
 		try {
 			if ( is_string( $callback ) && false === strpos( $callback, '::' ) ) {
 				$ref = new ReflectionFunction( $callback );
@@ -22,13 +23,17 @@ trait AHGMH_Registrations {
 			} elseif ( is_object( $callback ) && method_exists( $callback, '__invoke' ) ) {
 				$ref = new ReflectionMethod( $callback, '__invoke' );
 			} else {
-				return false;
+				return null;
 			}
 		} catch ( ReflectionException $e ) {
-			return false;
+			return null;
 		}
 		$file = $ref->getFileName();
 		return $file && 0 === strpos( wp_normalize_path( $file ), $this->plugin_dir() );
+	}
+
+	protected function is_plugin_callback( $callback ): bool {
+		return true === $this->plugin_callback_state( $callback );
 	}
 
 	/** Zeilen "hook prioritaet anzahl" fuer alle Hooks mit Praefix, gezaehlt werden nur Plugin-Callbacks. */
@@ -41,7 +46,14 @@ trait AHGMH_Registrations {
 			foreach ( $obj->callbacks as $priority => $cbs ) {
 				$n = 0;
 				foreach ( $cbs as $cb ) {
-					if ( $this->is_plugin_callback( $cb['function'] ) ) {
+					$state = $this->plugin_callback_state( $cb['function'] );
+					// Kern-Handler sind reine Funktionsnamen (z. B. _wp_ajax_add_hierarchical_term), deren Datei
+					// nicht geladen ist; Methoden/Closures (Plugin) muessen aufloesbar sein.
+					$core_fn = is_string( $cb['function'] ) && false === strpos( $cb['function'], '::' );
+					if ( null === $state && ! $core_fn && 0 === strpos( $hook, 'wp_ajax_' ) ) {
+						$this->fail( 'Nicht aufloesbarer Callback auf ' . $hook . ' (Prioritaet ' . $priority . ')' );
+					}
+					if ( true === $state ) {
 						$n++;
 					}
 				}
@@ -67,8 +79,18 @@ trait AHGMH_Registrations {
 				if ( isset( $baseline[ $kind ][ $handle ] ) ) {
 					continue;
 				}
-				$reg  = $deps->registered[ $handle ] ?? null;
-				$line = $handle . ' | ' . ( $reg ? ( is_string( $reg->src ) ? $reg->src : '' ) : '(nicht registriert)' );
+				$reg = $deps->registered[ $handle ] ?? null;
+				$src = $reg && is_string( $reg->src ) ? $reg->src : '';
+				// Nur Plugin-Handles: Praefix ahgmh-, src im Plugin-Ordner oder vom CDN des Plugins.
+				// Kern-Handles (jquery, wp-block-library ...) fehlen bewusst: nicht eindeutig dem Plugin zuzuordnen.
+				$own = 0 === strpos( $handle, 'ahgmh-' )
+					|| false !== strpos( $src, '/plugins/abschussplan-hgmh/' )
+					|| false !== strpos( $src, '//cdn.jsdelivr.net/' );
+				if ( ! $own ) {
+					continue;
+				}
+				$src  = str_replace( home_url(), '', $src );
+				$line = $handle . ' | ' . ( $reg ? $src : '(nicht registriert)' );
 				if ( 'scripts' === $kind && $reg ) {
 					$data = $deps->get_data( $handle, 'data' );
 					if ( is_string( $data ) && preg_match_all( '/var\s+([A-Za-z0-9_$]+)\s*=/', $data, $m ) ) {

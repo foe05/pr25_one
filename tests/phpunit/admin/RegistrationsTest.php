@@ -110,9 +110,9 @@ class RegistrationsTest extends AHGMH_TestCase {
 			};
 		};
 		$baseline = $this->enqueue_baseline( $fire( 'ahgmh-test-ohne-seite' ) );
-		$text     = "Seite ohne Plugin: " . count( $baseline['scripts'] ) . " fremde Skripte, " . count( $baseline['styles'] ) . " fremde Styles ausgenommen\n";
+		$text     = '';
 		foreach ( $hooks as $hook => $slug ) {
-			$text .= "\n== " . $hook . ' (' . $slug . ")\n" . $this->format_report( $this->enqueue_report( $fire( $hook ), $baseline ) );
+			$text .= "== " . $hook . ' (' . $slug . ")\n" . $this->format_report( $this->enqueue_report( $fire( $hook ), $baseline ) );
 		}
 		$this->assertGolden( 'registrations-admin-assets', $text );
 	}
