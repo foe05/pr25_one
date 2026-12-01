@@ -165,6 +165,11 @@ abstract class AHGMH_Ajax_TestCase extends WP_Ajax_UnitTestCase {
 		$old_server     = array_intersect_key( $_SERVER, array_flip( array( 'REQUEST_METHOD', 'REQUEST_URI' ) ) );
 		$_SERVER['REQUEST_METHOD'] = 'POST';
 		$_SERVER['REQUEST_URI']    = '/wp-admin/admin-ajax.php';
+		// R11: Produktion laeuft ohne WP_DEBUG-Anzeige; dort gibt $wpdb keine Fehler-HTML aus (show_errors() nur bei
+		// WP_DEBUG && WP_DEBUG_DISPLAY). Damit die Antwort-Goldens zeigen, was der Client erhaelt, werden wpdb-Fehler
+		// waehrend des Aufrufs nicht ausgegeben; error_log() schreibt $wpdb weiterhin (Meldungen-Golden).
+		global $wpdb;
+		$old_show_errors = $wpdb->hide_errors();
 		set_error_handler(
 			static function ( $no, $msg, $file ) use ( &$notices ) {
 				if ( ! ( error_reporting() & $no ) || 0 === strpos( $msg, 'Cannot modify header information - headers already sent' ) ) {
@@ -181,6 +186,7 @@ abstract class AHGMH_Ajax_TestCase extends WP_Ajax_UnitTestCase {
 			$ended = true;
 		} finally {
 			restore_error_handler();
+			$wpdb->show_errors( $old_show_errors );
 			error_reporting( $old_level );
 			unset( $_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI'] );
 			$_SERVER += $old_server;

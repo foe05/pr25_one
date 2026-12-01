@@ -4,7 +4,16 @@ Benutzer: admin (1001)
 POST: {"nonce":"nf203df6c0","wildart":"Rotwild"}
 
 == Antwort (Ende: wp_die (Antwortcode null))
-<div id="error"><p class="wpdberror"><strong>WordPress database error:</strong> [Unknown column &#039;game_species&#039; in &#039;where clause&#039;]<br /><code>SELECT COUNT(*) FROM wptests_hgmh_submissions_v2 WHERE game_species = &#039;Rotwild&#039;</code></p></div>{"success":true,"data":{"species":["Damwild","Rehwild S\u00fcd"],"deleted":"Rotwild"}}
+{
+    "success": true,
+    "data": {
+        "species": [
+            "Damwild",
+            "Rehwild Süd"
+        ],
+        "deleted": "Rotwild"
+    }
+}
 
 == Mails (abgefangen, nicht versendet)
 (keine)
