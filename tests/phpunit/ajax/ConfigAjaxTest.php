@@ -33,7 +33,7 @@ class ConfigAjaxTest extends AHGMH_Ajax_TestCase {
 
 		$c = array();
 		// Hilfe: drei Faelle je Aktion (falscher Nonce, ohne Recht, Erfolg).
-		$three = function ( string $a, array $post, string $nonce = null ) use ( &$c, $w, $n, $mod ) {
+		$three = function ( string $a, array $post, ?string $nonce = null ) use ( &$c, $w, $n, $mod ) {
 			$nonce                    = $nonce ?? $n;
 			$c[ "$a-falscher_nonce" ] = array( 'action' => $a, 'post' => array( 'nonce' => $w ) + $post );
 			$c[ "$a-ohne_recht" ]     = array( 'action' => $a, 'post' => array( 'nonce' => $nonce ) + $post, 'user' => $mod );

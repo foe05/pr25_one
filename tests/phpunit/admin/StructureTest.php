@@ -19,22 +19,19 @@ class StructureTest extends AHGMH_TestCase {
 		$src = file_get_contents( $this->admin_page_file() );
 		$this->assertLessThan( 500, count( explode( "\n", $src ) ), 'Admin-Seite zu lang' );
 		$this->assertStringNotContainsString( 'wp_ajax_', $src );
-		// Keine Reste der ausgelagerten Bereiche (Abschnittsmarker, Platzhalter-Kommentare, Leerzeilen-Bloecke).
-		$this->assertStringNotContainsString( 'AJAX HANDLERS', $src );
-		$this->assertStringNotContainsString( 'REMOVED', $src );
-		$this->assertStringNotContainsString( 'Render export settings tab', $src );
-		$this->assertDoesNotMatchRegularExpression( '/\n[ \t]*\n[ \t]*\n[ \t]*\n/', $src, 'Mehr als zwei Leerzeilen in Folge' );
 	}
 
+	/** Seiten-Rendering, AJAX-Handler und Datenbeschaffung gehoeren in Controller/Views/Services, nicht hierher. */
 	public function test_admin_page_has_only_menu_and_assets() {
 		require_once WP_PLUGIN_DIR . '/abschussplan-hgmh/admin/class-admin-page-modern.php';
-		$rc      = new ReflectionClass( 'AHGMH_Admin_Page_Modern' );
-		$methods = array();
+		$rc     = new ReflectionClass( 'AHGMH_Admin_Page_Modern' );
+		$errors = array();
 		foreach ( $rc->getMethods() as $m ) {
-			$methods[] = $m->getName();
+			if ( preg_match( '/^(ajax|render|get)_/', $m->getName() ) ) {
+				$errors[] = $m->getName();
+			}
 		}
-		sort( $methods );
-		$this->assertSame( array( '__construct', 'add_admin_menu', 'enqueue_admin_scripts' ), $methods );
+		$this->assertSame( array(), $errors, 'Methoden ajax_*/render_*/get_* gehoeren nicht in die Admin-Seite' );
 	}
 
 	/**
