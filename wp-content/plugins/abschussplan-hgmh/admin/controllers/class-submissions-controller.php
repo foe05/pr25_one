@@ -55,9 +55,9 @@ class AHGMH_Submissions_Controller {
             wp_send_json_error(__('Ungültige Meldungs-ID', 'abschussplan-hgmh'));
         }
         
-        $database = abschussplan_hgmh()->database;
+        $submission_repo = new HGMH_Submission_Repository();
         
-        if ($database->delete_submission($id)) {
+        if ($submission_repo->delete($id)) {
             wp_send_json_success(__('Meldung erfolgreich gelöscht', 'abschussplan-hgmh'));
         } else {
             wp_send_json_error(__('Fehler beim Löschen der Meldung', 'abschussplan-hgmh'));
@@ -80,8 +80,7 @@ class AHGMH_Submissions_Controller {
             wp_send_json_error(__('Ungueltige Meldungs-ID', 'abschussplan-hgmh'));
         }
 
-        $database = abschussplan_hgmh()->database;
-        $submission = $database->get_submission_by_id($id);
+        $submission = (new HGMH_Submission_Repository())->find_as_array($id);
 
         if (!$submission) {
             wp_send_json_error(__('Meldung nicht gefunden', 'abschussplan-hgmh'));
@@ -205,7 +204,7 @@ class AHGMH_Submissions_Controller {
             $data['submitted_by_user_id'] = $user_id;
         }
 
-        $database = abschussplan_hgmh()->database;
+        $submission_repo = new HGMH_Submission_Repository();
         global $wpdb;
 
         // Resolve wildart_id by name if provided
@@ -239,7 +238,7 @@ class AHGMH_Submissions_Controller {
             wp_send_json_error(__('Kategorie ist ein Pflichtfeld', 'abschussplan-hgmh'));
         }
 
-        if ($database->update_submission($id, $data)) {
+        if ($submission_repo->update_nonempty_fields($id, $data)) {
             wp_send_json_success(__('Meldung erfolgreich aktualisiert', 'abschussplan-hgmh'));
         } else {
             wp_send_json_error(__('Fehler beim Aktualisieren der Meldung', 'abschussplan-hgmh'));

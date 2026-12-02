@@ -105,19 +105,19 @@ class AHGMH_Table_Shortcode {
         $page = isset($_GET['ahgmh_page']) ? max(1, intval($_GET['ahgmh_page'])) : max(1, intval($atts['page']));
         $offset = ($page - 1) * $limit;
 
-        // Get database instance
-        $database = abschussplan_hgmh()->database;
+        // Get submission repository
+        $submission_repo = new HGMH_Submission_Repository();
 
         // Resolve species: URL param overrides shortcode attribute
         $species = isset($_GET['ahgmh_species']) ? sanitize_text_field($_GET['ahgmh_species']) : sanitize_text_field($atts['species']);
 
         // Get submissions filtered by species if provided
         if (!empty($species)) {
-            $submissions = $database->get_submissions_by_species($limit, $offset, $species);
-            $total_submissions = $database->count_submissions_by_species($species);
+            $submissions = $submission_repo->get_submissions_by_species($limit, $offset, $species);
+            $total_submissions = $submission_repo->count_submissions_by_species($species);
         } else {
-            $submissions = $database->get_submissions($limit, $offset);
-            $total_submissions = $database->count_submissions();
+            $submissions = $submission_repo->get_submissions($limit, $offset);
+            $total_submissions = $submission_repo->count_submissions();
         }
 
         // Calculate pagination
@@ -268,8 +268,7 @@ class AHGMH_Table_Shortcode {
 
             // Admins can edit any submission; regular users only their own
             if (!current_user_can('manage_options')) {
-                $database   = abschussplan_hgmh()->database;
-                $submission = $database->get_submission_by_id($submission_id);
+                $submission = (new HGMH_Submission_Repository())->find_as_array($submission_id);
                 if (!$submission || intval($submission['submitted_by_user_id']) !== get_current_user_id()) {
                     wp_send_json_error(array('message' => __('Keine Berechtigung zum Bearbeiten dieser Meldung.', 'abschussplan-hgmh')));
                 }
@@ -438,8 +437,8 @@ class AHGMH_Table_Shortcode {
             wp_send_json_error(array('message' => __('Ungültige Meldungs-ID.', 'abschussplan-hgmh')));
         }
 
-        $database    = abschussplan_hgmh()->database;
-        $submission  = $database->get_submission_by_id($submission_id);
+        $submission_repo = new HGMH_Submission_Repository();
+        $submission      = $submission_repo->find_as_array($submission_id);
 
         if (!$submission) {
             wp_send_json_error(array('message' => __('Meldung nicht gefunden.', 'abschussplan-hgmh')));
@@ -454,7 +453,7 @@ class AHGMH_Table_Shortcode {
             wp_send_json_error(array('message' => __('Keine Berechtigung zum Löschen dieser Meldung.', 'abschussplan-hgmh')));
         }
 
-        $result = $database->delete_submission($submission_id);
+        $result = $submission_repo->delete($submission_id);
 
         if ($result !== false) {
             wp_send_json_success(array('message' => __('Meldung gelöscht.', 'abschussplan-hgmh')));

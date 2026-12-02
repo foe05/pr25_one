@@ -310,26 +310,26 @@ class AHGMH_REST_API {
         $page = $request->get_param('page');
         $per_page = min($request->get_param('per_page'), 100); // Max 100 per page
 
-        $database = abschussplan_hgmh()->database;
+        $submission_repo = new HGMH_Submission_Repository();
         $offset = ($page - 1) * $per_page;
 
         // Bug #13b & #14: Only show approved submissions in public API
         // Get submissions based on filters - always use approved_only = true
         if (!empty($species) && !empty($meldegruppe)) {
-            $submissions = $database->get_submissions_by_species_and_meldegruppe(
+            $submissions = $submission_repo->get_submissions_by_species_and_meldegruppe(
                 $species,
                 $meldegruppe,
                 $per_page,
                 $offset,
                 true // approved_only
             );
-            $total_count = $database->count_submissions_by_species_and_meldegruppe($species, $meldegruppe, true);
+            $total_count = $submission_repo->count_submissions_by_species_and_meldegruppe($species, $meldegruppe, true);
         } elseif (!empty($species)) {
-            $submissions = $database->get_submissions_by_species($per_page, $offset, $species, true);
-            $total_count = $database->count_submissions_by_species($species, true);
+            $submissions = $submission_repo->get_submissions_by_species($per_page, $offset, $species, true);
+            $total_count = $submission_repo->count_submissions_by_species($species, true);
         } else {
-            $submissions = $database->get_submissions($per_page, $offset, true);
-            $total_count = $database->count_submissions(true);
+            $submissions = $submission_repo->get_submissions($per_page, $offset, true);
+            $total_count = $submission_repo->count_submissions(true);
         }
 
         // Format submissions for API (remove sensitive data)
@@ -390,8 +390,7 @@ class AHGMH_REST_API {
         $allow_exceeding = get_option($allow_exceeding_key, array());
 
         // Get current counts (approved + verified pending, see COUNTED_STATUSES)
-        $database = abschussplan_hgmh()->database;
-        $counts = $database->get_category_counts($species);
+        $counts = (new HGMH_Submission_Repository())->get_category_counts($species);
 
         // Build response
         $categories_data = array();
@@ -525,8 +524,7 @@ class AHGMH_REST_API {
             }
 
             // Check if WUS already exists
-            $database = abschussplan_hgmh()->database;
-            if ($database->check_wus_exists($wus)) {
+            if ((new HGMH_Submission_Repository())->check_wus_exists($wus)) {
                 return new WP_Error(
                     'duplicate_wus',
                     'Diese WUS-Nummer ist bereits vergeben',
@@ -548,8 +546,7 @@ class AHGMH_REST_API {
             'status'          => 'approved',
         );
 
-        $database = abschussplan_hgmh()->database;
-        $submission_id = $database->insert_submission($data);
+        $submission_id = (new HGMH_Submission_Repository())->create_from_names($data);
 
         if ($submission_id) {
             return rest_ensure_response(array(

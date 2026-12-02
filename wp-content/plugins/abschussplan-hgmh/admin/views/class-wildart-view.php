@@ -260,7 +260,7 @@ class AHGMH_Wildart_View {
      * Get overview statistics for wildart
      */
     private function get_wildart_overview_stats($wildart) {
-        $database = abschussplan_hgmh()->database;
+        $submission_repo = new HGMH_Submission_Repository();
         $limits_repo = new AHGMH_Limits_Repository();
         $categories = get_option('ahgmh_categories_' . sanitize_key($wildart), array());
         
@@ -272,7 +272,7 @@ class AHGMH_Wildart_View {
             $limits = $limits_repo->get_meldegruppen_limits($wildart, null);
             $limit = isset($limits[$category]) ? intval($limits[$category]) : 0;
             
-            $current = $database->count_submissions_by_species_category($wildart, $category);
+            $current = $submission_repo->count_submissions_by_species_category($wildart, $category);
             
             $total_limit += $limit;
             $total_current += $current;

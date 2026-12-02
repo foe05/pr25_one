@@ -39,7 +39,8 @@ require_once AHGMH_PLUGIN_DIR . 'includes/class-form-handler.php';
 require_once AHGMH_PLUGIN_DIR . 'includes/class-table-display.php';
 require_once AHGMH_PLUGIN_DIR . 'includes/class-permissions-service.php';
 require_once AHGMH_PLUGIN_DIR . 'includes/class-rest-api.php';
-// Core repositories (used by services below).
+// Core repositories (used by services below). Must be loaded before AHGMH_Database_Handler is
+// instantiated: its COUNTED_STATUSES refers to HGMH_Submission_Repository::COUNTED_STATUSES.
 require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-submission-repository.php';
 // Needed on the front end too: AHGMH_Database_Handler delegates its Jagdbezirk methods to it.
 require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-jagdbezirk-repository.php';

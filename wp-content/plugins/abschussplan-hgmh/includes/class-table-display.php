@@ -42,16 +42,16 @@ class AHGMH_Table_Display {
         $page = isset($_GET['ahgmh_page']) ? max(1, intval($_GET['ahgmh_page'])) : max(1, intval($atts['page']));
         $offset = ($page - 1) * $limit;
 
-        // Get database instance
-        $database = abschussplan_hgmh()->database;
+        // Get submission repository
+        $submission_repo = new HGMH_Submission_Repository();
 
         // Bug #13b & #14: Only show approved submissions in public views
         // This shortcode (ahgmh_submissions) is a legacy public shortcode
         // that requires filtering by approved status
-        $submissions = $database->get_submissions($limit, $offset, true);
+        $submissions = $submission_repo->get_submissions($limit, $offset, true);
 
         // Get total count (only approved)
-        $total_submissions = $database->count_submissions(true);
+        $total_submissions = $submission_repo->count_submissions(true);
         
         // Calculate pagination
         $total_pages = ceil($total_submissions / $limit);

@@ -226,14 +226,14 @@ class AHGMH_Limits_View {
      * Get IST values for limits calculation (Fallback version)
      */
     private function get_ist_values_for_limits_fallback($wildart, $categories, $meldegruppen) {
-        $database = abschussplan_hgmh()->database;
+        $submission_repo = new HGMH_Submission_Repository();
         $ist_values = array();
         
         try {
             foreach ($meldegruppen as $meldegruppe) {
                 foreach ($categories as $category) {
-                    if (method_exists($database, 'count_submissions_by_species_category_meldegruppe')) {
-                        $ist_values[$meldegruppe][$category] = $database->count_submissions_by_species_category_meldegruppe($wildart, $category, $meldegruppe);
+                    if (method_exists($submission_repo, 'count_submissions_by_species_category_meldegruppe')) {
+                        $ist_values[$meldegruppe][$category] = $submission_repo->count_submissions_by_species_category_meldegruppe($wildart, $category, $meldegruppe);
                     } else {
                         // Fallback: use normalized schema with JOINs
                         global $wpdb;
@@ -249,7 +249,7 @@ class AHGMH_Limits_View {
                              LEFT JOIN $jm jm ON e.id = jm.jagdbezirk_id
                              LEFT JOIN $m m ON jm.meldegruppe_id = m.id
                              WHERE w.name = %s AND s.category = %s AND m.name = %s
-                             AND s.status IN ('" . implode("','", AHGMH_Database_Handler::COUNTED_STATUSES) . "')",
+                             AND s.status IN ('" . implode("','", HGMH_Submission_Repository::COUNTED_STATUSES) . "')",
                             $wildart, $category, $meldegruppe
                         ));
                         $ist_values[$meldegruppe][$category] = intval($count);

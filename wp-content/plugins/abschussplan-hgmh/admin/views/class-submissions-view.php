@@ -15,7 +15,7 @@ class AHGMH_Submissions_View {
      * Render submissions table tab
      */
     public function render_table(array $args = array()) {
-        $database = abschussplan_hgmh()->database;
+        $submission_repo = new HGMH_Submission_Repository();
         $species_list = get_option('ahgmh_species', array('Rotwild', 'Damwild'));
 
         // Get parameters
@@ -25,8 +25,8 @@ class AHGMH_Submissions_View {
         $species_filter = isset($_GET['species']) ? sanitize_text_field($_GET['species']) : '';
 
         // Get submissions
-        $submissions = $database->get_submissions_by_species($per_page, $offset, $species_filter);
-        $total_submissions = $database->count_submissions_by_species($species_filter);
+        $submissions = $submission_repo->get_submissions_by_species($per_page, $offset, $species_filter);
+        $total_submissions = $submission_repo->count_submissions_by_species($species_filter);
         $total_pages = ceil($total_submissions / $per_page);
 
         // Get jagdbezirke for bulk assign dropdown

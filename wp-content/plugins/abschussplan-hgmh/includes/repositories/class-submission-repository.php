@@ -51,6 +51,13 @@ if (!defined('ABSPATH')) {
  */
 class HGMH_Submission_Repository {
     /**
+     * Statuses that count towards the IST value of a limit.
+     * Approved and verified-but-not-yet-moderated submissions count;
+     * unverified public submissions (pending_email) and rejected ones do not.
+     */
+    const COUNTED_STATUSES = array( 'approved', 'pending', 'pending_approval', 'email_verified', 'verified' );
+
+    /**
      * Submissions table name
      */
     private $submissions_table;
@@ -249,6 +256,8 @@ class HGMH_Submission_Repository {
      * Delete a submission record
      *
      * Removes a submission from the database by ID.
+     * Also behind the deprecated AHGMH_Database_Handler::delete_submission() (merged in Phase D:
+     * same results on the fixtures; that method only lacked the WP_DEBUG error_log on failure).
      *
      * @param int $id Submission ID to delete
      * @return bool True on success, false on failure
@@ -500,5 +509,719 @@ class HGMH_Submission_Repository {
         }
 
         return $result !== false;
+    }
+
+    // ------------------------------------------------------------------------------------------------
+    // Moved from AHGMH_Database_Handler (Phase D). Bodies unchanged except $wpdb = $this->wpdb and
+    // $this->submissions_table; the handler keeps @deprecated forwards.
+    // ------------------------------------------------------------------------------------------------
+
+    /**
+     * Insert form submission into database.
+     *
+     * Unlike create(): takes the wildart and Jagdbezirk by name (game_species, eigenjagdbezirk) and
+     * resolves their IDs, reads user_id/submitter_email, stores '' instead of NULL for empty optional
+     * fields and defaults to status 'pending_email' and the current user.
+     *
+     * Accepts legacy field names (game_species, field1-field6) and maps them
+     * to the normalized hgmh_submissions_v2 schema.
+     *
+     * Field mapping:
+     *   game_species → wildart_id (looked up by name in hgmh_wildarten)
+     * Expected keys: game_species, harvest_date, category, wus_number, notes,
+     *   eigenjagdbezirk (name string, resolved to ID), internal_note, user_id,
+     *   submitter_email, status.
+     *
+     * @param array $data Submission data
+     * @return int|false Insert ID on success, false on error
+     */
+    public function create_from_names($data) {
+        $wpdb = $this->wpdb;
+
+        $wildarten_table        = $wpdb->prefix . 'hgmh_wildarten';
+        $eigenjagdbezirke_table = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
+
+        // Resolve wildart_id by name
+        $wildart_name = isset($data['game_species']) ? sanitize_text_field($data['game_species']) : '';
+        $wildart_id   = 0;
+        if ( $wildart_name ) {
+            $wildart_id = (int) $wpdb->get_var( $wpdb->prepare(
+                "SELECT id FROM $wildarten_table WHERE name = %s AND is_active = 1",
+                $wildart_name
+            ) );
+        }
+
+        // Resolve eigenjagdbezirk_id by name (empty → 0 for wildarts without Jagdbezirke)
+        $ejb_name = isset($data['eigenjagdbezirk']) ? sanitize_text_field($data['eigenjagdbezirk']) : '';
+        $ejb_id   = 0;
+        if ( $ejb_name ) {
+            $ejb_id = (int) $wpdb->get_var( $wpdb->prepare(
+                "SELECT id FROM $eigenjagdbezirke_table WHERE name = %s AND is_active = 1",
+                $ejb_name
+            ) );
+        }
+
+        $insert_data = array(
+            'wildart_id'           => $wildart_id,
+            'eigenjagdbezirk_id'   => $ejb_id,
+            'harvest_date'         => isset($data['harvest_date'])   ? sanitize_text_field($data['harvest_date'])      : '',
+            'category'             => isset($data['category'])       ? sanitize_text_field($data['category'])          : '',
+            'wus_number'           => isset($data['wus_number'])     ? sanitize_text_field($data['wus_number'])        : '',
+            'notes'                => isset($data['notes'])          ? sanitize_textarea_field($data['notes'])         : '',
+            'internal_note'        => isset($data['internal_note'])  ? sanitize_textarea_field($data['internal_note']) : '',
+            'submitted_by_user_id' => isset($data['user_id'])        ? absint($data['user_id'])                        : get_current_user_id(),
+            'submitted_by_email'   => isset($data['submitter_email']) ? sanitize_email($data['submitter_email'])       : '',
+            'status'               => isset($data['status'])         ? sanitize_text_field($data['status'])            : 'pending_email',
+        );
+
+        $result = $wpdb->insert(
+            $this->submissions_table,
+            $insert_data,
+            array('%d', '%d', '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s')
+        );
+
+        if ( $result === false && defined('WP_DEBUG') && WP_DEBUG ) {
+            error_log('AHGMH insert error: ' . $wpdb->last_error);
+        }
+
+        return $result ? $wpdb->insert_id : false;
+    }
+
+    /**
+     * WHERE fragment restricting a query to statuses that count towards IST values.
+     *
+     * @param string $alias Table alias of the submissions table
+     * @return string SQL snippet
+     */
+    public function counted_status_sql(string $alias = 's'): string {
+        $statuses = "'" . implode("','", self::COUNTED_STATUSES) . "'";
+        return "$alias.status IN ($statuses)";
+    }
+
+    /**
+     * Shared JOIN fragment for enriched submission queries.
+     *
+     * @return string SQL snippet
+     */
+    private function submission_joins() {
+        $wpdb = $this->wpdb;
+        $w  = $wpdb->prefix . 'hgmh_wildarten';
+        $e  = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
+        $jm = $wpdb->prefix . 'hgmh_jagdbezirk_meldegruppen';
+        $m  = $wpdb->prefix . 'hgmh_meldegruppen';
+        return "LEFT JOIN $w w ON s.wildart_id = w.id
+                LEFT JOIN $e e ON s.eigenjagdbezirk_id = e.id
+                LEFT JOIN $jm jm ON e.id = jm.jagdbezirk_id
+                LEFT JOIN $m m ON jm.meldegruppe_id = m.id";
+    }
+
+    /**
+     * Get all form submissions
+     *
+     * @param int  $limit        Number of results (0 = unlimited)
+     * @param int  $offset       Offset for pagination
+     * @param bool $approved_only Only return approved submissions
+     * @return array
+     */
+    public function get_submissions($limit = 10, $offset = 0, $approved_only = false) {
+        $wpdb = $this->wpdb;
+
+        $query = "SELECT s.*, w.name AS wildart_name, e.name AS eigenjagdbezirk_name, m.name AS meldegruppe_name
+                  FROM $this->submissions_table s
+                  " . $this->submission_joins();
+
+        if ($approved_only) {
+            $query .= " WHERE s.status = 'approved'";
+        }
+
+        $query .= " ORDER BY s.submitted_at DESC";
+
+        if ($limit > 0) {
+            $query .= $wpdb->prepare(" LIMIT %d OFFSET %d", $limit, $offset);
+        }
+
+        return $wpdb->get_results($query, ARRAY_A) ?: array();
+    }
+
+    /**
+     * Get a single submission by ID
+     *
+     * Unlike find(): returns an associative array (ARRAY_A) instead of an object; same columns.
+     *
+     * @param int $id Submission ID
+     * @return array|null
+     */
+    public function find_as_array($id) {
+        $wpdb = $this->wpdb;
+
+        $query = $wpdb->prepare(
+            "SELECT s.*, w.name AS wildart_name, e.name AS eigenjagdbezirk_name, m.name AS meldegruppe_name
+             FROM $this->submissions_table s
+             " . $this->submission_joins() . "
+             WHERE s.id = %d",
+            $id
+        );
+
+        return $wpdb->get_row($query, ARRAY_A);
+    }
+
+    /**
+     * Count total submissions
+     *
+     * Unlike count_by_status(): without $approved_only it counts every status; no obmann filter.
+     *
+     * @param bool $approved_only Only count approved submissions
+     * @return int
+     */
+    public function count_submissions($approved_only = false) {
+        $wpdb = $this->wpdb;
+
+        $query = "SELECT COUNT(*) FROM $this->submissions_table";
+
+        if ($approved_only) {
+            $query .= " WHERE status = 'approved'";
+        }
+
+        return (int) $wpdb->get_var($query);
+    }
+
+    /**
+     * Count submissions this month
+     *
+     * @return int Count of submissions this month
+     */
+    public function count_submissions_this_month() {
+        $wpdb = $this->wpdb;
+
+        $current_month = gmdate('m');
+        $current_year  = gmdate('Y');
+
+        $query = $wpdb->prepare(
+            "SELECT COUNT(*) FROM $this->submissions_table
+             WHERE MONTH(submitted_at) = %s
+             AND YEAR(submitted_at) = %s",
+            $current_month, $current_year
+        );
+
+        return (int) $wpdb->get_var($query);
+    }
+
+    /**
+     * Count active users (users who have submitted)
+     *
+     * @return int Count of active users
+     */
+    public function count_active_users() {
+        $wpdb = $this->wpdb;
+
+        $query = "SELECT COUNT(DISTINCT submitted_by_user_id) FROM $this->submissions_table WHERE submitted_by_user_id > 0";
+        return (int) $wpdb->get_var($query);
+    }
+
+    /**
+     * Count submissions by species and category
+     *
+     * @param string $species  Wildart name
+     * @param string $category Category name
+     * @return int Count of submissions
+     */
+    public function count_submissions_by_species_category($species, $category) {
+        $wpdb = $this->wpdb;
+
+        $w = $wpdb->prefix . 'hgmh_wildarten';
+
+        $query = $wpdb->prepare(
+            "SELECT COUNT(*) FROM $this->submissions_table s
+             INNER JOIN $w w ON s.wildart_id = w.id
+             WHERE w.name = %s AND s.category = %s AND " . $this->counted_status_sql(),
+            $species, $category
+        );
+
+        return (int) $wpdb->get_var($query);
+    }
+
+    /**
+     * Update a submission
+     *
+     * Unlike update(): accepts any column (no whitelist), does not sanitize, skips null and ''
+     * values (update() writes '') and returns false when nothing is left to write.
+     *
+     * @param int   $id   Submission ID
+     * @param array $data Updated data (new schema field names)
+     * @return bool
+     */
+    public function update_nonempty_fields($id, $data) {
+        $wpdb = $this->wpdb;
+
+        $integer_fields = array(
+            'wildart_id', 'eigenjagdbezirk_id',
+            'submitted_by_user_id', 'approved_by_user_id', 'time_to_approval',
+        );
+
+        $filtered_data = array();
+        foreach ($data as $key => $value) {
+            if ($value !== null && $value !== '') {
+                $filtered_data[$key] = $value;
+            }
+        }
+
+        if (empty($filtered_data)) {
+            return false;
+        }
+
+        $formats = array();
+        foreach ($filtered_data as $key => $value) {
+            $formats[] = in_array($key, $integer_fields, true) ? '%d' : '%s';
+        }
+
+        $result = $wpdb->update(
+            $this->submissions_table,
+            $filtered_data,
+            array('id' => $id),
+            $formats,
+            array('%d')
+        );
+
+        return $result !== false;
+    }
+
+    /**
+     * Delete all submissions for a specific species
+     *
+     * @param string $species Wildart name
+     * @return bool
+     */
+    public function delete_submissions_by_species($species) {
+        $wpdb = $this->wpdb;
+
+        $w = $wpdb->prefix . 'hgmh_wildarten';
+
+        $wildart_id = (int) $wpdb->get_var( $wpdb->prepare(
+            "SELECT id FROM $w WHERE name = %s",
+            sanitize_text_field($species)
+        ) );
+
+        if ( ! $wildart_id ) {
+            return false;
+        }
+
+        $result = $wpdb->delete(
+            $this->submissions_table,
+            array('wildart_id' => $wildart_id),
+            array('%d')
+        );
+
+        return $result !== false;
+    }
+
+    /**
+     * Get submission counts per category.
+     * Only statuses in COUNTED_STATUSES are counted.
+     *
+     * @param string $species      Wildart name (optional)
+     * @param string $meldegruppe  Meldegruppe name (optional)
+     * @param string $jagdbezirk   Eigenjagdbezirk name (optional)
+     * @return array category => count
+     */
+    public function get_category_counts($species = '', $meldegruppe = '', $jagdbezirk = '') {
+        $wpdb = $this->wpdb;
+
+        $w  = $wpdb->prefix . 'hgmh_wildarten';
+        $e  = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
+        $jm = $wpdb->prefix . 'hgmh_jagdbezirk_meldegruppen';
+        $m  = $wpdb->prefix . 'hgmh_meldegruppen';
+
+        $query = "SELECT s.category, COUNT(*) as count
+                  FROM $this->submissions_table s
+                  LEFT JOIN $w w  ON s.wildart_id = w.id
+                  LEFT JOIN $e e  ON s.eigenjagdbezirk_id = e.id
+                  LEFT JOIN $jm jm ON e.id = jm.jagdbezirk_id
+                  LEFT JOIN $m m  ON jm.meldegruppe_id = m.id
+                  WHERE s.category != '' AND " . $this->counted_status_sql();
+
+        if (!empty($species)) {
+            $query .= $wpdb->prepare(" AND w.name = %s", $species);
+        }
+
+        if (!empty($meldegruppe)) {
+            $query .= $wpdb->prepare(" AND m.name = %s", $meldegruppe);
+        }
+
+        if (!empty($jagdbezirk)) {
+            $query .= $wpdb->prepare(" AND e.name = %s", $jagdbezirk);
+        }
+
+        $query .= " GROUP BY s.category";
+        $results = $wpdb->get_results($query, ARRAY_A);
+
+        $counts = array();
+        foreach ($results as $result) {
+            $counts[$result['category']] = (int) $result['count'];
+        }
+
+        return $counts;
+    }
+
+    /**
+     * Get submissions filtered by species
+     *
+     * @param int    $limit        Number of results (0 = unlimited)
+     * @param int    $offset       Offset for pagination
+     * @param string $species      Wildart name (optional)
+     * @param bool   $approved_only Only return approved submissions
+     * @return array
+     */
+    public function get_submissions_by_species($limit = 10, $offset = 0, $species = '', $approved_only = false) {
+        $wpdb = $this->wpdb;
+
+        $query = "SELECT s.*, w.name AS wildart_name, e.name AS eigenjagdbezirk_name, m.name AS meldegruppe_name
+                  FROM $this->submissions_table s
+                  " . $this->submission_joins();
+
+        $where = array();
+
+        if (!empty($species)) {
+            $where[] = $wpdb->prepare("w.name = %s", $species);
+        }
+
+        if ($approved_only) {
+            $where[] = "s.status = 'approved'";
+        }
+
+        if ($where) {
+            $query .= " WHERE " . implode(" AND ", $where);
+        }
+
+        $query .= " ORDER BY s.submitted_at DESC";
+
+        if ($limit > 0) {
+            $query .= $wpdb->prepare(" LIMIT %d OFFSET %d", $limit, $offset);
+        }
+
+        return $wpdb->get_results($query, ARRAY_A) ?: array();
+    }
+
+    /**
+     * Count submissions filtered by species
+     *
+     * @param string $species      Wildart name (optional)
+     * @param bool   $approved_only Only count approved submissions
+     * @return int
+     */
+    public function count_submissions_by_species($species = '', $approved_only = false) {
+        $wpdb = $this->wpdb;
+
+        $w = $wpdb->prefix . 'hgmh_wildarten';
+
+        $query = "SELECT COUNT(*) FROM $this->submissions_table s
+                  LEFT JOIN $w w ON s.wildart_id = w.id";
+
+        $where = array();
+
+        if (!empty($species)) {
+            $where[] = $wpdb->prepare("w.name = %s", $species);
+        }
+
+        if ($approved_only) {
+            $where[] = "s.status = 'approved'";
+        }
+
+        if ($where) {
+            $query .= " WHERE " . implode(" AND ", $where);
+        }
+
+        return (int) $wpdb->get_var($query);
+    }
+
+    /**
+     * Get submissions filtered by species and meldegruppe
+     *
+     * @param string $species      Wildart name
+     * @param string $meldegruppe  Meldegruppe name
+     * @param int    $limit        Number of results (0 = unlimited)
+     * @param int    $offset       Offset for pagination
+     * @param bool   $approved_only Only return approved submissions
+     * @return array
+     */
+    public function get_submissions_by_species_and_meldegruppe($species, $meldegruppe, $limit = 10, $offset = 0, $approved_only = false) {
+        $wpdb = $this->wpdb;
+
+        if (empty($species) || empty($meldegruppe)) {
+            return array();
+        }
+
+        $query = "SELECT s.*, w.name AS wildart_name, e.name AS eigenjagdbezirk_name, m.name AS meldegruppe_name
+                  FROM $this->submissions_table s
+                  " . $this->submission_joins() . "
+                  WHERE w.name = %s AND m.name = %s";
+
+        if ($approved_only) {
+            $query .= " AND s.status = 'approved'";
+        }
+
+        $query .= " ORDER BY s.submitted_at DESC";
+
+        if ($limit > 0) {
+            $query .= $wpdb->prepare(" LIMIT %d OFFSET %d", $limit, $offset);
+        }
+
+        return $wpdb->get_results($wpdb->prepare($query, $species, $meldegruppe), ARRAY_A) ?: array();
+    }
+
+    /**
+     * Count submissions filtered by species and meldegruppe
+     *
+     * @param string $species      Wildart name
+     * @param string $meldegruppe  Meldegruppe name
+     * @param bool   $approved_only Only count approved submissions
+     * @return int
+     */
+    public function count_submissions_by_species_and_meldegruppe($species, $meldegruppe, $approved_only = false) {
+        $wpdb = $this->wpdb;
+
+        if (empty($species) || empty($meldegruppe)) {
+            return 0;
+        }
+
+        $w  = $wpdb->prefix . 'hgmh_wildarten';
+        $e  = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
+        $jm = $wpdb->prefix . 'hgmh_jagdbezirk_meldegruppen';
+        $m  = $wpdb->prefix . 'hgmh_meldegruppen';
+
+        $query = "SELECT COUNT(*)
+                  FROM $this->submissions_table s
+                  LEFT JOIN $w w  ON s.wildart_id = w.id
+                  LEFT JOIN $e e  ON s.eigenjagdbezirk_id = e.id
+                  LEFT JOIN $jm jm ON e.id = jm.jagdbezirk_id
+                  LEFT JOIN $m m  ON jm.meldegruppe_id = m.id
+                  WHERE w.name = %s AND m.name = %s";
+
+        if ($approved_only) {
+            $query .= " AND s.status = 'approved'";
+        }
+
+        return (int) $wpdb->get_var($wpdb->prepare($query, $species, $meldegruppe));
+    }
+
+    /**
+     * Get submissions filtered by meldegruppe only
+     *
+     * @param string $meldegruppe  Meldegruppe name
+     * @param int    $limit        Number of results (0 = unlimited)
+     * @param int    $offset       Offset for pagination
+     * @param bool   $approved_only Only return approved submissions
+     * @return array
+     */
+    public function get_submissions_by_meldegruppe($meldegruppe, $limit = 10, $offset = 0, $approved_only = false) {
+        $wpdb = $this->wpdb;
+
+        if (empty($meldegruppe)) {
+            return array();
+        }
+
+        $query = "SELECT s.*, w.name AS wildart_name, e.name AS eigenjagdbezirk_name, m.name AS meldegruppe_name
+                  FROM $this->submissions_table s
+                  " . $this->submission_joins() . "
+                  WHERE m.name = %s";
+
+        if ($approved_only) {
+            $query .= " AND s.status = 'approved'";
+        }
+
+        $query .= " ORDER BY s.submitted_at DESC";
+
+        if ($limit > 0) {
+            $query .= $wpdb->prepare(" LIMIT %d OFFSET %d", $limit, $offset);
+        }
+
+        return $wpdb->get_results($wpdb->prepare($query, $meldegruppe), ARRAY_A) ?: array();
+    }
+
+    /**
+     * Count submissions filtered by meldegruppe only
+     *
+     * @param string $meldegruppe  Meldegruppe name
+     * @param bool   $approved_only Only count approved submissions
+     * @return int
+     */
+    public function count_submissions_by_meldegruppe($meldegruppe, $approved_only = false) {
+        $wpdb = $this->wpdb;
+
+        if (empty($meldegruppe)) {
+            return 0;
+        }
+
+        $e  = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
+        $jm = $wpdb->prefix . 'hgmh_jagdbezirk_meldegruppen';
+        $m  = $wpdb->prefix . 'hgmh_meldegruppen';
+
+        $query = "SELECT COUNT(*)
+                  FROM $this->submissions_table s
+                  LEFT JOIN $e e  ON s.eigenjagdbezirk_id = e.id
+                  LEFT JOIN $jm jm ON e.id = jm.jagdbezirk_id
+                  LEFT JOIN $m m  ON jm.meldegruppe_id = m.id
+                  WHERE m.name = %s";
+
+        if ($approved_only) {
+            $query .= " AND s.status = 'approved'";
+        }
+
+        return (int) $wpdb->get_var($wpdb->prepare($query, $meldegruppe));
+    }
+
+    /**
+     * Check if WUS number already exists in database
+     *
+     * @param string $wus_number The WUS number to check
+     * @return bool True if WUS exists, false otherwise
+     */
+    public function check_wus_exists($wus_number) {
+        $wpdb = $this->wpdb;
+
+        $count = $wpdb->get_var( $wpdb->prepare(
+            "SELECT COUNT(*) FROM $this->submissions_table WHERE wus_number = %s",
+            $wus_number
+        ) );
+
+        return (int) $count > 0;
+    }
+
+    /**
+     * Delete all submissions (used when changing meldegruppen configuration)
+     */
+    public function delete_all_submissions() {
+        $wpdb = $this->wpdb;
+        
+        $result = $wpdb->query("DELETE FROM $this->submissions_table");
+        return $result !== false;
+    }
+
+    /**
+     * Count submissions by species, category and meldegruppe
+     * 
+     * @param string $species Species name
+     * @param string $category Category name
+     * @param string $meldegruppe Meldegruppe name
+     * @return int
+     */
+    public function count_submissions_by_species_category_meldegruppe($species, $category, $meldegruppe) {
+        $wpdb = $this->wpdb;
+
+        $w  = $wpdb->prefix . 'hgmh_wildarten';
+        $e  = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
+        $jm = $wpdb->prefix . 'hgmh_jagdbezirk_meldegruppen';
+        $m  = $wpdb->prefix . 'hgmh_meldegruppen';
+
+        return (int) $wpdb->get_var($wpdb->prepare("
+            SELECT COUNT(*)
+            FROM {$this->submissions_table} s
+            LEFT JOIN $w w  ON s.wildart_id = w.id
+            LEFT JOIN $e e  ON s.eigenjagdbezirk_id = e.id
+            LEFT JOIN $jm jm ON e.id = jm.jagdbezirk_id
+            LEFT JOIN $m m  ON jm.meldegruppe_id = m.id
+            WHERE w.name = %s
+              AND s.category = %s
+              AND m.name = %s
+              AND " . $this->counted_status_sql() . "
+        ", sanitize_text_field($species), sanitize_text_field($category), sanitize_text_field($meldegruppe)));
+    }
+
+    /**
+     * Count submissions this month by status
+     *
+     * @return array Array with counts per status
+     */
+    public function count_submissions_this_month_by_status() {
+        $wpdb = $this->wpdb;
+
+        $current_month = date('m');
+        $current_year = date('Y');
+
+        $results = $wpdb->get_results($wpdb->prepare(
+            "SELECT status, COUNT(*) as count FROM $this->submissions_table
+             WHERE MONTH(created_at) = %s
+             AND YEAR(created_at) = %s
+             GROUP BY status",
+            $current_month, $current_year
+        ));
+
+        $status_counts = array(
+            'pending' => 0,
+            'approved' => 0,
+            'rejected' => 0,
+            'total' => 0
+        );
+
+        foreach ($results as $row) {
+            $status = strtolower($row->status);
+            if (isset($status_counts[$status])) {
+                $status_counts[$status] = (int) $row->count;
+            }
+            $status_counts['total'] += (int) $row->count;
+        }
+
+        return $status_counts;
+    }
+
+    /**
+     * Count submissions last month
+     *
+     * @return int Count of submissions last month
+     */
+    public function count_submissions_last_month() {
+        $wpdb = $this->wpdb;
+
+        $last_month = date('m', strtotime('-1 month'));
+        $last_month_year = date('Y', strtotime('-1 month'));
+
+        $query = $wpdb->prepare(
+            "SELECT COUNT(*) FROM $this->submissions_table
+             WHERE MONTH(created_at) = %s
+             AND YEAR(created_at) = %s",
+            $last_month, $last_month_year
+        );
+
+        $count = $wpdb->get_var($query);
+
+        return (int) $count;
+    }
+
+    /**
+     * Get status counts by species
+     *
+     * @return array Array with species as keys and status counts as values
+     */
+    public function get_status_counts_by_species() {
+        $wpdb = $this->wpdb;
+
+        $results = $wpdb->get_results(
+            "SELECT game_species, status, COUNT(*) as count
+             FROM $this->submissions_table
+             GROUP BY game_species, status
+             ORDER BY game_species, status"
+        );
+
+        $species_status = array();
+
+        foreach ($results as $row) {
+            $species = $row->game_species;
+            $status = strtolower($row->status);
+
+            if (!isset($species_status[$species])) {
+                $species_status[$species] = array(
+                    'pending' => 0,
+                    'approved' => 0,
+                    'rejected' => 0,
+                    'total' => 0
+                );
+            }
+
+            if (isset($species_status[$species][$status])) {
+                $species_status[$species][$status] = (int) $row->count;
+            }
+            $species_status[$species]['total'] += (int) $row->count;
+        }
+
+        return $species_status;
     }
 }

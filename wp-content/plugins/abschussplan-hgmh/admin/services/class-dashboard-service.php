@@ -15,23 +15,23 @@ class AHGMH_Dashboard_Service {
      * Get dashboard statistics
      */
     public function get_dashboard_stats() {
-        $database = abschussplan_hgmh()->database;
+        $submission_repo = new HGMH_Submission_Repository();
 
-        $total_submissions = $database->count_submissions();
-        $submissions_this_month = $database->count_submissions_this_month();
-        $submissions_last_month = $database->count_submissions_last_month();
-        $this_month_by_status = $database->count_submissions_this_month_by_status();
-        $active_users = $database->count_active_users();
+        $total_submissions = $submission_repo->count_submissions();
+        $submissions_this_month = $submission_repo->count_submissions_this_month();
+        $submissions_last_month = $submission_repo->count_submissions_last_month();
+        $this_month_by_status = $submission_repo->count_submissions_this_month_by_status();
+        $active_users = $submission_repo->count_active_users();
         $species = get_option('ahgmh_species', array('Rotwild', 'Damwild'));
         $species_progress = $this->get_species_progress();
-        $recent_submissions = $database->get_submissions(5, 0);
-        $category_counts = $database->get_category_counts();
-        $species_status_counts = $database->get_status_counts_by_species();
+        $recent_submissions = $submission_repo->get_submissions(5, 0);
+        $category_counts = $submission_repo->get_category_counts();
+        $species_status_counts = $submission_repo->get_status_counts_by_species();
 
         // Get species statistics
         $species_stats = array();
         foreach ($species as $species_name) {
-            $species_stats[$species_name] = $database->count_submissions_by_species($species_name);
+            $species_stats[$species_name] = $submission_repo->count_submissions_by_species($species_name);
         }
 
         // Calculate month comparison
@@ -65,6 +65,7 @@ class AHGMH_Dashboard_Service {
     private function get_species_progress() {
         $species = get_option('ahgmh_species', array('Rotwild', 'Damwild'));
         $progress_data = array();
+        $submission_repo = new HGMH_Submission_Repository();
         
         foreach ($species as $species_name) {
             $categories = get_option('ahgmh_categories', array());
@@ -76,7 +77,7 @@ class AHGMH_Dashboard_Service {
                 $limits = get_option($limit_key, array());
                 $limit = isset($limits[$category]) ? intval($limits[$category]) : 0;
                 
-                $current = abschussplan_hgmh()->database->count_submissions_by_species_category($species_name, $category);
+                $current = $submission_repo->count_submissions_by_species_category($species_name, $category);
                 
                 $total_limit += $limit;
                 $total_current += $current;
@@ -135,10 +136,10 @@ class AHGMH_Dashboard_Service {
      * Get last submission information for dashboard
      */
     public function get_last_submission_info() {
-        $database = abschussplan_hgmh()->database;
+        $submission_repo = new HGMH_Submission_Repository();
         
         // Get most recent submission
-        $recent_submissions = $database->get_submissions(1, 0);
+        $recent_submissions = $submission_repo->get_submissions(1, 0);
         
         if (!empty($recent_submissions)) {
             $last_submission = $recent_submissions[0];

@@ -157,7 +157,7 @@ class AHGMH_Form_Handler {
         $limit = isset($_GET['abschuss_limit']) ? max(1, intval($_GET['abschuss_limit'])) : intval($atts['limit']);
         
         // Get submissions data with permission filtering
-        $database = abschussplan_hgmh()->database;
+        $submission_repo = new HGMH_Submission_Repository();
         $species = sanitize_text_field($atts['species']);
         $meldegruppe = sanitize_text_field($atts['meldegruppe']);
         $user_id = get_current_user_id();
@@ -167,31 +167,31 @@ class AHGMH_Form_Handler {
             // Vorstand: Can use all parameters freely
             if (!empty($species) && !empty($meldegruppe)) {
                 // Both species and meldegruppe specified
-                $submissions = $database->get_submissions_by_species_and_meldegruppe($species, $meldegruppe, $limit, ($page - 1) * $limit);
-                $total_count = $database->count_submissions_by_species_and_meldegruppe($species, $meldegruppe);
+                $submissions = $submission_repo->get_submissions_by_species_and_meldegruppe($species, $meldegruppe, $limit, ($page - 1) * $limit);
+                $total_count = $submission_repo->count_submissions_by_species_and_meldegruppe($species, $meldegruppe);
             } else if (!empty($species)) {
                 // Only species specified - FIX: correct parameter order (limit, offset, species)
-                $submissions = $database->get_submissions_by_species($limit, ($page - 1) * $limit, $species);
-                $total_count = $database->count_submissions_by_species($species);
+                $submissions = $submission_repo->get_submissions_by_species($limit, ($page - 1) * $limit, $species);
+                $total_count = $submission_repo->count_submissions_by_species($species);
             } else {
                 // No filters - all submissions
-                $submissions = $database->get_submissions($limit, ($page - 1) * $limit);
-                $total_count = $database->count_submissions();
+                $submissions = $submission_repo->get_submissions($limit, ($page - 1) * $limit);
+                $total_count = $submission_repo->count_submissions();
             }
         } else {
             // Obmann: Show ALL submissions (use EXACT same logic as Vorstand)
             if (!empty($species) && !empty($meldegruppe)) {
                 // Filter by both species and meldegruppe
-                $submissions = $database->get_submissions_by_species_and_meldegruppe($species, $meldegruppe, $limit, ($page - 1) * $limit);
-                $total_count = $database->count_submissions_by_species_and_meldegruppe($species, $meldegruppe);
+                $submissions = $submission_repo->get_submissions_by_species_and_meldegruppe($species, $meldegruppe, $limit, ($page - 1) * $limit);
+                $total_count = $submission_repo->count_submissions_by_species_and_meldegruppe($species, $meldegruppe);
             } elseif (!empty($species)) {
                 // Filter by species only - SAME AS VORSTAND
-                $submissions = $database->get_submissions_by_species($limit, ($page - 1) * $limit, $species);
-                $total_count = $database->count_submissions_by_species($species);
+                $submissions = $submission_repo->get_submissions_by_species($limit, ($page - 1) * $limit, $species);
+                $total_count = $submission_repo->count_submissions_by_species($species);
             } else {
                 // No filters - all submissions - SAME AS VORSTAND
-                $submissions = $database->get_submissions($limit, ($page - 1) * $limit);
-                $total_count = $database->count_submissions();
+                $submissions = $submission_repo->get_submissions($limit, ($page - 1) * $limit);
+                $total_count = $submission_repo->count_submissions();
             }
         }
         
@@ -233,27 +233,27 @@ class AHGMH_Form_Handler {
 
         // Get submissions data without permission filtering
         // Only show approved submissions in public summary table
-        $database = abschussplan_hgmh()->database;
+        $submission_repo = new HGMH_Submission_Repository();
         $species = sanitize_text_field($atts['species']);
         $meldegruppe = sanitize_text_field($atts['meldegruppe']);
 
         // Apply filtering based on parameters - always use approved_only = true for public view
         if (!empty($species) && !empty($meldegruppe)) {
             // Both species and meldegruppe specified
-            $submissions = $database->get_submissions_by_species_and_meldegruppe($species, $meldegruppe, $limit, ($page - 1) * $limit, true);
-            $total_count = $database->count_submissions_by_species_and_meldegruppe($species, $meldegruppe, true);
+            $submissions = $submission_repo->get_submissions_by_species_and_meldegruppe($species, $meldegruppe, $limit, ($page - 1) * $limit, true);
+            $total_count = $submission_repo->count_submissions_by_species_and_meldegruppe($species, $meldegruppe, true);
         } else if (!empty($species)) {
             // Only species specified
-            $submissions = $database->get_submissions_by_species($limit, ($page - 1) * $limit, $species, true);
-            $total_count = $database->count_submissions_by_species($species, true);
+            $submissions = $submission_repo->get_submissions_by_species($limit, ($page - 1) * $limit, $species, true);
+            $total_count = $submission_repo->count_submissions_by_species($species, true);
         } else if (!empty($meldegruppe)) {
             // Only meldegruppe specified
-            $submissions = $database->get_submissions_by_meldegruppe($meldegruppe, $limit, ($page - 1) * $limit, true);
-            $total_count = $database->count_submissions_by_meldegruppe($meldegruppe, true);
+            $submissions = $submission_repo->get_submissions_by_meldegruppe($meldegruppe, $limit, ($page - 1) * $limit, true);
+            $total_count = $submission_repo->count_submissions_by_meldegruppe($meldegruppe, true);
         } else {
             // No filters - all submissions (but only approved ones)
-            $submissions = $database->get_submissions($limit, ($page - 1) * $limit, true);
-            $total_count = $database->count_submissions(true);
+            $submissions = $submission_repo->get_submissions($limit, ($page - 1) * $limit, true);
+            $total_count = $submission_repo->count_submissions(true);
         }
         
         $total_pages = ceil($total_count / $limit);
@@ -462,8 +462,7 @@ class AHGMH_Form_Handler {
             } elseif ($wus_number < 1000000 || $wus_number > 9999999) {
                 $errors['field3'] = __('WUS muss zwischen 1000000 und 9999999 liegen.', 'abschussplan-hgmh');
             } else {
-                $database = abschussplan_hgmh()->database;
-                if ($database->check_wus_exists($wus_number)) {
+                if ((new HGMH_Submission_Repository())->check_wus_exists($wus_number)) {
                     $errors['field3'] = __('Diese WUS-Nummer ist bereits vergeben. Bitte geben Sie eine andere WUS-Nummer an.', 'abschussplan-hgmh');
                 }
             }
@@ -488,8 +487,7 @@ class AHGMH_Form_Handler {
             'status'         => 'approved', // Logged-in Obmann submissions are auto-approved
         );
         
-        $database = abschussplan_hgmh()->database;
-        $submission_id = $database->insert_submission($data);
+        $submission_id = (new HGMH_Submission_Repository())->create_from_names($data);
 
         if ($submission_id) {
             hege_send_log( 'submission_created', array( 'species' => $game_species ) );
@@ -585,8 +583,7 @@ class AHGMH_Form_Handler {
      * @param string $meldegruppe Meldegruppe filter
      */
     private function get_category_counts($species = '', $meldegruppe = '') {
-        $database = abschussplan_hgmh()->database;
-        return $database->get_category_counts($species, $meldegruppe);
+        return (new HGMH_Submission_Repository())->get_category_counts($species, $meldegruppe);
     }
 
     /**
