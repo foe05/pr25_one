@@ -69,7 +69,9 @@ Das Skript `admin/assets/modules/obmann-management.js` wurde nur für eine Admin
 - Admin-Seite aufgeteilt: `class-admin-page-modern.php` enthält nur noch Menü und Assets; Seiten und AJAX-Aktionen liegen in `admin/controllers/` und `admin/views/`.
 - Datenbank-Handler aufgeteilt: `AHGMH_Database_Handler` enthält nur noch Schema-Methoden und kurze, als veraltet markierte Weiterleitungen.
 - Dokumentation auf den echten Stand gebracht (README, REST-API, bekannte Lücken); Altlasten ins Archiv, Plugin-ZIPs und Debug-Skripte aus dem Repository entfernt.
-- `bin/build-zip.sh` baut die Installations-ZIP (nur Laufzeitdateien).
+- `bin/build-zip.sh` baut die Installations-ZIP (nur Laufzeitdateien) aus dem committeten Stand.
+- Keine PHP-8.4-Deprecation-Hinweise mehr aus dem Plugin (`fputcsv` ohne `$escape`, `strtotime(null)` im Dashboard); Ausgaben und CSV-Exporte unverändert.
+- Die Deinstallation (`uninstall.php`) lädt das Meldungs-Repository mit, auf das der Datenbank-Handler verweist.
 
 ---
 

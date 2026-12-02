@@ -16,8 +16,8 @@ Kontingenten (Limits) je Wildart, Kategorie und Meldegruppe.
    Daten aus älteren Versionen werden dabei **nicht** übernommen: die Datenmigrationen 001–004 laufen nur über den
    Knopf „Ausfuehren“ je Migration unter *Abschussplan → Einstellungen → Migrationen*. Vor dem Update einer
    2.x-Installation `docs/bekannte-luecken.md`, Abschnitt DATEN (Punkte 1 und 2), lesen.
-3. Unter *Abschussplan → Einrichtung* Wildarten, Kategorien, Meldegruppen und Jagdbezirke anlegen, unter
-   *Abschussplan → Meldungen/Einstellungen* Limits und Obleute pflegen.
+3. Unter *Abschussplan → Einrichtung* Wildarten, Kategorien, Meldegruppen (je Meldegruppe Obmann und Jagdbezirke),
+   Limits und Jagdbezirke pflegen.
 
 ## Rollen
 
