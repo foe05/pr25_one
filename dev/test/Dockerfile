@@ -1,6 +1,12 @@
 # Testumgebung: PHP-CLI + WordPress 7.1.5 + WP-Testbibliothek (wordpress-develop 7.1.5)
+#
+# Gepinnt auf die bisher benutzten Staende (Version + Digest der lokal verwendeten Images, 02.12.2026):
+# php:8.4-cli war 8.4.28, php:7.4-cli war 7.4.33, composer:2 war 2.11.3, WP-CLI-Phar war 3.0.1.
+# Auswahl der PHP-Basis per Build-Argument PHP_VERSION (8.4 | 7.4), wie bisher aus compose.test.yml.
 ARG PHP_VERSION=8.4
-FROM php:${PHP_VERSION}-cli
+FROM php:8.4.28-cli@sha256:150f2510d8d74a01a9dffa2fcaf1ec59050b9b8d6cf5c29ffa32b668f4fa0f01 AS php-8.4
+FROM php:7.4.33-cli@sha256:620a6b9f4d4feef2210026172570465e9d0c1de79766418d3affd09190a7fda5 AS php-7.4
+FROM php-${PHP_VERSION}
 
 ARG WP_VERSION=7.1.5
 
@@ -14,9 +20,11 @@ RUN if grep -q bullseye /etc/os-release; then \
  && docker-php-ext-install mysqli zip \
  && rm -rf /var/lib/apt/lists/*
 
-COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.3@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365 /usr/bin/composer /usr/local/bin/composer
 
-RUN curl -fsSL -o /usr/local/bin/wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
+# WP-CLI 3.0.1 (Release-Phar, sha256 identisch mit dem bisher von gh-pages geladenen Phar)
+RUN curl -fsSL -o /usr/local/bin/wp https://github.com/wp-cli/wp-cli/releases/download/v3.0.1/wp-cli-3.0.1.phar \
+ && echo "9fa301a5a49818abc77f5a0c70656978487cefc53150c1abc3ac2562d733a161  /usr/local/bin/wp" | sha256sum -c - \
  && chmod +x /usr/local/bin/wp
 
 # WordPress-Core

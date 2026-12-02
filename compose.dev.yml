@@ -28,7 +28,7 @@ x-wp-volumes: &wp-volumes
 
 services:
   db:
-    image: mysql:8.0
+    image: mysql:8.0.46@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
     environment:
       MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
       MYSQL_DATABASE: wordpress
@@ -41,7 +41,7 @@ services:
       retries: 40
 
   wordpress:
-    image: wordpress:7.1.5-php8.4-apache
+    image: wordpress:7.1.5-php8.4-apache@sha256:7aa67f566e296026d1c318fd052d8d32dca54382cf834a8083c147a5ecc53f23
     depends_on:
       db:
         condition: service_healthy
@@ -52,7 +52,7 @@ services:
 
   # Nur per `docker compose -f compose.dev.yml run --rm cli ...` (startet nicht mit `up`).
   cli:
-    image: wordpress:cli-php8.4
+    image: wordpress:cli-3.0.1-php8.4@sha256:ac1e8d3fbf616eba4d84bb6dab9c24e8f7c0f2ee8c05ed71c2a212c09e2ba98c
     profiles: ["cli"]
     depends_on:
       db:
