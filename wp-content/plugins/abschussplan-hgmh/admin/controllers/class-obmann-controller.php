@@ -61,8 +61,7 @@ class AHGMH_Obmann_Controller {
         }
         
         // Validate that meldegruppe exists for this wildart
-        $database = abschussplan_hgmh()->database;
-        if (!$database->meldegruppe_exists_for_wildart($wildart, $meldegruppe)) {
+        if (!(new AHGMH_Meldegruppe_Repository())->exists_unsanitized($wildart, $meldegruppe)) {
             wp_send_json_error(__('Meldegruppe existiert nicht für diese Wildart', 'abschussplan-hgmh'));
         }
         

@@ -43,8 +43,7 @@ class AHGMH_Export_View {
                             <select name="export_meldegruppe" id="export_meldegruppe">
                                 <option value="">Alle Meldegruppen</option>
                                 <?php
-                                $database = abschussplan_hgmh()->database;
-                                $all_meldegruppen = $database->get_all_meldegruppen();
+                                $all_meldegruppen = (new AHGMH_Meldegruppe_Repository())->get_all_names_from_table();
                                 foreach ($all_meldegruppen as $meldegruppe) {
                                     echo '<option value="' . esc_attr($meldegruppe) . '">' . esc_html($meldegruppe) . '</option>';
                                 }

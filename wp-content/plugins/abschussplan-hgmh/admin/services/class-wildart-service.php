@@ -54,8 +54,7 @@ class AHGMH_Wildart_Service {
      */
     public function delete_wildart($wildart) {
         // Check if wildart has existing submissions
-        $db_handler = new AHGMH_Database_Handler();
-        if ($db_handler->check_wildart_has_submissions($wildart)) {
+        if ((new AHGMH_Wildart_Repository())->has_submissions($wildart)) {
             throw new Exception('Diese Wildart kann nicht gelöscht werden, da bereits Meldungen existieren.');
         }
 

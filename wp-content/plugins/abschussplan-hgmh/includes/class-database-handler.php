@@ -836,117 +836,45 @@ class AHGMH_Database_Handler {
     }
 
     /**
-     * Check if wildart-specific meldegruppen mode is enabled
-     * 
-     * @return bool
+     * @deprecated Use AHGMH_Meldegruppe_Repository::is_wildart_specific_enabled() (kept for access via abschussplan_hgmh()->database).
      */
     public function is_wildart_specific_enabled() {
-        return (bool) get_option('ahgmh_use_wildart_specific_meldegruppen', false);
+        return (new AHGMH_Meldegruppe_Repository())->is_wildart_specific_enabled();
     }
 
     /**
-     * Toggle wildart-specific meldegruppen mode
-     * 
-     * @param bool $enabled
+     * @deprecated Use AHGMH_Meldegruppe_Repository::set_wildart_specific_mode() (kept for access via abschussplan_hgmh()->database).
      */
     public function set_wildart_specific_mode($enabled) {
-        update_option('ahgmh_use_wildart_specific_meldegruppen', (bool) $enabled);
+        (new AHGMH_Meldegruppe_Repository())->set_wildart_specific_mode($enabled);
     }
 
     /**
-     * Get meldegruppen for a specific wildart
-     * 
-     * @param string $wildart The wildart name (optional, gets all if empty)
-     * @return array Array of meldegruppen
+     * @deprecated Use AHGMH_Meldegruppe_Repository::get_for_wildart_by_mode() (kept for access via abschussplan_hgmh()->database).
      */
     public function get_meldegruppen_for_wildart($wildart = '') {
-        global $wpdb;
-        
-        if (!$this->is_wildart_specific_enabled()) {
-            // Return global meldegruppen from jagdbezirke table
-            return $this->get_global_meldegruppen();
-        }
-        
-        $config_table = $wpdb->prefix . 'hgmh_meldegruppen_config';
-        
-        if (empty($wildart)) {
-            // Get all meldegruppen for all wildarten
-            $query = "SELECT DISTINCT meldegruppe FROM $config_table WHERE is_wildart_specific = 1 ORDER BY meldegruppe";
-            return $wpdb->get_col($query);
-        }
-        
-        $query = $wpdb->prepare(
-            "SELECT meldegruppe FROM $config_table WHERE wildart = %s AND is_wildart_specific = 1 ORDER BY meldegruppe",
-            $wildart
-        );
-        
-        return $wpdb->get_col($query);
+        return (new AHGMH_Meldegruppe_Repository())->get_for_wildart_by_mode($wildart);
     }
 
     /**
-     * Get global meldegruppen from normalized table
-     *
-     * @return array Array of meldegruppe names
+     * @deprecated Use AHGMH_Meldegruppe_Repository::get_global_names() (kept for access via abschussplan_hgmh()->database).
      */
     public function get_global_meldegruppen() {
-        global $wpdb;
-
-        $table = $wpdb->prefix . 'hgmh_meldegruppen';
-
-        return $wpdb->get_col(
-            "SELECT DISTINCT name FROM $table WHERE is_active = 1 ORDER BY name"
-        );
+        return (new AHGMH_Meldegruppe_Repository())->get_global_names();
     }
     
     /**
-     * Check if meldegruppe exists for specific wildart
-     *
-     * @param string $wildart Wildart name
-     * @param string $meldegruppe Meldegruppe name
-     * @return bool True if exists
+     * @deprecated Use AHGMH_Meldegruppe_Repository::exists_unsanitized() (kept for access via abschussplan_hgmh()->database).
      */
     public function meldegruppe_exists_for_wildart($wildart, $meldegruppe) {
-        if (empty($wildart) || empty($meldegruppe)) {
-            return false;
-        }
-        
-        // FIX: use correct meldegruppen source for validation
-        $wildart_meldegruppen = get_option('ahgmh_wildart_meldegruppen', []);
-        $meldegruppen = isset($wildart_meldegruppen[$wildart]) ? $wildart_meldegruppen[$wildart] : ['Gruppe_A', 'Gruppe_B'];
-        return in_array($meldegruppe, $meldegruppen, true);
+        return (new AHGMH_Meldegruppe_Repository())->exists_unsanitized($wildart, $meldegruppe);
     }
 
     /**
-     * Save meldegruppen configuration for a wildart
-     * 
-     * @param string $wildart Wildart name
-     * @param array $meldegruppen Array of meldegruppen 
-     * @param array $jagdbezirke_map Map of meldegruppe -> jagdbezirke array
+     * @deprecated Use AHGMH_Meldegruppe_Repository::save_config_table_rows() (kept for access via abschussplan_hgmh()->database).
      */
     public function save_meldegruppen_config($wildart, $meldegruppen, $jagdbezirke_map = array()) {
-        global $wpdb;
-        
-        $config_table = $wpdb->prefix . 'hgmh_meldegruppen_config';
-        
-        // First, delete existing config for this wildart
-        $wpdb->delete($config_table, array('wildart' => $wildart), array('%s'));
-        
-        // Insert new configuration
-        foreach ($meldegruppen as $meldegruppe) {
-            $jagdbezirke_json = isset($jagdbezirke_map[$meldegruppe]) ? 
-                json_encode($jagdbezirke_map[$meldegruppe]) : '[]';
-            
-            $wpdb->insert(
-                $config_table,
-                array(
-                    'wildart' => $wildart,
-                    'meldegruppe' => $meldegruppe,
-                    'jagdbezirke' => $jagdbezirke_json,
-                    'is_wildart_specific' => 1
-                ),
-                array('%s', '%s', '%s', '%d')
-            );
-        }
+        (new AHGMH_Meldegruppe_Repository())->save_config_table_rows($wildart, $meldegruppen, $jagdbezirke_map);
     }
 
     /**
@@ -1264,18 +1192,10 @@ class AHGMH_Database_Handler {
     }
 
     /**
-     * Get all meldegruppen (for public summary validation)
-     *
-     * @return array Array of all meldegruppe names
+     * @deprecated Use AHGMH_Meldegruppe_Repository::get_all_names_from_table() (kept for access via abschussplan_hgmh()->database).
      */
     public function get_all_meldegruppen() {
-        global $wpdb;
-
-        $table = $wpdb->prefix . 'hgmh_meldegruppen';
-
-        return $wpdb->get_col(
-            "SELECT DISTINCT name FROM $table WHERE name != '' ORDER BY name"
-        ) ?: array();
+        return (new AHGMH_Meldegruppe_Repository())->get_all_names_from_table();
     }
 
     /**
@@ -1618,220 +1538,38 @@ class AHGMH_Database_Handler {
     }
 
     /**
-     * Save wildart (creates or updates wildart-specific settings)
+     * @deprecated Use AHGMH_Wildart_Repository::initialize_settings() (kept for access via abschussplan_hgmh()->database).
      */
     public function save_wildart($wildart_name) {
-        // Sanitize wildart name
-        $wildart_name = sanitize_text_field($wildart_name);
-        
-        if (empty($wildart_name)) {
-            throw new Exception(__('Wildart Name ist erforderlich.', 'abschussplan-hgmh'));
-        }
-        
-        // Initialize empty categories and meldegruppen for new wildart
-        $categories_key = 'ahgmh_categories_' . sanitize_key($wildart_name);
-        if (!get_option($categories_key, false)) {
-            update_option($categories_key, array());
-        }
-        
-        // Initialize wildart-specific meldegruppen configuration
-        $this->initialize_wildart_meldegruppen_config($wildart_name);
-        
-        return true;
+        return (new AHGMH_Wildart_Repository())->initialize_settings($wildart_name);
     }
     
     /**
-     * Delete wildart and optionally its data
+     * @deprecated Use AHGMH_Wildart_Repository::delete_data() (kept for access via abschussplan_hgmh()->database).
      */
     public function delete_wildart($wildart_name, $confirm_delete_data = false) {
-        global $wpdb;
-        
-        $wildart_name = sanitize_text_field($wildart_name);
-        
-        if (empty($wildart_name)) {
-            throw new Exception(__('Wildart Name ist erforderlich.', 'abschussplan-hgmh'));
-        }
-        
-        if ($confirm_delete_data) {
-            // Delete all submissions for this wildart (look up ID first)
-            $w_table    = $wpdb->prefix . 'hgmh_wildarten';
-            $wildart_id = (int) $wpdb->get_var( $wpdb->prepare(
-                "SELECT id FROM $w_table WHERE name = %s",
-                $wildart_name
-            ) );
-
-            if ($wildart_id) {
-                $wpdb->delete($this->table_name, array('wildart_id' => $wildart_id), array('%d'));
-
-                // Remove the wildart entry itself
-                $wpdb->delete($w_table, array('id' => $wildart_id), array('%d'));
-            }
-
-            // Delete wildart-specific meldegruppen configuration
-            $meldegruppen_config_table = $wpdb->prefix . 'hgmh_meldegruppen_config';
-            $deleted_config = $wpdb->delete(
-                $meldegruppen_config_table,
-                array('wildart' => $wildart_name),
-                array('%s')
-            );
-            
-            // Delete wildart-specific limits
-            $limits_table = $wpdb->prefix . 'hgmh_meldegruppen_limits';
-            $deleted_limits = $wpdb->delete(
-                $limits_table,
-                array('wildart' => $wildart_name),
-                array('%s')
-            );
-            
-            // Delete wildart-specific options
-            $categories_key = 'ahgmh_categories_' . sanitize_key($wildart_name);
-            delete_option($categories_key);
-            
-            $limits_key = 'abschuss_category_limits_' . sanitize_key($wildart_name);
-            delete_option($limits_key);
-        }
-        
-        return true;
+        return (new AHGMH_Wildart_Repository())->delete_data($wildart_name, $confirm_delete_data);
     }
     
     /**
-     * Save wildart categories
+     * @deprecated Use AHGMH_Wildart_Repository::save_categories_unchecked() (kept for access via abschussplan_hgmh()->database).
      */
     public function save_wildart_categories($wildart, $categories) {
-        $wildart = sanitize_text_field($wildart);
-        
-        if (empty($wildart)) {
-            throw new Exception(__('Wildart ist erforderlich.', 'abschussplan-hgmh'));
-        }
-        
-        // Sanitize categories
-        $sanitized_categories = array();
-        foreach ($categories as $category) {
-            $category = sanitize_text_field(trim($category));
-            if (!empty($category)) {
-                $sanitized_categories[] = $category;
-            }
-        }
-        
-        // Save categories to wildart-specific option
-        $categories_key = 'ahgmh_categories_' . sanitize_key($wildart);
-        update_option($categories_key, $sanitized_categories);
-        
-        return true;
+        return (new AHGMH_Wildart_Repository())->save_categories_unchecked($wildart, $categories);
     }
     
     /**
-     * Save wildart meldegruppen
+     * @deprecated Use AHGMH_Wildart_Repository::save_meldegruppen_to_config_table() (kept for access via abschussplan_hgmh()->database).
      */
     public function save_wildart_meldegruppen($wildart, $meldegruppen) {
-        global $wpdb;
-        
-        $wildart = sanitize_text_field($wildart);
-        
-        if (empty($wildart)) {
-            throw new Exception(__('Wildart ist erforderlich.', 'abschussplan-hgmh'));
-        }
-        
-        // Sanitize meldegruppen
-        $sanitized_meldegruppen = array();
-        foreach ($meldegruppen as $meldegruppe) {
-            $meldegruppe = sanitize_text_field(trim($meldegruppe));
-            if (!empty($meldegruppe)) {
-                $sanitized_meldegruppen[] = $meldegruppe;
-            }
-        }
-        
-        $meldegruppen_config_table = $wpdb->prefix . 'hgmh_meldegruppen_config';
-        
-        // Clear existing meldegruppen for this wildart
-        $wpdb->delete(
-            $meldegruppen_config_table,
-            array('wildart' => $wildart),
-            array('%s')
-        );
-        
-        // Insert new meldegruppen
-        foreach ($sanitized_meldegruppen as $meldegruppe) {
-            $wpdb->insert(
-                $meldegruppen_config_table,
-                array(
-                    'wildart' => $wildart,
-                    'meldegruppe' => $meldegruppe,
-                    'active' => 1,
-                    'created_at' => current_time('mysql')
-                ),
-                array('%s', '%s', '%d', '%s')
-            );
-        }
-        
-        return true;
+        return (new AHGMH_Wildart_Repository())->save_meldegruppen_to_config_table($wildart, $meldegruppen);
     }
     
     /**
-     * Get overview statistics for a wildart
+     * @deprecated Use AHGMH_Wildart_Repository::get_overview_stats() (kept for access via abschussplan_hgmh()->database).
      */
     public function get_wildart_overview_stats($wildart) {
-        global $wpdb;
-        
-        $wildart = sanitize_text_field($wildart);
-        $categories = get_option('ahgmh_categories_' . sanitize_key($wildart), array());
-        
-        $total_limit = 0;
-        $total_current = 0;
-        
-        foreach ($categories as $category) {
-            // Get default limits for this species
-            $limits = $this->get_meldegruppen_limits($wildart, null);
-            $limit = isset($limits[$category]) ? intval($limits[$category]) : 0;
-            
-            // Count submissions for this species and category
-            $current = $wpdb->get_var($wpdb->prepare("
-                SELECT COUNT(*) 
-                FROM {$this->table_name} 
-                WHERE game_species = %s AND field2 = %s
-            ", $wildart, $category));
-            
-            $total_limit += $limit;
-            $total_current += intval($current);
-        }
-        
-        $percentage = $total_limit > 0 ? round(($total_current / $total_limit) * 100, 1) : 0;
-        
-        $status = 'low';
-        if ($percentage >= 90) {
-            $status = 'high';
-        } elseif ($percentage >= 70) {
-            $status = 'medium';
-        }
-        
-        return array(
-            'current' => $total_current,
-            'limit' => $total_limit,
-            'percentage' => $percentage,
-            'status' => $status
-        );
-    }
-    
-    /**
-     * Initialize wildart-specific meldegruppen configuration
-     */
-    private function initialize_wildart_meldegruppen_config($wildart) {
-        global $wpdb;
-        
-        $meldegruppen_config_table = $wpdb->prefix . 'hgmh_meldegruppen_config';
-        
-        // Check if configuration already exists
-        $existing = $wpdb->get_var($wpdb->prepare("
-            SELECT COUNT(*) FROM $meldegruppen_config_table WHERE wildart = %s
-        ", $wildart));
-        
-        if ($existing == 0) {
-            // Initialize with empty configuration - user will add meldegruppen later
-            // This ensures the wildart exists in the system even without meldegruppen
-            $this->save_wildart_meldegruppen($wildart, array());
-        }
-        
-        return true;
+        return (new AHGMH_Wildart_Repository())->get_overview_stats($wildart);
     }
     
     /**
@@ -2038,24 +1776,10 @@ class AHGMH_Database_Handler {
     }
 
     /**
-     * Check if wildart has any submissions
-     *
-     * @param string $wildart Wildart name
-     * @return bool True if submissions exist, false otherwise
+     * @deprecated Use AHGMH_Wildart_Repository::has_submissions() (kept for access via abschussplan_hgmh()->database).
      */
     public function check_wildart_has_submissions($wildart) {
-        global $wpdb;
-
-        $wildart = sanitize_text_field($wildart);
-
-        $query = $wpdb->prepare(
-            "SELECT COUNT(*) FROM $this->table_name WHERE game_species = %s",
-            $wildart
-        );
-
-        $count = $wpdb->get_var($query);
-
-        return (int) $count > 0;
+        return (new AHGMH_Wildart_Repository())->has_submissions($wildart);
     }
 
     /**

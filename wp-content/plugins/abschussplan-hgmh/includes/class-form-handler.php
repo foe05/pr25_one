@@ -596,19 +596,19 @@ class AHGMH_Form_Handler {
      * @return array Available meldegruppen
      */
     private function get_available_meldegruppen($species = '') {
-        $database = abschussplan_hgmh()->database;
+        $meldegruppe_repo = new AHGMH_Meldegruppe_Repository();
         
-        if ($database->is_wildart_specific_enabled()) {
+        if ($meldegruppe_repo->is_wildart_specific_enabled()) {
             // Return wildart-specific meldegruppen
             if (!empty($species)) {
-                return $database->get_meldegruppen_for_wildart($species);
+                return $meldegruppe_repo->get_for_wildart_by_mode($species);
             } else {
                 // If no species provided, return all wildart-specific meldegruppen
-                return $database->get_meldegruppen_for_wildart();
+                return $meldegruppe_repo->get_for_wildart_by_mode();
             }
         } else {
             // Return global meldegruppen from jagdbezirke table
-            return $database->get_global_meldegruppen();
+            return $meldegruppe_repo->get_global_names();
         }
     }
 

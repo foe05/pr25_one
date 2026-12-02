@@ -465,4 +465,141 @@ class AHGMH_Meldegruppe_Repository {
     public function reset_all_assignments() {
         return delete_option($this->obmann_option_key);
     }
+
+    /**
+     * Check if wildart-specific meldegruppen mode is enabled
+     * 
+     * @return bool
+     */
+    public function is_wildart_specific_enabled() {
+        return (bool) get_option('ahgmh_use_wildart_specific_meldegruppen', false);
+    }
+
+    /**
+     * Toggle wildart-specific meldegruppen mode
+     * 
+     * @param bool $enabled
+     */
+    public function set_wildart_specific_mode($enabled) {
+        update_option('ahgmh_use_wildart_specific_meldegruppen', (bool) $enabled);
+    }
+
+    /**
+     * Get meldegruppen for a specific wildart
+     * 
+     * @param string $wildart The wildart name (optional, gets all if empty)
+     * @return array Array of meldegruppen
+     *
+     * Unlike get_by_wildart(): reads the config table (or the global table when wildart-specific mode is off), not the option.
+     */
+    public function get_for_wildart_by_mode($wildart = '') {
+        $wpdb = $this->wpdb;
+        
+        if (!$this->is_wildart_specific_enabled()) {
+            // Return global meldegruppen from jagdbezirke table
+            return $this->get_global_names();
+        }
+        
+        $config_table = $wpdb->prefix . 'hgmh_meldegruppen_config';
+        
+        if (empty($wildart)) {
+            // Get all meldegruppen for all wildarten
+            $query = "SELECT DISTINCT meldegruppe FROM $config_table WHERE is_wildart_specific = 1 ORDER BY meldegruppe";
+            return $wpdb->get_col($query);
+        }
+        
+        $query = $wpdb->prepare(
+            "SELECT meldegruppe FROM $config_table WHERE wildart = %s AND is_wildart_specific = 1 ORDER BY meldegruppe",
+            $wildart
+        );
+        
+        return $wpdb->get_col($query);
+    }
+
+    /**
+     * Get global meldegruppen from normalized table
+     *
+     * @return array Array of meldegruppe names
+     */
+    public function get_global_names() {
+        $wpdb = $this->wpdb;
+
+        $table = $wpdb->prefix . 'hgmh_meldegruppen';
+
+        return $wpdb->get_col(
+            "SELECT DISTINCT name FROM $table WHERE is_active = 1 ORDER BY name"
+        );
+    }
+
+    /**
+     * Check if meldegruppe exists for specific wildart
+     *
+     * @param string $wildart Wildart name
+     * @param string $meldegruppe Meldegruppe name
+     * @return bool True if exists
+     *
+     * Unlike exists(): does not sanitize its input and returns false for empty arguments.
+     */
+    public function exists_unsanitized($wildart, $meldegruppe) {
+        if (empty($wildart) || empty($meldegruppe)) {
+            return false;
+        }
+        
+        // FIX: use correct meldegruppen source for validation
+        $wildart_meldegruppen = get_option('ahgmh_wildart_meldegruppen', []);
+        $meldegruppen = isset($wildart_meldegruppen[$wildart]) ? $wildart_meldegruppen[$wildart] : ['Gruppe_A', 'Gruppe_B'];
+        return in_array($meldegruppe, $meldegruppen, true);
+    }
+
+    /**
+     * Save meldegruppen configuration for a wildart
+     * 
+     * @param string $wildart Wildart name
+     * @param array $meldegruppen Array of meldegruppen 
+     * @param array $jagdbezirke_map Map of meldegruppe -> jagdbezirke array
+     *
+     * Unlike save_for_wildart(): writes rows with jagdbezirke JSON to the hgmh_meldegruppen_config table, not to the option.
+     */
+    public function save_config_table_rows($wildart, $meldegruppen, $jagdbezirke_map = array()) {
+        $wpdb = $this->wpdb;
+        
+        $config_table = $wpdb->prefix . 'hgmh_meldegruppen_config';
+        
+        // First, delete existing config for this wildart
+        $wpdb->delete($config_table, array('wildart' => $wildart), array('%s'));
+        
+        // Insert new configuration
+        foreach ($meldegruppen as $meldegruppe) {
+            $jagdbezirke_json = isset($jagdbezirke_map[$meldegruppe]) ? 
+                json_encode($jagdbezirke_map[$meldegruppe]) : '[]';
+            
+            $wpdb->insert(
+                $config_table,
+                array(
+                    'wildart' => $wildart,
+                    'meldegruppe' => $meldegruppe,
+                    'jagdbezirke' => $jagdbezirke_json,
+                    'is_wildart_specific' => 1
+                ),
+                array('%s', '%s', '%s', '%d')
+            );
+        }
+    }
+
+    /**
+     * Get all meldegruppen (for public summary validation)
+     *
+     * @return array Array of all meldegruppe names
+     *
+     * Unlike get_all_merged(): reads distinct names from the hgmh_meldegruppen table, not the option.
+     */
+    public function get_all_names_from_table() {
+        $wpdb = $this->wpdb;
+
+        $table = $wpdb->prefix . 'hgmh_meldegruppen';
+
+        return $wpdb->get_col(
+            "SELECT DISTINCT name FROM $table WHERE name != '' ORDER BY name"
+        ) ?: array();
+    }
 }

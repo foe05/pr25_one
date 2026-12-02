@@ -15,6 +15,27 @@ if (!defined('ABSPATH')) {
 class AHGMH_Wildart_Repository {
 
     /**
+     * @var wpdb
+     */
+    private $wpdb;
+
+    /**
+     * Submissions table name
+     *
+     * @var string
+     */
+    private $submissions_table;
+
+    /**
+     * Constructor
+     */
+    public function __construct() {
+        global $wpdb;
+        $this->wpdb = $wpdb;
+        $this->submissions_table = $wpdb->prefix . 'hgmh_submissions_v2';
+    }
+
+    /**
      * Option key for storing wildarten list
      */
     private $wildarten_option_key = 'ahgmh_species';
@@ -515,5 +536,251 @@ class AHGMH_Wildart_Repository {
             unset($limit_modes[$wildart_name]);
             update_option($this->limit_modes_option_key, $limit_modes);
         }
+    }
+
+    /**
+     * Save wildart (creates or updates wildart-specific settings)
+     *
+     * Unlike create(): does not add the name to the species list, only initializes the category option and the (empty) meldegruppen config.
+     */
+    public function initialize_settings($wildart_name) {
+        // Sanitize wildart name
+        $wildart_name = sanitize_text_field($wildart_name);
+        
+        if (empty($wildart_name)) {
+            throw new Exception(__('Wildart Name ist erforderlich.', 'abschussplan-hgmh'));
+        }
+        
+        // Initialize empty categories and meldegruppen for new wildart
+        $categories_key = 'ahgmh_categories_' . sanitize_key($wildart_name);
+        if (!get_option($categories_key, false)) {
+            update_option($categories_key, array());
+        }
+        
+        // Initialize wildart-specific meldegruppen configuration
+        $this->initialize_meldegruppen_config($wildart_name);
+        
+        return true;
+    }
+
+    /**
+     * Delete wildart and optionally its data
+     *
+     * Unlike delete(): does not touch the species option; with $confirm_delete_data it removes submissions, the wildarten row, config/limit rows and options, otherwise it does nothing.
+     */
+    public function delete_data($wildart_name, $confirm_delete_data = false) {
+        $wpdb = $this->wpdb;
+        
+        $wildart_name = sanitize_text_field($wildart_name);
+        
+        if (empty($wildart_name)) {
+            throw new Exception(__('Wildart Name ist erforderlich.', 'abschussplan-hgmh'));
+        }
+        
+        if ($confirm_delete_data) {
+            // Delete all submissions for this wildart (look up ID first)
+            $w_table    = $wpdb->prefix . 'hgmh_wildarten';
+            $wildart_id = (int) $wpdb->get_var( $wpdb->prepare(
+                "SELECT id FROM $w_table WHERE name = %s",
+                $wildart_name
+            ) );
+
+            if ($wildart_id) {
+                $wpdb->delete($this->submissions_table, array('wildart_id' => $wildart_id), array('%d'));
+
+                // Remove the wildart entry itself
+                $wpdb->delete($w_table, array('id' => $wildart_id), array('%d'));
+            }
+
+            // Delete wildart-specific meldegruppen configuration
+            $meldegruppen_config_table = $wpdb->prefix . 'hgmh_meldegruppen_config';
+            $deleted_config = $wpdb->delete(
+                $meldegruppen_config_table,
+                array('wildart' => $wildart_name),
+                array('%s')
+            );
+            
+            // Delete wildart-specific limits
+            $limits_table = $wpdb->prefix . 'hgmh_meldegruppen_limits';
+            $deleted_limits = $wpdb->delete(
+                $limits_table,
+                array('wildart' => $wildart_name),
+                array('%s')
+            );
+            
+            // Delete wildart-specific options
+            $categories_key = 'ahgmh_categories_' . sanitize_key($wildart_name);
+            delete_option($categories_key);
+            
+            $limits_key = 'abschuss_category_limits_' . sanitize_key($wildart_name);
+            delete_option($limits_key);
+        }
+        
+        return true;
+    }
+
+    /**
+     * Save wildart categories
+     *
+     * Unlike save_categories(): no exists() check (throws on an empty name instead) and always returns true.
+     */
+    public function save_categories_unchecked($wildart, $categories) {
+        $wildart = sanitize_text_field($wildart);
+        
+        if (empty($wildart)) {
+            throw new Exception(__('Wildart ist erforderlich.', 'abschussplan-hgmh'));
+        }
+        
+        // Sanitize categories
+        $sanitized_categories = array();
+        foreach ($categories as $category) {
+            $category = sanitize_text_field(trim($category));
+            if (!empty($category)) {
+                $sanitized_categories[] = $category;
+            }
+        }
+        
+        // Save categories to wildart-specific option
+        $categories_key = 'ahgmh_categories_' . sanitize_key($wildart);
+        update_option($categories_key, $sanitized_categories);
+        
+        return true;
+    }
+
+    /**
+     * Save wildart meldegruppen
+     *
+     * Unlike save_meldegruppen(): writes rows to the hgmh_meldegruppen_config table, not to the ahgmh_wildart_meldegruppen option.
+     */
+    public function save_meldegruppen_to_config_table($wildart, $meldegruppen) {
+        $wpdb = $this->wpdb;
+        
+        $wildart = sanitize_text_field($wildart);
+        
+        if (empty($wildart)) {
+            throw new Exception(__('Wildart ist erforderlich.', 'abschussplan-hgmh'));
+        }
+        
+        // Sanitize meldegruppen
+        $sanitized_meldegruppen = array();
+        foreach ($meldegruppen as $meldegruppe) {
+            $meldegruppe = sanitize_text_field(trim($meldegruppe));
+            if (!empty($meldegruppe)) {
+                $sanitized_meldegruppen[] = $meldegruppe;
+            }
+        }
+        
+        $meldegruppen_config_table = $wpdb->prefix . 'hgmh_meldegruppen_config';
+        
+        // Clear existing meldegruppen for this wildart
+        $wpdb->delete(
+            $meldegruppen_config_table,
+            array('wildart' => $wildart),
+            array('%s')
+        );
+        
+        // Insert new meldegruppen
+        foreach ($sanitized_meldegruppen as $meldegruppe) {
+            $wpdb->insert(
+                $meldegruppen_config_table,
+                array(
+                    'wildart' => $wildart,
+                    'meldegruppe' => $meldegruppe,
+                    'active' => 1,
+                    'created_at' => current_time('mysql')
+                ),
+                array('%s', '%s', '%d', '%s')
+            );
+        }
+        
+        return true;
+    }
+
+    /**
+     * Get overview statistics for a wildart
+     */
+    public function get_overview_stats($wildart) {
+        $wpdb = $this->wpdb;
+        
+        $wildart = sanitize_text_field($wildart);
+        $categories = get_option('ahgmh_categories_' . sanitize_key($wildart), array());
+        
+        $total_limit = 0;
+        $total_current = 0;
+        
+        foreach ($categories as $category) {
+            // Get default limits for this species
+            $limits = (new AHGMH_Database_Handler())->get_meldegruppen_limits($wildart, null);
+            $limit = isset($limits[$category]) ? intval($limits[$category]) : 0;
+            
+            // Count submissions for this species and category
+            $current = $wpdb->get_var($wpdb->prepare("
+                SELECT COUNT(*) 
+                FROM {$this->submissions_table} 
+                WHERE game_species = %s AND field2 = %s
+            ", $wildart, $category));
+            
+            $total_limit += $limit;
+            $total_current += intval($current);
+        }
+        
+        $percentage = $total_limit > 0 ? round(($total_current / $total_limit) * 100, 1) : 0;
+        
+        $status = 'low';
+        if ($percentage >= 90) {
+            $status = 'high';
+        } elseif ($percentage >= 70) {
+            $status = 'medium';
+        }
+        
+        return array(
+            'current' => $total_current,
+            'limit' => $total_limit,
+            'percentage' => $percentage,
+            'status' => $status
+        );
+    }
+
+    /**
+     * Check if wildart has any submissions
+     *
+     * @param string $wildart Wildart name
+     * @return bool True if submissions exist, false otherwise
+     */
+    public function has_submissions($wildart) {
+        $wpdb = $this->wpdb;
+
+        $wildart = sanitize_text_field($wildart);
+
+        $query = $wpdb->prepare(
+            "SELECT COUNT(*) FROM $this->submissions_table WHERE game_species = %s",
+            $wildart
+        );
+
+        $count = $wpdb->get_var($query);
+
+        return (int) $count > 0;
+    }
+
+    /**
+     * Initialize wildart-specific meldegruppen configuration
+     */
+    private function initialize_meldegruppen_config($wildart) {
+        $wpdb = $this->wpdb;
+        
+        $meldegruppen_config_table = $wpdb->prefix . 'hgmh_meldegruppen_config';
+        
+        // Check if configuration already exists
+        $existing = $wpdb->get_var($wpdb->prepare("
+            SELECT COUNT(*) FROM $meldegruppen_config_table WHERE wildart = %s
+        ", $wildart));
+        
+        if ($existing == 0) {
+            // Initialize with empty configuration - user will add meldegruppen later
+            // This ensures the wildart exists in the system even without meldegruppen
+            $this->save_meldegruppen_to_config_table($wildart, array());
+        }
+        
+        return true;
     }
 }

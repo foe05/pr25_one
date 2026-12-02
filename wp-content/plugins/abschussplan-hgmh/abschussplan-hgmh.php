@@ -43,6 +43,9 @@ require_once AHGMH_PLUGIN_DIR . 'includes/class-rest-api.php';
 require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-submission-repository.php';
 // Needed on the front end too: AHGMH_Database_Handler delegates its Jagdbezirk methods to it.
 require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-jagdbezirk-repository.php';
+// Likewise for the Wildart and Meldegruppe methods (also used by services in the admin block).
+require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-wildart-repository.php';
+require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-meldegruppe-repository.php';
 
 // Frontend shortcodes.
 require_once AHGMH_PLUGIN_DIR . 'frontend/shortcodes/class-table-shortcode.php';
@@ -60,10 +63,6 @@ require_once AHGMH_PLUGIN_DIR . 'includes/logging.php';
 |--------------------------------------------------------------------------
 */
 if ( is_admin() ) {
-    // Repositories (required by services).
-    require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-wildart-repository.php';
-    require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-meldegruppe-repository.php';
-
     // Admin services.
     require_once AHGMH_PLUGIN_DIR . 'admin/services/class-validation-service.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/services/class-dashboard-service.php';
