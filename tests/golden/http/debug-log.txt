@@ -1,5 +1,3 @@
-17x PHP Deprecated: fputcsv(): the $escape parameter must be provided as its default value will change in P/includes/class-form-handler.php
-8x PHP Deprecated: strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in P/admin/views/class-dashboard-view.php
 8x PHP Warning: Undefined array key "created_at" in P/admin/views/class-dashboard-view.php
 1x PHP Warning: Undefined array key "field1" in P/admin/services/class-dashboard-service.php
 8x PHP Warning: Undefined array key "field2" in P/admin/views/class-dashboard-view.php
