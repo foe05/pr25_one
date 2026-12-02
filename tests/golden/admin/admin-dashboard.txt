@@ -353,7 +353,7 @@
                     </tr>
                     <tr>
                         <td>Getestet bis:</td>
-                        <td>6.5</td>
+                        <td>7.1</td>
                     </tr>
                     <tr>
                         <td>PHP mind.:</td>
