@@ -5,11 +5,13 @@
  *
  * Je Aktion: falscher Nonce, Benutzer ohne Recht (moderator: Cap moderate_submissions, aber kein
  * manage_options), berechtigter Benutzer (admin) mit Daten wie die Oberflaeche sie schickt
- * (admin/assets/modules/wildart-config.js, obmann-management.js, Inline-JS in
+ * (admin/assets/modules/wildart-config.js, Inline-JS in
  * admin/controllers/class-jagdbezirk-controller.php und templates/admin-template-modern.php).
+ * Die Aktionen der frueheren Obmann-Verwaltung (obmann-management.js, ohne erreichbare Seite) sind entfernt;
+ * RemovedTest prueft, dass sie nicht mehr registriert sind.
  *
  * Nonce und Recht je Handler:
- * - Alle ahgmh_*-Aktionen der Wildart-Einrichtung, der Obmann-Verwaltung (admin-page-modern) und
+ * - Alle ahgmh_*-Aktionen der Wildart-Einrichtung und
  *   ahgmh_assign_obmann/_remove_obmann: AHGMH_Validation_Service::verify_ajax_request(): nonce /
  *   'ahgmh_admin_nonce' per check_ajax_referer(..., false) -> JSON-Fehler; danach manage_options.
  * - Jagdbezirk-Aktionen (ahgmh_get/create/update/delete/restore_jagdbezirk): eigener verify_request():
@@ -89,20 +91,6 @@ class ConfigAjaxTest extends AHGMH_Ajax_TestCase {
 		$c['ahgmh_delete_jagdbezirk-mit_meldungen'] = array( 'action' => 'ahgmh_delete_jagdbezirk', 'post' => array( 'nonce' => $n, 'id' => '1' ) );
 		$c['ahgmh_delete_jagdbezirk-mit_meldungen_force'] = array( 'action' => 'ahgmh_delete_jagdbezirk', 'post' => array( 'nonce' => $n, 'id' => '1', 'force' => 'true' ) );
 		$three( 'ahgmh_restore_jagdbezirk', array( 'id' => '3' ) );
-
-		// --- Obmann-Verwaltung (admin-page-modern, obmann-management.js) ------------------------
-		$three( 'ahgmh_get_meldegruppen_for_wildart', array( 'wildart' => 'Rotwild' ) );
-		$three( 'ahgmh_assign_obmann_meldegruppe', array( 'user_id' => '1004', 'wildart' => 'Damwild', 'meldegruppe' => 'West' ) );
-		$c['ahgmh_assign_obmann_meldegruppe-bereits_zugewiesen'] = array( 'action' => 'ahgmh_assign_obmann_meldegruppe', 'post' => array( 'nonce' => $n, 'user_id' => '1002', 'wildart' => 'Rotwild', 'meldegruppe' => 'Nord' ) );
-		$three( 'ahgmh_remove_obmann_assignment', array( 'user_id' => '1003', 'wildart' => 'Damwild' ) );
-		// Alte Meta-Schluessel (Wildart-Ausdruck wie im Fixture): legacy1 '_rotwild', legacy2 'Rehwild Süd',
-		// legacy3 'damwild', legacy4 '_rotwild'.
-		$legacy = array( 'legacy1' => array( '1011', '_rotwild' ), 'legacy2' => array( '1012', 'Rehwild Süd' ), 'legacy3' => array( '1013', 'damwild' ), 'legacy4' => array( '1014', '_rotwild' ) );
-		foreach ( $legacy as $k => $d ) {
-			$c[ "ahgmh_remove_obmann_assignment-erfolg_obmann_$k" ] = array( 'action' => 'ahgmh_remove_obmann_assignment', 'post' => array( 'nonce' => $n, 'user_id' => $d[0], 'wildart' => $d[1] ) );
-		}
-		$three( 'ahgmh_reset_all_assignments', array() );
-		$three( 'ahgmh_get_obmann_assignments', array() );
 
 		// --- save_limits (AHGMH_Form_Handler, Inline-JS in admin-template-modern.php) -------------
 		// Das Formular schickt limits[Kategorie]; der Handler liest aber "limit-<slug>" (siehe Bericht).

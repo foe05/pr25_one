@@ -82,21 +82,3 @@
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
-
-/* Edit Notice */
-.ahgmh-edit-notice {
-    background: #fff3cd;
-    border: 1px solid #ffeaa7;
-    border-radius: 4px;
-    padding: 12px;
-    margin-bottom: 20px;
-    color: #856404;
-    font-size: 14px;
-}
-
-/* Edit Mode Form */
-.ahgmh-form.edit-mode {
-    border-left: 4px solid #0073aa;
-    padding-left: 16px;
-    background: #f8f9fa;
-}

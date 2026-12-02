@@ -117,7 +117,6 @@ class Abschussplan_HGMH {
 
         // Modular controllers -- each registers its own AJAX handlers.
         new AHGMH_Jagdbezirk_Controller();
-        new AHGMH_Obmann_Controller();
     }
 
     /**

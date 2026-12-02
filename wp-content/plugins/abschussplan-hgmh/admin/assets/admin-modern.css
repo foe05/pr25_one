@@ -960,38 +960,6 @@
     }
 }
 
-/* === Obmann Edit Mode === */
-.ahgmh-edit-notice {
-    background: #fff3cd;
-    border: 1px solid #ffeaa7;
-    color: #856404;
-    padding: 12px 15px;
-    margin-bottom: 15px;
-    border-radius: 6px;
-    font-weight: 500;
-    position: relative;
-}
-
-.ahgmh-edit-notice::before {
-    content: "\f464";
-    font-family: dashicons;
-    margin-right: 8px;
-    font-size: 16px;
-}
-
-#obmann-assignment-form.edit-mode {
-    border: 2px solid #2271b1;
-    border-radius: 8px;
-    background: #f8f9fa;
-}
-
-#obmann-assignment-form.edit-mode .form-table {
-    background: white;
-    border-radius: 6px;
-    margin: 15px;
-    padding: 20px;
-}
-
 /* === Master-Detail Interface === */
 .ahgmh-wildart-config .panel-description {
     padding: 0 20px 20px 20px;

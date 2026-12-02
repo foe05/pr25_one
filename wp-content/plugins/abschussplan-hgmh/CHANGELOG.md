@@ -45,9 +45,20 @@ Diese Aktionen ruft kein Skript und keine Vorlage des Plugins mehr auf (fast all
 - `save_db_config` – Datenbank-Konfiguration und Export-Dateiname aus `[abschuss_admin]` speichern (siehe oben; die gespeicherten Werte las niemand).
 - `save_export_config`, `ahgmh_export_settings` – Export-Einstellungen speichern (siehe oben; kein Knopf rief sie auf).
 
+**Alte Obmann-Verwaltung ohne Seite**
+
+Das Skript `admin/assets/modules/obmann-management.js` wurde nur für eine Admin-Seite „Obleute“ (`abschussplan-hgmh-obleute`) geladen, die das Plugin gar nicht registriert; sein Formular und seine Tabelle gab keine Seite aus. Damit waren auch seine fünf AJAX-Aktionen nicht erreichbar. Obleute werden weiter unter *Abschussplan → Einrichtung* zugewiesen und entfernt (`ahgmh_assign_obmann`, `ahgmh_remove_obmann`); gespeicherte Zuweisungen bleiben unverändert.
+
+- `ahgmh_get_meldegruppen_for_wildart` – Meldegruppen einer Wildart für das Formular laden.
+- `ahgmh_assign_obmann_meldegruppe` – Obmann einer Meldegruppe zuweisen.
+- `ahgmh_remove_obmann_assignment` – Obmann-Zuweisung entfernen.
+- `ahgmh_get_obmann_assignments` – Tabelle aller Obmann-Zuweisungen laden.
+- `ahgmh_reset_all_assignments` – alle Obmann-Zuweisungen löschen.
+
 **Intern**
 
 - Die Dateien `admin/controllers/class-limits-controller.php` (`AHGMH_Limits_Controller`) und `admin/services/class-limits-service.php` (`AHGMH_Limits_Service`) entfallen; sie wurden nur von zwei der entfernten Aktionen benutzt.
+- Ebenso `admin/controllers/class-obmann-controller.php` (`AHGMH_Obmann_Controller`), `admin/views/class-obmann-view.php` (`AHGMH_Obmann_View`) und `admin/assets/modules/obmann-management.js` (alte Obmann-Verwaltung, siehe oben) samt ihren Stilregeln.
 - Nie angezeigte, versteckte Oberflächenteile ohne Skript: das Fenster „Limits für Meldegruppe konfigurieren“ auf der Einstellungsseite und das Eingabefeld „Neue Wildart“ samt „Speichern“/„Abbrechen“ in der Wildarten-Konfiguration (eine neue Wildart wird weiter über den Knopf „Neue Wildart“ angelegt).
 - Nicht mehr benutzte Stilregeln für die entfernten Teile in `admin/assets/admin-modern.css`.
 - Die Optionen `abschuss_db_config`, `abschuss_export_filename` (das entfernte Feld „Export-Dateiname“; die Deinstallation räumt stattdessen den nie vorhandenen Namen `ahgmh_export_filename` auf), `ahgmh_export_settings`, `ahgmh_export_filename_pattern` und `ahgmh_export_include_time` bleiben in bestehenden Datenbanken unverändert stehen; es gibt keine Migration. Gelesen werden weiterhin nur `ahgmh_export_filename_pattern` und `ahgmh_export_include_time` (CSV-Export); `abschuss_db_config`, `abschuss_export_filename` und `ahgmh_export_settings` liest kein Code mehr.

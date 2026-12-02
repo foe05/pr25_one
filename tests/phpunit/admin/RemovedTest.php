@@ -2,7 +2,9 @@
 /**
  * Zielzustand nach dem Entfernen funktionsloser und schaedlicher Teile (Spec "Gewollte Verhaltensaenderungen",
  * Entscheidung Johannes 01.12.2026): AJAX-Aktionen ohne Aufrufer, Schein-Auswahl SQLite/PostgreSQL samt
- * Verbindungstest und Konfigurationsformular, Tabellen-Umbenennung, Bedienelemente ohne Funktion.
+ * Verbindungstest und Konfigurationsformular, Tabellen-Umbenennung, Bedienelemente ohne Funktion; dazu (Ruling R27)
+ * die Obmann-Verwaltung ohne erreichbare Oberflaeche (Seite -obleute gab es nicht, obmann-management.js fand ihr
+ * Formular nie).
  *
  * Golden-frei: geprueft wird nur, dass die Aktionen nicht mehr registriert sind und die Bedienelemente nicht mehr
  * ausgegeben werden. Laeuft im Admin-Kontext (WP_ADMIN), weil die Admin-Klassen nur dort geladen werden.
@@ -10,7 +12,7 @@
  */
 class RemovedTest extends AHGMH_TestCase {
 
-	/** Die 38 AJAX-Aktionen, die kein JS/Template des Plugins (mehr) aufruft. */
+	/** Die 43 AJAX-Aktionen, die kein JS/Template des Plugins (mehr) aufruft. */
 	const REMOVED_ACTIONS = array(
 		'ahgmh_add_category',
 		'ahgmh_add_species',
@@ -52,17 +54,46 @@ class RemovedTest extends AHGMH_TestCase {
 		// Karte "Export-Konfiguration" auf der Import/Export-Seite (Knopf ohne JS).
 		'save_export_config',
 		'ahgmh_export_settings',
+		// Obmann-Verwaltung (AHGMH_Obmann_Controller, obmann-management.js): keine registrierte Seite -obleute,
+		// das Markup #obmann-assignment-form/#obmann-assignments-table gab nie eine Seite aus (Ruling R27).
+		'ahgmh_get_meldegruppen_for_wildart',
+		'ahgmh_assign_obmann_meldegruppe',
+		'ahgmh_remove_obmann_assignment',
+		'ahgmh_get_obmann_assignments',
+		'ahgmh_reset_all_assignments',
 	);
 
 	public function test_removed_actions_are_not_registered() {
-		$this->assertCount( 38, array_unique( self::REMOVED_ACTIONS ) );
+		$this->assertCount( 43, array_unique( self::REMOVED_ACTIONS ) );
 		// Gegenprobe: Admin-Kontext ist aktiv, lebende Aktionen sind registriert.
 		$this->assertNotFalse( has_action( 'wp_ajax_ahgmh_save_limits' ), 'Admin-Controller nicht geladen' );
 		$this->assertNotFalse( has_action( 'wp_ajax_save_limits' ), 'Form-Handler nicht geladen' );
+		// Die Obmann-Zuweisung der Einrichtung (Wildart-Controller) bleibt.
+		$this->assertNotFalse( has_action( 'wp_ajax_ahgmh_assign_obmann' ), 'ahgmh_assign_obmann fehlt' );
+		$this->assertNotFalse( has_action( 'wp_ajax_ahgmh_remove_obmann' ), 'ahgmh_remove_obmann fehlt' );
 
 		foreach ( self::REMOVED_ACTIONS as $a ) {
 			$this->assertFalse( has_action( "wp_ajax_$a" ), "wp_ajax_$a ist noch registriert" );
 			$this->assertFalse( has_action( "wp_ajax_nopriv_$a" ), "wp_ajax_nopriv_$a ist noch registriert" );
+		}
+	}
+
+	/** Obmann-Verwaltung: Klassen, Skript und Enqueue-Zweig fuer den (nie registrierten) Seiten-Hook -obleute. */
+	public function test_obmann_management_is_gone() {
+		$this->assertFalse( class_exists( 'AHGMH_Obmann_Controller' ), 'AHGMH_Obmann_Controller existiert noch' );
+		$this->assertFalse( class_exists( 'AHGMH_Obmann_View' ), 'AHGMH_Obmann_View existiert noch' );
+		$this->assertFileDoesNotExist( WP_PLUGIN_DIR . '/abschussplan-hgmh/admin/assets/modules/obmann-management.js' );
+
+		$old_scripts           = $GLOBALS['wp_scripts'] ?? null;
+		$GLOBALS['wp_scripts'] = new WP_Scripts();
+		try {
+			set_current_screen( 'abschussplan_page_abschussplan-hgmh-obleute' );
+			do_action( 'admin_enqueue_scripts', 'abschussplan_page_abschussplan-hgmh-obleute' );
+			// Gegenprobe: der Hook enthaelt "abschussplan-hgmh", die gemeinsamen Assets kommen also weiter.
+			$this->assertTrue( wp_script_is( 'ahgmh-core', 'enqueued' ), 'ahgmh-core nicht eingereiht' );
+			$this->assertFalse( wp_script_is( 'ahgmh-obmann-management', 'registered' ), 'obmann-management.js noch registriert' );
+		} finally {
+			$GLOBALS['wp_scripts'] = $old_scripts;
 		}
 	}
 
