@@ -31,8 +31,8 @@ wurden deshalb nur dokumentiert, nicht behoben. Jeder Punkt hier ist eine Entsch
    (`P/admin/services/class-export-service.php:71-72`) schreibt jeden Export (Knopf „Schnell-Export“ =
    `ahgmh_quick_export`, Export-Link `?ahgmh_export=1` über `admin_init`) als
    `wp-content/uploads/JJJJ/MM/abschuss_export_<Datum>_<Uhrzeit>_<8 Zufallszeichen>.csv` (bzw. `.xls`) und gibt bzw.
-   leitet auf die öffentliche URL weiter (Zeile 97; `P/admin/controllers/class-export-controller.php:91` JSON, `:135` Redirect). Die
-   Datei enthält alle gefilterten Meldungen **mit interner Notiz** und, wo kein WordPress-Benutzer hinterlegt ist,
+   leitet auf die öffentliche URL weiter (Zeile 97; `P/admin/controllers/class-export-controller.php:91` JSON,
+   `:135` Redirect). Die Datei enthält alle gefilterten Meldungen **mit interner Notiz** und, wo kein WordPress-Benutzer hinterlegt ist,
    der **E-Mail-Adresse des Melders** im Feld „Erfasser“ (`class-export-service.php:129-130`, `189-190`, `215`).
    Der Download braucht keine Anmeldung; wer die URL kennt (Browser-Verlauf, Proxy-/Server-Logs, weitergeleitete
    Links, Verzeichnisanzeige, falls der Server sie für `uploads/` erlaubt), lädt die Datei.
@@ -90,8 +90,9 @@ wurden deshalb nur dokumentiert, nicht behoben. Jeder Punkt hier ist eine Entsch
 
 ## TECHNISCH
 
-1. `dashboard.js` ruft die nicht registrierte AJAX-Aktion `ahgmh_dashboard_stats` (Antwort `0`); bewusst nicht
-   registriert (Kommentar in `class-dashboard-controller.php`).
+1. `wildart-config.js` ruft die nicht registrierte AJAX-Aktion `ahgmh_save_wildart_order` (Antwort wäre `0`), aber nur
+   aus der Sortierliste `#sortable-wildart-list`, die keine Seite ausgibt – der Weg ist unerreichbar (Kommentar in
+   `class-wildart-controller.php`). `dashboard.js` sendet keine AJAX-Anfragen; `ahgmh_dashboard_stats` ruft niemand auf.
 2. **PHP-8.4-Deprecations – behoben in 26.12.0:** `fputcsv` mit explizitem `$escape` (`class-form-handler.php`,
    `export_csv`), `strtotime((string) …)` im Dashboard; Ausgaben unverändert. Die Warnungen `Undefined array key
    "created_at"` im Dashboard bleiben (Fachlich 3). Siehe `docs/superpowers/plans/deprecations.md`.

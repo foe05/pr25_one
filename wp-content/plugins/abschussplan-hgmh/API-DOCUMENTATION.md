@@ -37,7 +37,8 @@ WUS-Nummer sind also öffentlich (siehe `docs/bekannte-luecken.md`, Sicherheit).
 
 Pflicht: `species`, `date` (nicht in der Zukunft), `category` (muss zur Wildart gehören), `jagdbezirk`.
 Optional: `wus` (7-stellig, 1000000–9999999), `bemerkung`, `interne_notiz`.
-Fehler: `invalid_date`, `invalid_category`, `invalid_wus` (HTTP 400), `not_authenticated` (401).
+Fehler: `invalid_date`, `invalid_category`, `invalid_wus`, `duplicate_wus` (WUS-Nummer schon vergeben) (HTTP 400),
+`not_authenticated` (401), `submission_failed` (500, Speichern fehlgeschlagen).
 
 ## Bekannte Eigenheiten (Verhalten bewusst unverändert)
 

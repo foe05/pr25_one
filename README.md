@@ -12,7 +12,10 @@ Kontingenten (Limits) je Wildart, Kategorie und Meldegruppe.
 ## Installation
 
 1. ZIP-Datei des Plugins (`bin/build-zip.sh` erzeugt `dist/abschussplan-hgmh-26.12.0.zip`) in WordPress unter *Plugins → Installieren → Plugin hochladen* hochladen und aktivieren.
-2. Beim Aktivieren und bei Updates legt das Plugin Tabellen an bzw. migriert sie automatisch (Schemaversion 12).
+2. Beim Aktivieren und beim ersten Aufruf nach einem Update legt das Plugin fehlende Tabellen an (Schemaversion 12).
+   Daten aus älteren Versionen werden dabei **nicht** übernommen: die Datenmigrationen 001–004 laufen nur über den
+   Knopf „Ausfuehren“ je Migration unter *Abschussplan → Einstellungen → Migrationen*. Vor dem Update einer
+   2.x-Installation `docs/bekannte-luecken.md`, Abschnitt DATEN (Punkte 1 und 2), lesen.
 3. Unter *Abschussplan → Einrichtung* Wildarten, Kategorien, Meldegruppen und Jagdbezirke anlegen, unter
    *Abschussplan → Meldungen/Einstellungen* Limits und Obleute pflegen.
 

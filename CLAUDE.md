@@ -16,7 +16,7 @@ Aufräumen bewusst NICHT geändert – nicht stillschweigend "reparieren").
 Tabellen/Schema `wp_hgmh_*`, `AHGMH_DB_VERSION` 12; Optionen `ahgmh_*`/`hgmh_*`, User-Meta (inkl. alter, nur gelesener
 Formate), Transients, Cron-Hooks; Shortcode-Namen/-Attribute; AJAX-Aktionen, Nonces, Capabilities (auch
 `moderate_submissions`); REST-Routen `ahgmh/v1`; Menü-Slugs; `wp_localize_script`-Objektnamen; HTML-/JSON-/CSV-Ausgabe;
-msgids + Text-Domain; weggefallene Klassen per `class_alias` (z. B. `HGMH_Moderation_Service`).
+msgids + Text-Domain.
 
 ## Tests
 - NUR über `bin/test.sh <php84|php74> <frontend|admin|ajax|all>`. Das Skript friert die Uhr (libfaketime) auf

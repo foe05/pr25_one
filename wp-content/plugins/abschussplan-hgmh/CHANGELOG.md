@@ -6,7 +6,7 @@ Aufräumen ohne neue Funktionen: eine einheitliche Zählregel für die IST-Werte
 
 ### Geändert
 
-- **IST-Zählung einheitlich**: IST-Werte (Abschuss-Limits in Admin, Dashboard, REST-API und Formularsperre) zählten bisher uneinheitlich – teils nur Meldungen mit Status `approved`, teils jeden Status, auch abgelehnte. Jetzt zählen überall freigegebene (`approved`) und verifizierte, noch nicht moderierte Meldungen (`pending`, `pending_approval`, `email_verified`, `verified`). Nicht verifizierte öffentliche Meldungen (`pending_email`) und abgelehnte (`rejected`) zählen nicht mit. Die Regel steht an einer Stelle (`AHGMH_Database_Handler::COUNTED_STATUSES`).
+- **IST-Zählung einheitlich**: IST-Werte (Abschuss-Limits in Admin, Dashboard, REST-API und Formularsperre) zählten bisher uneinheitlich – teils nur Meldungen mit Status `approved`, teils jeden Status, auch abgelehnte. Jetzt zählen überall freigegebene (`approved`) und verifizierte, noch nicht moderierte Meldungen (`pending`, `pending_approval`, `email_verified`, `verified`). Nicht verifizierte öffentliche Meldungen (`pending_email`) und abgelehnte (`rejected`) zählen nicht mit. Die Regel steht an einer Stelle (`HGMH_Submission_Repository::COUNTED_STATUSES`; `AHGMH_Database_Handler::COUNTED_STATUSES` verweist darauf).
 - Plugin-Beschreibung im Kopf der Hauptdatei sachlich gekürzt (ohne „Version 3.0“-Werbetext); „Getestet bis“ ist WordPress 7.1.
 
 ### Entfernt
