@@ -72,26 +72,5 @@
         });
         </script>
                     </div>
-            
-            <!-- Limits Configuration Modal (available on all tabs) -->
-            <div id="limits-config-modal" class="ahgmh-modal" style="display: none;">
-                <div class="ahgmh-modal-content">
-                    <div class="ahgmh-modal-header">
-                        <h3>Limits für Meldegruppe konfigurieren</h3>
-                        <button type="button" class="ahgmh-modal-close">&times;</button>
-                    </div>
-                    <div class="ahgmh-modal-body">
-                        <div id="limits-config-content">
-                            <!-- Content will be loaded dynamically -->
-                        </div>
-                    </div>
-                    <div class="ahgmh-modal-footer">
-                        <button type="button" class="button button-secondary ahgmh-modal-close">
-                            Abbrechen                        </button>
-                        <button type="button" class="button button-primary" id="save-limits-config">
-                            Limits speichern                        </button>
-                    </div>
-                </div>
-            </div>
         </div>
         

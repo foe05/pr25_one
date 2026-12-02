@@ -224,9 +224,6 @@
                                         <div class="shortcode-item">
                         <div class="shortcode-code-wrapper">
                             <code class="shortcode-code">[abschuss_form species=&quot;Rotwild&quot;]</code>
-                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_form species=&quot;Rotwild&quot;]">
-                                <span class="dashicons dashicons-clipboard"></span>
-                            </button>
                         </div>
                         <div class="shortcode-info">
                             <span class="shortcode-description">Erfassungsformular - Zeigt das Abschussformular für eine bestimmte Wildart an (nur für angemeldete Benutzer)</span>
@@ -239,9 +236,6 @@
                                         <div class="shortcode-item">
                         <div class="shortcode-code-wrapper">
                             <code class="shortcode-code">[abschuss_table species=&quot;Rotwild&quot; limit=&quot;10&quot;]</code>
-                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_table species=&quot;Rotwild&quot; limit=&quot;10&quot;]">
-                                <span class="dashicons dashicons-clipboard"></span>
-                            </button>
                         </div>
                         <div class="shortcode-info">
                             <span class="shortcode-description">Meldungstabelle mit Moderation - Zeigt alle Abschussmeldungen in einer Tabelle mit Bearbeitungsmöglichkeiten</span>
@@ -251,9 +245,6 @@
                                         <div class="shortcode-item">
                         <div class="shortcode-code-wrapper">
                             <code class="shortcode-code">[abschuss_summary_table species=&quot;Rotwild&quot;]</code>
-                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_summary_table species=&quot;Rotwild&quot;]">
-                                <span class="dashicons dashicons-clipboard"></span>
-                            </button>
                         </div>
                         <div class="shortcode-info">
                             <span class="shortcode-description">Zusammenfassungstabelle - Zeigt eine öffentliche Tabelle mit genehmigten Meldungen</span>
@@ -263,9 +254,6 @@
                                         <div class="shortcode-item">
                         <div class="shortcode-code-wrapper">
                             <code class="shortcode-code">[ahgmh_submissions]</code>
-                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[ahgmh_submissions]">
-                                <span class="dashicons dashicons-clipboard"></span>
-                            </button>
                         </div>
                         <div class="shortcode-info">
                             <span class="shortcode-description">Alternative Meldungstabelle - Legacy-Shortcode für Abschussmeldungen</span>
@@ -278,9 +266,6 @@
                                         <div class="shortcode-item">
                         <div class="shortcode-code-wrapper">
                             <code class="shortcode-code">[abschuss_summary species=&quot;Rotwild&quot;]</code>
-                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_summary species=&quot;Rotwild&quot;]">
-                                <span class="dashicons dashicons-clipboard"></span>
-                            </button>
                         </div>
                         <div class="shortcode-info">
                             <span class="shortcode-description">Wildart-Zusammenfassung - Zeigt Statistiken und Ist/Soll-Vergleich für eine Wildart</span>
@@ -290,9 +275,6 @@
                                         <div class="shortcode-item">
                         <div class="shortcode-code-wrapper">
                             <code class="shortcode-code">[abschuss_summary meldegruppe=&quot;Revier_Nord&quot;]</code>
-                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_summary meldegruppe=&quot;Revier_Nord&quot;]">
-                                <span class="dashicons dashicons-clipboard"></span>
-                            </button>
                         </div>
                         <div class="shortcode-info">
                             <span class="shortcode-description">Jagdbezirk-Zusammenfassung - Zeigt Statistiken für einen bestimmten Jagdbezirk</span>
@@ -302,9 +284,6 @@
                                         <div class="shortcode-item">
                         <div class="shortcode-code-wrapper">
                             <code class="shortcode-code">[abschuss_summary species=&quot;Rotwild&quot; meldegruppe=&quot;Revier_Nord&quot;]</code>
-                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_summary species=&quot;Rotwild&quot; meldegruppe=&quot;Revier_Nord&quot;]">
-                                <span class="dashicons dashicons-clipboard"></span>
-                            </button>
                         </div>
                         <div class="shortcode-info">
                             <span class="shortcode-description">Kombinierte Zusammenfassung - Zeigt Daten für Wildart + Jagdbezirk</span>
@@ -317,9 +296,6 @@
                                         <div class="shortcode-item">
                         <div class="shortcode-code-wrapper">
                             <code class="shortcode-code">[abschuss_limits species=&quot;Rotwild&quot;]</code>
-                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_limits species=&quot;Rotwild&quot;]">
-                                <span class="dashicons dashicons-clipboard"></span>
-                            </button>
                         </div>
                         <div class="shortcode-info">
                             <span class="shortcode-description">Limits-Verwaltung - Zeigt und bearbeitet Abschusskontingente (nur für Administratoren)</span>
@@ -329,9 +305,6 @@
                                         <div class="shortcode-item">
                         <div class="shortcode-code-wrapper">
                             <code class="shortcode-code">[abschuss_admin]</code>
-                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_admin]">
-                                <span class="dashicons dashicons-clipboard"></span>
-                            </button>
                         </div>
                         <div class="shortcode-info">
                             <span class="shortcode-description">Admin-Bereich - Zeigt die vollständige Admin-Konfiguration auf einer Frontend-Seite</span>

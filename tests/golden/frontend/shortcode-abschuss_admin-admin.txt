@@ -9,43 +9,6 @@
         <div id="post-body" class="metabox-holder columns-1">
             <div id="post-body-content">
 
-                <!-- Database Configuration Section -->
-                <div class="postbox">
-                    <div class="postbox-header">
-                        <h2 class="hndle">
-                            <span class="dashicons dashicons-database" style="margin-right: 5px;"></span>
-                            Datenbank-Konfiguration                        </h2>
-                        <div class="handle-actions hide-if-no-js">
-                            <button type="button" class="handlediv" aria-expanded="true">
-                                <span class="screen-reader-text">Umschalten</span>
-                                <span class="toggle-indicator" aria-hidden="true"></span>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="inside">
-                        <form id="db-config-form">
-                            <input type="hidden" id="db_nonce" name="db_nonce" value="nca5d5c229" /><input type="hidden" name="_wp_http_referer" value="/?page_id=4242" />
-                            <table class="form-table" role="presentation">
-                                <tr>
-                                    <th scope="row">
-                                        <label for="export_filename">Export-Dateiname</label>
-                                    </th>
-                                    <td>
-                                        <input type="text" id="export_filename" name="export_filename" value="abschuss_export" class="regular-text" />
-                                        <p class="description">
-                                            Dateiname fuer CSV-Exporte (ohne .csv Endung)                                        </p>
-                                    </td>
-                                </tr>
-                            </table>
-
-                            <p class="submit">
-                                <button type="submit" class="button button-primary">
-                                    Konfiguration speichern                                </button>
-                            </p>
-                        </form>
-                    </div>
-                </div>
-
                 <!-- Category Limits Section -->
                 <div class="postbox">
                     <div class="postbox-header">
@@ -321,53 +284,6 @@
 
 <script>
 jQuery(document).ready(function($) {
-    // Database configuration form
-    $('#db-config-form').on('submit', function(e) {
-        e.preventDefault();
-
-        var $submitBtn = $(this).find('button[type="submit"]');
-        var originalText = $submitBtn.text();
-        $submitBtn.prop('disabled', true).text('Speichern...');
-
-        var formData = new FormData(this);
-        formData.append('action', 'save_db_config');
-        formData.append('nonce', $('#db_nonce').val());
-
-        $.ajax({
-            url: ajaxurl,
-            type: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function(response) {
-                if (response.success) {
-                    $('#ahgmh-response')
-                        .removeClass('notice-error')
-                        .addClass('notice notice-success')
-                        .html('<p>' + response.data.message + '</p>')
-                        .show();
-                } else {
-                    $('#ahgmh-response')
-                        .removeClass('notice-success')
-                        .addClass('notice notice-error')
-                        .html('<p>' + response.data.message + '</p>')
-                        .show();
-                }
-            },
-            error: function() {
-                $('#ahgmh-response')
-                    .removeClass('notice-success')
-                    .addClass('notice notice-error')
-                    .html('<p>Ein Fehler ist aufgetreten.</p>')
-                    .show();
-            },
-            complete: function() {
-                $submitBtn.prop('disabled', false).text(originalText);
-                $('html, body').animate({ scrollTop: 0 }, 500);
-            }
-        });
-    });
-
     // Limits form
     $('#limits-form').on('submit', function(e) {
         e.preventDefault();

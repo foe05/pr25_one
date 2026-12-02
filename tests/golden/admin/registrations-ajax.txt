@@ -1,4 +1,4 @@
-50 Hook-Prioritaeten (hook prioritaet anzahl_callbacks)
+47 Hook-Prioritaeten (hook prioritaet anzahl_callbacks)
 wp_ajax_ahgmh_admin_approve_submission 10 1
 wp_ajax_ahgmh_admin_get_jagdbezirke_by_meldegruppe 10 1
 wp_ajax_ahgmh_admin_reject_submission 10 1
@@ -10,7 +10,6 @@ wp_ajax_ahgmh_delete_jagdbezirk 10 1
 wp_ajax_ahgmh_delete_submission 10 1
 wp_ajax_ahgmh_delete_wildart 10 1
 wp_ajax_ahgmh_edit_submission 10 1
-wp_ajax_ahgmh_export_settings 10 1
 wp_ajax_ahgmh_get_jagdbezirk 10 1
 wp_ajax_ahgmh_get_jagdbezirke_by_meldegruppe 10 1
 wp_ajax_ahgmh_get_meldegruppen_for_wildart 10 1
@@ -44,8 +43,6 @@ wp_ajax_nopriv_ahgmh_refresh_table 10 1
 wp_ajax_nopriv_export_abschuss_csv 10 1
 wp_ajax_nopriv_submit_abschuss_form 10 1
 wp_ajax_nopriv_submit_abschuss_form_public 10 1
-wp_ajax_save_db_config 10 1
-wp_ajax_save_export_config 10 1
 wp_ajax_save_limits 10 1
 wp_ajax_submit_abschuss_form 10 1
 wp_ajax_submit_abschuss_form_public 10 1

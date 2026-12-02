@@ -7,20 +7,6 @@
             <div class="ahgmh-tab-content">
                         <div class="ahgmh-panel">
             <div class="tablenav top">
-                <div class="alignleft actions bulkactions">
-                    <label for="bulk-action-selector-top" class="screen-reader-text">Massenaktion wählen</label>
-                    <select name="action" id="bulk-action-selector-top">
-                        <option value="-1">Massenaktionen</option>
-                        <option value="bulk_delete">Löschen</option>
-                        <option value="bulk_assign">Jagdbezirk zuweisen</option>
-                    </select>
-                    <button type="button" id="doaction" class="button action" disabled>
-                        Anwenden                    </button>
-
-                    <span class="bulk-select-info" style="margin-left: 10px; display: none;">
-                        <strong><span id="bulk-selected-count">0</span></strong> ausgewählt                    </span>
-                </div>
-
                 <div class="alignleft actions" style="margin-left: 10px;">
                     <form method="get" style="display: inline-block;">
                         <input type="hidden" name="page" value="abschussplan-hgmh-data">

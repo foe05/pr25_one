@@ -72,38 +72,6 @@
                 
             </div>
         </div>
-        
-        <!-- Export Configuration -->
-        <div class="ahgmh-card" style="margin-top: 20px;">
-            <div class="ahgmh-card-header">
-                <h2><i class="dashicons dashicons-admin-settings"></i> Export-Konfiguration</h2>
-            </div>
-            <div class="ahgmh-card-content">
-                <div class="ahgmh-form-row">
-                    <label for="export_filename_pattern">Dateiname-Muster:</label>
-                    <input type="text"
-                           id="export_filename_pattern"
-                           name="export_filename_pattern"
-                           value="abschussplan_{species}_{date}"
-                           placeholder="abschussplan_{species}_{date}"
-                           class="regular-text">
-                    <p class="description">
-                        Verfügbare Platzhalter: {species} (Wildart), {date} (YYYY-MM-DD), {datetime} (YYYY-MM-DD_HH-MM)                    </p>
-                </div>
-
-                <div class="ahgmh-form-row">
-                    <label>
-                        <input type="checkbox"
-                               id="export_include_time"
-                               name="export_include_time"
-                               >
-                        Uhrzeit in Dateinamen einschließen                    </label>
-                </div>
-
-                <button type="button" class="button" id="save_export_config">
-                    Export-Einstellungen speichern                </button>
-            </div>
-        </div>
 
         <script>
         function generateExportURL() {

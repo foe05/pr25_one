@@ -31,4 +31,3 @@ ahgmh_run_migration-alle_ohne_ziel: error_log: AHGMH Migration 004: Synced to DB
 ahgmh_run_migration-bis_version_3: error_log: AHGMH Migration 002: Old submissions table does not exist, skipping migration (1x)
 ahgmh_run_migration-bis_version_3: error_log: AHGMH Migration 002: Starting migration from v1 to v2 schema (1x)
 ahgmh_run_migration-bis_version_3: error_log: AHGMH Migration 003: Found 1 jagdbezirke to migrate (1x)
-save_export_config-ohne_include_time: Undefined array key "include_time" in admin/class-admin-page-modern.php (1x)

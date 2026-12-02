@@ -53,17 +53,6 @@
                             </button>
                         </div>
                                             </div>
-                    
-                    <!-- New wildart inline form -->
-                    <div class="new-wildart-form" id="new-wildart-form" style="display: none;">
-                        <input type="text" id="new-wildart-name" placeholder="Wildart Name...">
-                        <div class="form-buttons">
-                            <button type="button" class="button button-primary" id="save-new-wildart">
-                                Speichern                            </button>
-                            <button type="button" class="button" id="cancel-new-wildart">
-                                Abbrechen                            </button>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Right Panel - Detail Configuration -->
