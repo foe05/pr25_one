@@ -1,0 +1,32 @@
+== obmann_legacy1 (1011) assigned for 'Rotwild' meta: [["ahgmh_assigned_meldegruppe__rotwild","Süd"]]
+get_user_meldegruppe('Rotwild') => ""
+remove_user_assignment('Rotwild') [kanonisch, Legacy-Schluessel bleibt?] => false
+   meta nach kanonischem Entfernen: [["ahgmh_assigned_meldegruppe__rotwild","Süd"]]
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] => true
+   meta nach Entfernen: []
+== obmann_legacy2 (1012) assigned for 'Rehwild Süd' meta: [["ahgmh_assigned_meldegruppe_Rehwild Süd","Talgrund"]]
+get_user_meldegruppe('Rehwild Süd') => ""
+remove_user_assignment('Rehwild Süd') [kanonisch, Legacy-Schluessel bleibt?] => true
+   meta nach kanonischem Entfernen: []
+remove_user_assignment('Rehwild Süd') [Schreibweise der Zuweisung] => false
+   meta nach Entfernen: []
+== obmann_legacy3 (1013) assigned for 'Damwild' meta: [["ahgmh_assigned_meldegruppe_Damwild","West"]]
+get_user_meldegruppe('Damwild') => ""
+remove_user_assignment('Damwild') [kanonisch, Legacy-Schluessel bleibt?] => true
+   meta nach kanonischem Entfernen: []
+remove_user_assignment('damwild') [Schreibweise der Zuweisung] => false
+   meta nach Entfernen: []
+== obmann_legacy4 (1014) assigned for 'Rotwild' meta: [["ahgmh_assigned_meldegruppe_Rotwild","Nord (alt)"]]
+get_user_meldegruppe('Rotwild') => ""
+remove_user_assignment('Rotwild') [kanonisch, Legacy-Schluessel bleibt?] => true
+   meta nach kanonischem Entfernen: []
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] => false
+   meta nach Entfernen: []
+assign_user_to_meldegruppe(obmann_legacy1,'_rotwild','Nord') => "meta_id>0"
+   meta: [["ahgmh_assigned_meldegruppe__rotwild","Nord"]]
+assign_user_to_meldegruppe(obmann_legacy2,'Rehwild Süd','Nord') => "meta_id>0"
+   meta: [["ahgmh_assigned_meldegruppe_rehwildsd","Nord"]]
+assign_user_to_meldegruppe(obmann_legacy3,'damwild','Nord') => "meta_id>0"
+   meta: [["ahgmh_assigned_meldegruppe_damwild","Nord"]]
+assign_user_to_meldegruppe(obmann_legacy4,'_rotwild','Nord') => "meta_id>0"
+   meta: [["ahgmh_assigned_meldegruppe__rotwild","Nord"]]

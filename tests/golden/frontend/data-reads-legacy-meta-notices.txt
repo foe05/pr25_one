@@ -1,0 +1,51 @@
+remove_user_assignment('Rotwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: remove_user_assignment called for user_id=1011, wildart=Rotwild
+remove_user_assignment('Rotwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: Trying keys: Array ( [0] => ahgmh_assigned_meldegruppe_rotwild [1] => ahgmh_assigned_meldegruppe_rotwild [2] => ahgmh_assigned_meldegruppe_Rotwild [3] => ahgmh_assigned_meldegruppe_Rotwild [4] => ahgmh_assigned_meldegruppe_Rotwild [5] => ahgmh_assigned_meldegruppe_Rotwild )
+remove_user_assignment('Rotwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: Key "ahgmh_assigned_meldegruppe_rotwild" has value: ""
+remove_user_assignment('Rotwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe_rotwild" returned: false
+remove_user_assignment('Rotwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: Key "ahgmh_assigned_meldegruppe_Rotwild" has value: ""
+remove_user_assignment('Rotwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe_Rotwild" returned: false
+remove_user_assignment('Rotwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: Final result: failed
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: remove_user_assignment called for user_id=1011, wildart=_rotwild
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Trying keys: Array ( [0] => ahgmh_assigned_meldegruppe__rotwild [1] => ahgmh_assigned_meldegruppe_rotwild [2] => ahgmh_assigned_meldegruppe__rotwild [3] => ahgmh_assigned_meldegruppe_rotwild [4] => ahgmh_assigned_meldegruppe__rotwild [5] => ahgmh_assigned_meldegruppe_Rotwild )
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Key "ahgmh_assigned_meldegruppe__rotwild" has value: "Süd"
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe__rotwild" returned: true
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Key "ahgmh_assigned_meldegruppe_rotwild" has value: ""
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe_rotwild" returned: false
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Key "ahgmh_assigned_meldegruppe_Rotwild" has value: ""
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe_Rotwild" returned: false
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Final result: success
+remove_user_assignment('Rehwild Süd') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: remove_user_assignment called for user_id=1012, wildart=Rehwild Süd
+remove_user_assignment('Rehwild Süd') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: Trying keys: Array ( [0] => ahgmh_assigned_meldegruppe_rehwildsd [1] => ahgmh_assigned_meldegruppe_rehwildsd [2] => ahgmh_assigned_meldegruppe_Rehwild Süd [3] => ahgmh_assigned_meldegruppe_Rehwild Süd [4] => ahgmh_assigned_meldegruppe_Rehwild Süd [5] => ahgmh_assigned_meldegruppe_Rehwild Süd )
+remove_user_assignment('Rehwild Süd') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: Key "ahgmh_assigned_meldegruppe_rehwildsd" has value: ""
+remove_user_assignment('Rehwild Süd') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe_rehwildsd" returned: false
+remove_user_assignment('Rehwild Süd') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: Key "ahgmh_assigned_meldegruppe_Rehwild Süd" has value: "Talgrund"
+remove_user_assignment('Rehwild Süd') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe_Rehwild Süd" returned: true
+remove_user_assignment('Rehwild Süd') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: Final result: success
+remove_user_assignment('Rehwild Süd') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: remove_user_assignment called for user_id=1012, wildart=Rehwild Süd
+remove_user_assignment('Rehwild Süd') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Trying keys: Array ( [0] => ahgmh_assigned_meldegruppe_rehwildsd [1] => ahgmh_assigned_meldegruppe_rehwildsd [2] => ahgmh_assigned_meldegruppe_Rehwild Süd [3] => ahgmh_assigned_meldegruppe_Rehwild Süd [4] => ahgmh_assigned_meldegruppe_Rehwild Süd [5] => ahgmh_assigned_meldegruppe_Rehwild Süd )
+remove_user_assignment('Rehwild Süd') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Key "ahgmh_assigned_meldegruppe_rehwildsd" has value: ""
+remove_user_assignment('Rehwild Süd') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe_rehwildsd" returned: false
+remove_user_assignment('Rehwild Süd') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Key "ahgmh_assigned_meldegruppe_Rehwild Süd" has value: ""
+remove_user_assignment('Rehwild Süd') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe_Rehwild Süd" returned: false
+remove_user_assignment('Rehwild Süd') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Final result: failed
+remove_user_assignment('Damwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: remove_user_assignment called for user_id=1013, wildart=Damwild
+remove_user_assignment('Damwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: Trying keys: Array ( [0] => ahgmh_assigned_meldegruppe_damwild [1] => ahgmh_assigned_meldegruppe_damwild [2] => ahgmh_assigned_meldegruppe_Damwild [3] => ahgmh_assigned_meldegruppe_Damwild [4] => ahgmh_assigned_meldegruppe_Damwild [5] => ahgmh_assigned_meldegruppe_Damwild )
+remove_user_assignment('Damwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: Key "ahgmh_assigned_meldegruppe_damwild" has value: ""
+remove_user_assignment('Damwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe_damwild" returned: true
+remove_user_assignment('Damwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: Key "ahgmh_assigned_meldegruppe_Damwild" has value: ""
+remove_user_assignment('Damwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe_Damwild" returned: false
+remove_user_assignment('Damwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: Final result: success
+remove_user_assignment('damwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: remove_user_assignment called for user_id=1013, wildart=damwild
+remove_user_assignment('damwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Trying keys: Array ( [0] => ahgmh_assigned_meldegruppe_damwild [1] => ahgmh_assigned_meldegruppe_damwild [2] => ahgmh_assigned_meldegruppe_damwild [3] => ahgmh_assigned_meldegruppe_damwild [4] => ahgmh_assigned_meldegruppe_Damwild [5] => ahgmh_assigned_meldegruppe_Damwild )
+remove_user_assignment('damwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Key "ahgmh_assigned_meldegruppe_damwild" has value: ""
+remove_user_assignment('damwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe_damwild" returned: false
+remove_user_assignment('damwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Key "ahgmh_assigned_meldegruppe_Damwild" has value: ""
+remove_user_assignment('damwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe_Damwild" returned: false
+remove_user_assignment('damwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Final result: failed
+remove_user_assignment('Rotwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: remove_user_assignment called for user_id=1014, wildart=Rotwild
+remove_user_assignment('Rotwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe_rotwild" returned: true
+remove_user_assignment('Rotwild') [kanonisch, Legacy-Schluessel bleibt?] :: error_log: AHGMH DEBUG: Final result: success
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: remove_user_assignment called for user_id=1014, wildart=_rotwild
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Key "ahgmh_assigned_meldegruppe__rotwild" has value: ""
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: delete_user_meta for key "ahgmh_assigned_meldegruppe__rotwild" returned: false
+remove_user_assignment('_rotwild') [Schreibweise der Zuweisung] :: error_log: AHGMH DEBUG: Final result: failed

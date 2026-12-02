@@ -1,0 +1,6 @@
+get_status_counts_by_species() :: wpdb last_error: Unknown column 'game_species' in 'field list'
+count_submissions_this_month_by_status() :: wpdb last_error: Unknown column 'created_at' in 'where clause'
+count_submissions_last_month() :: wpdb last_error: Unknown column 'created_at' in 'where clause'
+check_wildart_has_submissions('Rotwild') :: wpdb last_error: Unknown column 'game_species' in 'where clause'
+check_wildart_has_submissions('Damwild') :: wpdb last_error: Unknown column 'game_species' in 'where clause'
+check_wildart_has_submissions('Rehwild Süd') :: wpdb last_error: Unknown column 'game_species' in 'where clause'

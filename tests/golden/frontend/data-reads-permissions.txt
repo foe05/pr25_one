@@ -1,0 +1,528 @@
+== admin (1001)
+is_vorstand => true
+get_user_wildarten => []
+get_user_assignments => []
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+user_can_access_meldegruppe('Rotwild','Nord') => true
+user_can_access_meldegruppe('Rotwild','Süd') => true
+user_can_access_meldegruppe('Rotwild','Nord (alt)') => true
+user_can_access_meldegruppe('Rotwild','Ost') => true
+user_can_access_meldegruppe('Rotwild','Unbekannt') => true
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+user_can_access_meldegruppe('Damwild','Ost') => true
+user_can_access_meldegruppe('Damwild','West') => true
+user_can_access_meldegruppe('Damwild','Nord') => true
+user_can_access_meldegruppe('Damwild','Unbekannt') => true
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+user_can_access_meldegruppe('Rehwild Süd','Höhenzug') => true
+user_can_access_meldegruppe('Rehwild Süd','Talgrund') => true
+user_can_access_meldegruppe('Rehwild Süd','Nord') => true
+user_can_access_meldegruppe('Rehwild Süd','Unbekannt') => true
+can_access_shortcode('abschuss_summary') => true
+can_access_shortcode('abschuss_form') => true
+can_access_shortcode('abschuss_form',species=Rotwild) => true
+can_access_shortcode('abschuss_form',species=Damwild) => true
+can_access_shortcode('abschuss_form',species=Rehwild Süd) => true
+can_access_shortcode('abschuss_table') => true
+can_access_shortcode('abschuss_table',species=Rotwild) => true
+can_access_shortcode('abschuss_table',species=Damwild) => true
+can_access_shortcode('abschuss_table',species=Rehwild Süd) => true
+can_access_shortcode('abschuss_admin') => true
+can_access_shortcode('abschuss_limits') => true
+can_access_shortcode('unbekannt') => false
+get_users_by_meldegruppe('Rotwild','Nord') => ["1002"]
+get_users_by_meldegruppe('Rotwild','Süd') => []
+get_users_by_meldegruppe('Rotwild','Nord (alt)') => ["1014"]
+get_users_by_meldegruppe('Rotwild','Ost') => []
+get_users_by_meldegruppe('Rotwild','Unbekannt') => []
+get_users_by_meldegruppe('Damwild','Ost') => ["1003"]
+get_users_by_meldegruppe('Damwild','West') => ["1013"]
+get_users_by_meldegruppe('Damwild','Nord') => []
+get_users_by_meldegruppe('Damwild','Unbekannt') => []
+get_users_by_meldegruppe('Rehwild Süd','Höhenzug') => ["1006"]
+get_users_by_meldegruppe('Rehwild Süd','Talgrund') => []
+get_users_by_meldegruppe('Rehwild Süd','Nord') => []
+get_users_by_meldegruppe('Rehwild Süd','Unbekannt') => []
+== obmann_rot (1002)
+is_vorstand => false
+get_user_wildarten => ["Rotwild"]
+get_user_assignments => {"Rotwild":"Nord"}
+get_user_meldegruppe('Rotwild') => "Nord"
+is_obmann_for_wildart('Rotwild') => true
+user_can_access_meldegruppe('Rotwild','Nord') => true
+user_can_access_meldegruppe('Rotwild','Süd') => false
+user_can_access_meldegruppe('Rotwild','Nord (alt)') => false
+user_can_access_meldegruppe('Rotwild','Ost') => false
+user_can_access_meldegruppe('Rotwild','Unbekannt') => false
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+user_can_access_meldegruppe('Damwild','Ost') => false
+user_can_access_meldegruppe('Damwild','West') => false
+user_can_access_meldegruppe('Damwild','Nord') => false
+user_can_access_meldegruppe('Damwild','Unbekannt') => false
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+user_can_access_meldegruppe('Rehwild Süd','Höhenzug') => false
+user_can_access_meldegruppe('Rehwild Süd','Talgrund') => false
+user_can_access_meldegruppe('Rehwild Süd','Nord') => false
+user_can_access_meldegruppe('Rehwild Süd','Unbekannt') => false
+can_access_shortcode('abschuss_summary') => true
+can_access_shortcode('abschuss_form') => true
+can_access_shortcode('abschuss_form',species=Rotwild) => true
+can_access_shortcode('abschuss_form',species=Damwild) => false
+can_access_shortcode('abschuss_form',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_table') => true
+can_access_shortcode('abschuss_table',species=Rotwild) => true
+can_access_shortcode('abschuss_table',species=Damwild) => false
+can_access_shortcode('abschuss_table',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_admin') => false
+can_access_shortcode('abschuss_limits') => false
+can_access_shortcode('unbekannt') => false
+get_users_by_meldegruppe('Rotwild','Nord') => []
+get_users_by_meldegruppe('Rotwild','Süd') => []
+get_users_by_meldegruppe('Rotwild','Nord (alt)') => []
+get_users_by_meldegruppe('Rotwild','Ost') => []
+get_users_by_meldegruppe('Rotwild','Unbekannt') => []
+get_users_by_meldegruppe('Damwild','Ost') => []
+get_users_by_meldegruppe('Damwild','West') => []
+get_users_by_meldegruppe('Damwild','Nord') => []
+get_users_by_meldegruppe('Damwild','Unbekannt') => []
+get_users_by_meldegruppe('Rehwild Süd','Höhenzug') => []
+get_users_by_meldegruppe('Rehwild Süd','Talgrund') => []
+get_users_by_meldegruppe('Rehwild Süd','Nord') => []
+get_users_by_meldegruppe('Rehwild Süd','Unbekannt') => []
+== obmann_dam (1003)
+is_vorstand => false
+get_user_wildarten => ["Damwild"]
+get_user_assignments => {"Damwild":"Ost"}
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+user_can_access_meldegruppe('Rotwild','Nord') => false
+user_can_access_meldegruppe('Rotwild','Süd') => false
+user_can_access_meldegruppe('Rotwild','Nord (alt)') => false
+user_can_access_meldegruppe('Rotwild','Ost') => false
+user_can_access_meldegruppe('Rotwild','Unbekannt') => false
+get_user_meldegruppe('Damwild') => "Ost"
+is_obmann_for_wildart('Damwild') => true
+user_can_access_meldegruppe('Damwild','Ost') => true
+user_can_access_meldegruppe('Damwild','West') => false
+user_can_access_meldegruppe('Damwild','Nord') => false
+user_can_access_meldegruppe('Damwild','Unbekannt') => false
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+user_can_access_meldegruppe('Rehwild Süd','Höhenzug') => false
+user_can_access_meldegruppe('Rehwild Süd','Talgrund') => false
+user_can_access_meldegruppe('Rehwild Süd','Nord') => false
+user_can_access_meldegruppe('Rehwild Süd','Unbekannt') => false
+can_access_shortcode('abschuss_summary') => true
+can_access_shortcode('abschuss_form') => true
+can_access_shortcode('abschuss_form',species=Rotwild) => false
+can_access_shortcode('abschuss_form',species=Damwild) => true
+can_access_shortcode('abschuss_form',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_table') => true
+can_access_shortcode('abschuss_table',species=Rotwild) => false
+can_access_shortcode('abschuss_table',species=Damwild) => true
+can_access_shortcode('abschuss_table',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_admin') => false
+can_access_shortcode('abschuss_limits') => false
+can_access_shortcode('unbekannt') => false
+get_users_by_meldegruppe('Rotwild','Nord') => []
+get_users_by_meldegruppe('Rotwild','Süd') => []
+get_users_by_meldegruppe('Rotwild','Nord (alt)') => []
+get_users_by_meldegruppe('Rotwild','Ost') => []
+get_users_by_meldegruppe('Rotwild','Unbekannt') => []
+get_users_by_meldegruppe('Damwild','Ost') => []
+get_users_by_meldegruppe('Damwild','West') => []
+get_users_by_meldegruppe('Damwild','Nord') => []
+get_users_by_meldegruppe('Damwild','Unbekannt') => []
+get_users_by_meldegruppe('Rehwild Süd','Höhenzug') => []
+get_users_by_meldegruppe('Rehwild Süd','Talgrund') => []
+get_users_by_meldegruppe('Rehwild Süd','Nord') => []
+get_users_by_meldegruppe('Rehwild Süd','Unbekannt') => []
+== besucher (1004)
+is_vorstand => false
+get_user_wildarten => []
+get_user_assignments => []
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+user_can_access_meldegruppe('Rotwild','Nord') => false
+user_can_access_meldegruppe('Rotwild','Süd') => false
+user_can_access_meldegruppe('Rotwild','Nord (alt)') => false
+user_can_access_meldegruppe('Rotwild','Ost') => false
+user_can_access_meldegruppe('Rotwild','Unbekannt') => false
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+user_can_access_meldegruppe('Damwild','Ost') => false
+user_can_access_meldegruppe('Damwild','West') => false
+user_can_access_meldegruppe('Damwild','Nord') => false
+user_can_access_meldegruppe('Damwild','Unbekannt') => false
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+user_can_access_meldegruppe('Rehwild Süd','Höhenzug') => false
+user_can_access_meldegruppe('Rehwild Süd','Talgrund') => false
+user_can_access_meldegruppe('Rehwild Süd','Nord') => false
+user_can_access_meldegruppe('Rehwild Süd','Unbekannt') => false
+can_access_shortcode('abschuss_summary') => true
+can_access_shortcode('abschuss_form') => false
+can_access_shortcode('abschuss_form',species=Rotwild) => false
+can_access_shortcode('abschuss_form',species=Damwild) => false
+can_access_shortcode('abschuss_form',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_table') => false
+can_access_shortcode('abschuss_table',species=Rotwild) => false
+can_access_shortcode('abschuss_table',species=Damwild) => false
+can_access_shortcode('abschuss_table',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_admin') => false
+can_access_shortcode('abschuss_limits') => false
+can_access_shortcode('unbekannt') => false
+get_users_by_meldegruppe('Rotwild','Nord') => []
+get_users_by_meldegruppe('Rotwild','Süd') => []
+get_users_by_meldegruppe('Rotwild','Nord (alt)') => []
+get_users_by_meldegruppe('Rotwild','Ost') => []
+get_users_by_meldegruppe('Rotwild','Unbekannt') => []
+get_users_by_meldegruppe('Damwild','Ost') => []
+get_users_by_meldegruppe('Damwild','West') => []
+get_users_by_meldegruppe('Damwild','Nord') => []
+get_users_by_meldegruppe('Damwild','Unbekannt') => []
+get_users_by_meldegruppe('Rehwild Süd','Höhenzug') => []
+get_users_by_meldegruppe('Rehwild Süd','Talgrund') => []
+get_users_by_meldegruppe('Rehwild Süd','Nord') => []
+get_users_by_meldegruppe('Rehwild Süd','Unbekannt') => []
+== moderator (1005)
+is_vorstand => false
+get_user_wildarten => []
+get_user_assignments => []
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+user_can_access_meldegruppe('Rotwild','Nord') => false
+user_can_access_meldegruppe('Rotwild','Süd') => false
+user_can_access_meldegruppe('Rotwild','Nord (alt)') => false
+user_can_access_meldegruppe('Rotwild','Ost') => false
+user_can_access_meldegruppe('Rotwild','Unbekannt') => false
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+user_can_access_meldegruppe('Damwild','Ost') => false
+user_can_access_meldegruppe('Damwild','West') => false
+user_can_access_meldegruppe('Damwild','Nord') => false
+user_can_access_meldegruppe('Damwild','Unbekannt') => false
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+user_can_access_meldegruppe('Rehwild Süd','Höhenzug') => false
+user_can_access_meldegruppe('Rehwild Süd','Talgrund') => false
+user_can_access_meldegruppe('Rehwild Süd','Nord') => false
+user_can_access_meldegruppe('Rehwild Süd','Unbekannt') => false
+can_access_shortcode('abschuss_summary') => true
+can_access_shortcode('abschuss_form') => false
+can_access_shortcode('abschuss_form',species=Rotwild) => false
+can_access_shortcode('abschuss_form',species=Damwild) => false
+can_access_shortcode('abschuss_form',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_table') => false
+can_access_shortcode('abschuss_table',species=Rotwild) => false
+can_access_shortcode('abschuss_table',species=Damwild) => false
+can_access_shortcode('abschuss_table',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_admin') => false
+can_access_shortcode('abschuss_limits') => false
+can_access_shortcode('unbekannt') => false
+get_users_by_meldegruppe('Rotwild','Nord') => []
+get_users_by_meldegruppe('Rotwild','Süd') => []
+get_users_by_meldegruppe('Rotwild','Nord (alt)') => []
+get_users_by_meldegruppe('Rotwild','Ost') => []
+get_users_by_meldegruppe('Rotwild','Unbekannt') => []
+get_users_by_meldegruppe('Damwild','Ost') => []
+get_users_by_meldegruppe('Damwild','West') => []
+get_users_by_meldegruppe('Damwild','Nord') => []
+get_users_by_meldegruppe('Damwild','Unbekannt') => []
+get_users_by_meldegruppe('Rehwild Süd','Höhenzug') => []
+get_users_by_meldegruppe('Rehwild Süd','Talgrund') => []
+get_users_by_meldegruppe('Rehwild Süd','Nord') => []
+get_users_by_meldegruppe('Rehwild Süd','Unbekannt') => []
+== obmann_sonder (1006)
+is_vorstand => false
+get_user_wildarten => ["Rehwild Süd"]
+get_user_assignments => {"Rehwild Süd":"Höhenzug"}
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+user_can_access_meldegruppe('Rotwild','Nord') => false
+user_can_access_meldegruppe('Rotwild','Süd') => false
+user_can_access_meldegruppe('Rotwild','Nord (alt)') => false
+user_can_access_meldegruppe('Rotwild','Ost') => false
+user_can_access_meldegruppe('Rotwild','Unbekannt') => false
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+user_can_access_meldegruppe('Damwild','Ost') => false
+user_can_access_meldegruppe('Damwild','West') => false
+user_can_access_meldegruppe('Damwild','Nord') => false
+user_can_access_meldegruppe('Damwild','Unbekannt') => false
+get_user_meldegruppe('Rehwild Süd') => "Höhenzug"
+is_obmann_for_wildart('Rehwild Süd') => true
+user_can_access_meldegruppe('Rehwild Süd','Höhenzug') => true
+user_can_access_meldegruppe('Rehwild Süd','Talgrund') => false
+user_can_access_meldegruppe('Rehwild Süd','Nord') => false
+user_can_access_meldegruppe('Rehwild Süd','Unbekannt') => false
+can_access_shortcode('abschuss_summary') => true
+can_access_shortcode('abschuss_form') => true
+can_access_shortcode('abschuss_form',species=Rotwild) => false
+can_access_shortcode('abschuss_form',species=Damwild) => false
+can_access_shortcode('abschuss_form',species=Rehwild Süd) => true
+can_access_shortcode('abschuss_table') => true
+can_access_shortcode('abschuss_table',species=Rotwild) => false
+can_access_shortcode('abschuss_table',species=Damwild) => false
+can_access_shortcode('abschuss_table',species=Rehwild Süd) => true
+can_access_shortcode('abschuss_admin') => false
+can_access_shortcode('abschuss_limits') => false
+can_access_shortcode('unbekannt') => false
+get_users_by_meldegruppe('Rotwild','Nord') => []
+get_users_by_meldegruppe('Rotwild','Süd') => []
+get_users_by_meldegruppe('Rotwild','Nord (alt)') => []
+get_users_by_meldegruppe('Rotwild','Ost') => []
+get_users_by_meldegruppe('Rotwild','Unbekannt') => []
+get_users_by_meldegruppe('Damwild','Ost') => []
+get_users_by_meldegruppe('Damwild','West') => []
+get_users_by_meldegruppe('Damwild','Nord') => []
+get_users_by_meldegruppe('Damwild','Unbekannt') => []
+get_users_by_meldegruppe('Rehwild Süd','Höhenzug') => []
+get_users_by_meldegruppe('Rehwild Süd','Talgrund') => []
+get_users_by_meldegruppe('Rehwild Süd','Nord') => []
+get_users_by_meldegruppe('Rehwild Süd','Unbekannt') => []
+== obmann_legacy1 (1011)
+is_vorstand => false
+get_user_wildarten => []
+get_user_assignments => []
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+user_can_access_meldegruppe('Rotwild','Nord') => false
+user_can_access_meldegruppe('Rotwild','Süd') => false
+user_can_access_meldegruppe('Rotwild','Nord (alt)') => false
+user_can_access_meldegruppe('Rotwild','Ost') => false
+user_can_access_meldegruppe('Rotwild','Unbekannt') => false
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+user_can_access_meldegruppe('Damwild','Ost') => false
+user_can_access_meldegruppe('Damwild','West') => false
+user_can_access_meldegruppe('Damwild','Nord') => false
+user_can_access_meldegruppe('Damwild','Unbekannt') => false
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+user_can_access_meldegruppe('Rehwild Süd','Höhenzug') => false
+user_can_access_meldegruppe('Rehwild Süd','Talgrund') => false
+user_can_access_meldegruppe('Rehwild Süd','Nord') => false
+user_can_access_meldegruppe('Rehwild Süd','Unbekannt') => false
+can_access_shortcode('abschuss_summary') => true
+can_access_shortcode('abschuss_form') => false
+can_access_shortcode('abschuss_form',species=Rotwild) => false
+can_access_shortcode('abschuss_form',species=Damwild) => false
+can_access_shortcode('abschuss_form',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_table') => false
+can_access_shortcode('abschuss_table',species=Rotwild) => false
+can_access_shortcode('abschuss_table',species=Damwild) => false
+can_access_shortcode('abschuss_table',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_admin') => false
+can_access_shortcode('abschuss_limits') => false
+can_access_shortcode('unbekannt') => false
+get_users_by_meldegruppe('Rotwild','Nord') => []
+get_users_by_meldegruppe('Rotwild','Süd') => []
+get_users_by_meldegruppe('Rotwild','Nord (alt)') => []
+get_users_by_meldegruppe('Rotwild','Ost') => []
+get_users_by_meldegruppe('Rotwild','Unbekannt') => []
+get_users_by_meldegruppe('Damwild','Ost') => []
+get_users_by_meldegruppe('Damwild','West') => []
+get_users_by_meldegruppe('Damwild','Nord') => []
+get_users_by_meldegruppe('Damwild','Unbekannt') => []
+get_users_by_meldegruppe('Rehwild Süd','Höhenzug') => []
+get_users_by_meldegruppe('Rehwild Süd','Talgrund') => []
+get_users_by_meldegruppe('Rehwild Süd','Nord') => []
+get_users_by_meldegruppe('Rehwild Süd','Unbekannt') => []
+== obmann_legacy2 (1012)
+is_vorstand => false
+get_user_wildarten => []
+get_user_assignments => []
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+user_can_access_meldegruppe('Rotwild','Nord') => false
+user_can_access_meldegruppe('Rotwild','Süd') => false
+user_can_access_meldegruppe('Rotwild','Nord (alt)') => false
+user_can_access_meldegruppe('Rotwild','Ost') => false
+user_can_access_meldegruppe('Rotwild','Unbekannt') => false
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+user_can_access_meldegruppe('Damwild','Ost') => false
+user_can_access_meldegruppe('Damwild','West') => false
+user_can_access_meldegruppe('Damwild','Nord') => false
+user_can_access_meldegruppe('Damwild','Unbekannt') => false
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+user_can_access_meldegruppe('Rehwild Süd','Höhenzug') => false
+user_can_access_meldegruppe('Rehwild Süd','Talgrund') => false
+user_can_access_meldegruppe('Rehwild Süd','Nord') => false
+user_can_access_meldegruppe('Rehwild Süd','Unbekannt') => false
+can_access_shortcode('abschuss_summary') => true
+can_access_shortcode('abschuss_form') => false
+can_access_shortcode('abschuss_form',species=Rotwild) => false
+can_access_shortcode('abschuss_form',species=Damwild) => false
+can_access_shortcode('abschuss_form',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_table') => false
+can_access_shortcode('abschuss_table',species=Rotwild) => false
+can_access_shortcode('abschuss_table',species=Damwild) => false
+can_access_shortcode('abschuss_table',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_admin') => false
+can_access_shortcode('abschuss_limits') => false
+can_access_shortcode('unbekannt') => false
+get_users_by_meldegruppe('Rotwild','Nord') => []
+get_users_by_meldegruppe('Rotwild','Süd') => []
+get_users_by_meldegruppe('Rotwild','Nord (alt)') => []
+get_users_by_meldegruppe('Rotwild','Ost') => []
+get_users_by_meldegruppe('Rotwild','Unbekannt') => []
+get_users_by_meldegruppe('Damwild','Ost') => []
+get_users_by_meldegruppe('Damwild','West') => []
+get_users_by_meldegruppe('Damwild','Nord') => []
+get_users_by_meldegruppe('Damwild','Unbekannt') => []
+get_users_by_meldegruppe('Rehwild Süd','Höhenzug') => []
+get_users_by_meldegruppe('Rehwild Süd','Talgrund') => []
+get_users_by_meldegruppe('Rehwild Süd','Nord') => []
+get_users_by_meldegruppe('Rehwild Süd','Unbekannt') => []
+== obmann_legacy3 (1013)
+is_vorstand => false
+get_user_wildarten => []
+get_user_assignments => []
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+user_can_access_meldegruppe('Rotwild','Nord') => false
+user_can_access_meldegruppe('Rotwild','Süd') => false
+user_can_access_meldegruppe('Rotwild','Nord (alt)') => false
+user_can_access_meldegruppe('Rotwild','Ost') => false
+user_can_access_meldegruppe('Rotwild','Unbekannt') => false
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+user_can_access_meldegruppe('Damwild','Ost') => false
+user_can_access_meldegruppe('Damwild','West') => false
+user_can_access_meldegruppe('Damwild','Nord') => false
+user_can_access_meldegruppe('Damwild','Unbekannt') => false
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+user_can_access_meldegruppe('Rehwild Süd','Höhenzug') => false
+user_can_access_meldegruppe('Rehwild Süd','Talgrund') => false
+user_can_access_meldegruppe('Rehwild Süd','Nord') => false
+user_can_access_meldegruppe('Rehwild Süd','Unbekannt') => false
+can_access_shortcode('abschuss_summary') => true
+can_access_shortcode('abschuss_form') => false
+can_access_shortcode('abschuss_form',species=Rotwild) => false
+can_access_shortcode('abschuss_form',species=Damwild) => false
+can_access_shortcode('abschuss_form',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_table') => false
+can_access_shortcode('abschuss_table',species=Rotwild) => false
+can_access_shortcode('abschuss_table',species=Damwild) => false
+can_access_shortcode('abschuss_table',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_admin') => false
+can_access_shortcode('abschuss_limits') => false
+can_access_shortcode('unbekannt') => false
+get_users_by_meldegruppe('Rotwild','Nord') => []
+get_users_by_meldegruppe('Rotwild','Süd') => []
+get_users_by_meldegruppe('Rotwild','Nord (alt)') => []
+get_users_by_meldegruppe('Rotwild','Ost') => []
+get_users_by_meldegruppe('Rotwild','Unbekannt') => []
+get_users_by_meldegruppe('Damwild','Ost') => []
+get_users_by_meldegruppe('Damwild','West') => []
+get_users_by_meldegruppe('Damwild','Nord') => []
+get_users_by_meldegruppe('Damwild','Unbekannt') => []
+get_users_by_meldegruppe('Rehwild Süd','Höhenzug') => []
+get_users_by_meldegruppe('Rehwild Süd','Talgrund') => []
+get_users_by_meldegruppe('Rehwild Süd','Nord') => []
+get_users_by_meldegruppe('Rehwild Süd','Unbekannt') => []
+== obmann_legacy4 (1014)
+is_vorstand => false
+get_user_wildarten => []
+get_user_assignments => []
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+user_can_access_meldegruppe('Rotwild','Nord') => false
+user_can_access_meldegruppe('Rotwild','Süd') => false
+user_can_access_meldegruppe('Rotwild','Nord (alt)') => false
+user_can_access_meldegruppe('Rotwild','Ost') => false
+user_can_access_meldegruppe('Rotwild','Unbekannt') => false
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+user_can_access_meldegruppe('Damwild','Ost') => false
+user_can_access_meldegruppe('Damwild','West') => false
+user_can_access_meldegruppe('Damwild','Nord') => false
+user_can_access_meldegruppe('Damwild','Unbekannt') => false
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+user_can_access_meldegruppe('Rehwild Süd','Höhenzug') => false
+user_can_access_meldegruppe('Rehwild Süd','Talgrund') => false
+user_can_access_meldegruppe('Rehwild Süd','Nord') => false
+user_can_access_meldegruppe('Rehwild Süd','Unbekannt') => false
+can_access_shortcode('abschuss_summary') => true
+can_access_shortcode('abschuss_form') => false
+can_access_shortcode('abschuss_form',species=Rotwild) => false
+can_access_shortcode('abschuss_form',species=Damwild) => false
+can_access_shortcode('abschuss_form',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_table') => false
+can_access_shortcode('abschuss_table',species=Rotwild) => false
+can_access_shortcode('abschuss_table',species=Damwild) => false
+can_access_shortcode('abschuss_table',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_admin') => false
+can_access_shortcode('abschuss_limits') => false
+can_access_shortcode('unbekannt') => false
+get_users_by_meldegruppe('Rotwild','Nord') => []
+get_users_by_meldegruppe('Rotwild','Süd') => []
+get_users_by_meldegruppe('Rotwild','Nord (alt)') => []
+get_users_by_meldegruppe('Rotwild','Ost') => []
+get_users_by_meldegruppe('Rotwild','Unbekannt') => []
+get_users_by_meldegruppe('Damwild','Ost') => []
+get_users_by_meldegruppe('Damwild','West') => []
+get_users_by_meldegruppe('Damwild','Nord') => []
+get_users_by_meldegruppe('Damwild','Unbekannt') => []
+get_users_by_meldegruppe('Rehwild Süd','Höhenzug') => []
+get_users_by_meldegruppe('Rehwild Süd','Talgrund') => []
+get_users_by_meldegruppe('Rehwild Süd','Nord') => []
+get_users_by_meldegruppe('Rehwild Süd','Unbekannt') => []
+== anonym (0)
+is_vorstand => false
+get_user_wildarten => []
+get_user_assignments => []
+get_user_meldegruppe('Rotwild') => false
+is_obmann_for_wildart('Rotwild') => false
+user_can_access_meldegruppe('Rotwild','Nord') => false
+user_can_access_meldegruppe('Rotwild','Süd') => false
+user_can_access_meldegruppe('Rotwild','Nord (alt)') => false
+user_can_access_meldegruppe('Rotwild','Ost') => false
+user_can_access_meldegruppe('Rotwild','Unbekannt') => false
+get_user_meldegruppe('Damwild') => false
+is_obmann_for_wildart('Damwild') => false
+user_can_access_meldegruppe('Damwild','Ost') => false
+user_can_access_meldegruppe('Damwild','West') => false
+user_can_access_meldegruppe('Damwild','Nord') => false
+user_can_access_meldegruppe('Damwild','Unbekannt') => false
+get_user_meldegruppe('Rehwild Süd') => false
+is_obmann_for_wildart('Rehwild Süd') => false
+user_can_access_meldegruppe('Rehwild Süd','Höhenzug') => false
+user_can_access_meldegruppe('Rehwild Süd','Talgrund') => false
+user_can_access_meldegruppe('Rehwild Süd','Nord') => false
+user_can_access_meldegruppe('Rehwild Süd','Unbekannt') => false
+can_access_shortcode('abschuss_summary') => true
+can_access_shortcode('abschuss_form') => false
+can_access_shortcode('abschuss_form',species=Rotwild) => false
+can_access_shortcode('abschuss_form',species=Damwild) => false
+can_access_shortcode('abschuss_form',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_table') => false
+can_access_shortcode('abschuss_table',species=Rotwild) => false
+can_access_shortcode('abschuss_table',species=Damwild) => false
+can_access_shortcode('abschuss_table',species=Rehwild Süd) => false
+can_access_shortcode('abschuss_admin') => false
+can_access_shortcode('abschuss_limits') => false
+can_access_shortcode('unbekannt') => false
+get_users_by_meldegruppe('Rotwild','Nord') => []
+get_users_by_meldegruppe('Rotwild','Süd') => []
+get_users_by_meldegruppe('Rotwild','Nord (alt)') => []
+get_users_by_meldegruppe('Rotwild','Ost') => []
+get_users_by_meldegruppe('Rotwild','Unbekannt') => []
+get_users_by_meldegruppe('Damwild','Ost') => []
+get_users_by_meldegruppe('Damwild','West') => []
+get_users_by_meldegruppe('Damwild','Nord') => []
+get_users_by_meldegruppe('Damwild','Unbekannt') => []
+get_users_by_meldegruppe('Rehwild Süd','Höhenzug') => []
+get_users_by_meldegruppe('Rehwild Süd','Talgrund') => []
+get_users_by_meldegruppe('Rehwild Süd','Nord') => []
+get_users_by_meldegruppe('Rehwild Süd','Unbekannt') => []

@@ -1,0 +1,9 @@
+get_status_counts_by_species() => []
+count_submissions_this_month_by_status() => {"pending":0,"approved":0,"rejected":0,"total":0}
+count_submissions_this_month() => 0
+count_submissions_last_month() => 0
+count_submissions() => 26
+count_submissions(true) => 15
+check_wildart_has_submissions('Rotwild') => false
+check_wildart_has_submissions('Damwild') => false
+check_wildart_has_submissions('Rehwild Süd') => false
