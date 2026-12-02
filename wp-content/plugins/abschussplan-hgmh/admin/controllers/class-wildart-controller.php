@@ -64,6 +64,9 @@ class AHGMH_Wildart_Controller {
         // Jagdbezirk ↔ Meldegruppe assignment (Einrichtung tab)
         add_action( 'wp_ajax_ahgmh_save_meldegruppe_jagdbezirke', array( $this, 'ajax_save_meldegruppe_jagdbezirke' ) );
 
+        // Bewusst nicht registriert: ahgmh_save_wildart_order. wildart-config.js ruft die Aktion nur aus der
+        // Sortierliste #sortable-wildart-list auf, die keine Seite ausgibt (siehe docs/bekannte-luecken.md).
+
         // Keep DB tables in sync whenever Meldegruppen are saved via the Wildart-Config UI
         add_action( 'ahgmh_meldegruppen_updated', array( $this, 'on_meldegruppen_updated' ), 10, 2 );
     }

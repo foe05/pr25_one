@@ -18,7 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Test: After activation the database tables listed in
  *       AHGMH_Database_Handler::create_table() must exist.
- *       Deactivation must clear scheduled cron events.
+ *       Deactivation here only flushes rewrite rules; the activity-log cron
+ *       (ahgmh_activity_log_cleanup_hook) is scheduled and cleared in
+ *       includes/functions.php.
  */
 class Abschussplan_HGMH {
 
@@ -34,7 +36,7 @@ class Abschussplan_HGMH {
     /** @var AHGMH_Table_Display Table display. */
     public $table;
 
-    /** @var AHGMH_Admin_Page_Modern|null Legacy admin page (admin only). */
+    /** @var AHGMH_Admin_Page_Modern|null Admin menus and assets (admin only). */
     public $admin;
 
     /** @var AHGMH_Public_Form_Handler Public form handler. */
@@ -106,7 +108,7 @@ class Abschussplan_HGMH {
         $export_controller  = new AHGMH_Export_Controller();
         $wildart_controller = new AHGMH_Wildart_Controller();
 
-        // Legacy admin page (menus + page renders).
+        // Admin menus + assets; the page controllers render the pages.
         $this->admin = new AHGMH_Admin_Page_Modern(array(
             'abschussplan-hgmh'          => new AHGMH_Dashboard_Controller(),
             'abschussplan-hgmh-data'     => new AHGMH_Submissions_Controller(),

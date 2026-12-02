@@ -25,8 +25,8 @@ class AHGMH_Dashboard_Controller {
         // Add WordPress dashboard widget
         add_action('wp_dashboard_setup', array($this, 'add_dashboard_widget'));
 
-        // Bewusst KEIN wp_ajax_ahgmh_dashboard_stats: dashboard.js ruft die Aktion auf,
-        // sie ist aber (wie bisher) nicht registriert, WordPress antwortet mit 0.
+        // Kein wp_ajax_ahgmh_dashboard_stats: kein Skript ruft die Aktion auf (dashboard.js sendet
+        // keine AJAX-Anfragen); registriert war sie nur im entfernten, nie geladenen Admin-Controller.
     }
 
     /**

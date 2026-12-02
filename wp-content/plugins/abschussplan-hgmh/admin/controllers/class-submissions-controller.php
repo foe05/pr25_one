@@ -27,7 +27,6 @@ class AHGMH_Submissions_Controller {
      * Render data management page with tabs
      */
     public function render_page() {
-        $active_tab = isset($_GET['tab']) ? sanitize_text_field($_GET['tab']) : 'submissions';
         ?>
         <div class="wrap ahgmh-admin-modern">
             <h1 class="ahgmh-page-title">

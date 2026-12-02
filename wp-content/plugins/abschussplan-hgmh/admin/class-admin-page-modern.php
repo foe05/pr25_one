@@ -33,15 +33,14 @@ class AHGMH_Admin_Page_Modern {
     /**
      * Add admin menu structure
      *
-     * Menu hierarchy:
+     * Menu hierarchy (menu slug in brackets; each page is rendered by its controller):
      *  Abschussplan (top-level -> Dashboard)
-     *    - Dashboard        overview & quick stats
-     *    - Meldungen        submissions list, analysis, export
-     *    - Wildarten        species config (categories, meldegruppen, limits)
-     *    - Obleute          obmann assignment management
-     *    - Berichte         reports & compliance dashboard
-     *    - Import / Export  data import and CSV export
-     *    - Einstellungen    DB, jagdbezirke, logging, migrations
+     *    - Dashboard      [abschussplan-hgmh]            overview & quick stats
+     *    - Meldungen      [abschussplan-hgmh-data]       submissions list, quick actions, export
+     *    - Einrichtung    [abschussplan-hgmh-wildarten]  wildarten (categories, meldegruppen, limits,
+     *                                                    obmann assignments) and jagdbezirke
+     *    - Export         [abschussplan-hgmh-import]     CSV export
+     *    - Einstellungen  [abschussplan-hgmh-settings]   database status, logging, migrations
      */
     public function add_admin_menu() {
         // Main menu page - Dashboard
@@ -85,7 +84,7 @@ class AHGMH_Admin_Page_Modern {
             array($this->page_controllers['abschussplan-hgmh-wildarten'], 'render_page')
         );
 
-        // 6. Export
+        // 4. Export
         add_submenu_page(
             'abschussplan-hgmh',
             __('Export', 'abschussplan-hgmh'),
@@ -95,7 +94,7 @@ class AHGMH_Admin_Page_Modern {
             array($this->page_controllers['abschussplan-hgmh-import'], 'render_page')
         );
 
-        // 7. Einstellungen
+        // 5. Einstellungen
         add_submenu_page(
             'abschussplan-hgmh',
             __('Einstellungen', 'abschussplan-hgmh'),

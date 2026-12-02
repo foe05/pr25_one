@@ -93,7 +93,7 @@ if ( is_admin() ) {
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-settings-controller.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-dashboard-controller.php';
 
-    // Legacy admin page (monolith -- provides menus and page rendering).
+    // Admin menus and assets (the pages themselves are rendered by the controllers above).
     require_once AHGMH_PLUGIN_DIR . 'admin/class-admin-page-modern.php';
 }
 
