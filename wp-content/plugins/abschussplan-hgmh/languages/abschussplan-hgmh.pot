@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-02T05:59:17+00:00\n"
+"POT-Creation-Date: 2026-12-02T07:08:46+00:00\n"
 "Project-Id-Version: Abschussplan HGMH 26.12.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/abschussplan-hgmh\n"
 "X-Domain: abschussplan-hgmh\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: abschussplan-hgmh.php:3
-#: admin/class-admin-page-modern.php:49
+#: admin/class-admin-page-modern.php:48
 msgid "Abschussplan HGMH"
 msgstr ""
 
@@ -40,38 +40,38 @@ msgstr ""
 msgid "https://github.com/foe05"
 msgstr ""
 
-#: admin/class-admin-page-modern.php:50
+#: admin/class-admin-page-modern.php:49
 msgid "Abschussplan"
 msgstr ""
 
+#: admin/class-admin-page-modern.php:60
 #: admin/class-admin-page-modern.php:61
-#: admin/class-admin-page-modern.php:62
 msgid "Dashboard"
 msgstr ""
 
-#: admin/class-admin-page-modern.php:71
-#: admin/controllers/class-submissions-controller.php:35
+#: admin/class-admin-page-modern.php:70
+#: admin/controllers/class-submissions-controller.php:34
 msgid "Meldungen verwalten"
 msgstr ""
 
-#: admin/class-admin-page-modern.php:72
+#: admin/class-admin-page-modern.php:71
 #: admin/views/class-settings-view.php:36
 msgid "Meldungen"
 msgstr ""
 
+#: admin/class-admin-page-modern.php:80
 #: admin/class-admin-page-modern.php:81
-#: admin/class-admin-page-modern.php:82
 msgid "Einrichtung"
 msgstr ""
 
+#: admin/class-admin-page-modern.php:90
 #: admin/class-admin-page-modern.php:91
-#: admin/class-admin-page-modern.php:92
 #: admin/controllers/class-export-controller.php:47
 msgid "Export"
 msgstr ""
 
+#: admin/class-admin-page-modern.php:100
 #: admin/class-admin-page-modern.php:101
-#: admin/class-admin-page-modern.php:102
 #: admin/controllers/class-settings-controller.php:38
 #: admin/views/class-dashboard-view.php:147
 msgid "Einstellungen"
@@ -131,7 +131,7 @@ msgid "Fehler beim Laden des Jagdbezirks: "
 msgstr ""
 
 #: admin/controllers/class-jagdbezirk-controller.php:118
-#: admin/controllers/class-wildart-controller.php:103
+#: admin/controllers/class-wildart-controller.php:106
 msgid "Fehler beim Erstellen: "
 msgstr ""
 
@@ -183,7 +183,6 @@ msgstr ""
 
 #: admin/controllers/class-jagdbezirk-controller.php:293
 #: admin/controllers/class-jagdbezirk-controller.php:380
-#: admin/views/class-obmann-view.php:30
 #: admin/views/class-settings-view.php:188
 msgid "Name"
 msgstr ""
@@ -209,7 +208,6 @@ msgid "Status"
 msgstr ""
 
 #: admin/controllers/class-jagdbezirk-controller.php:297
-#: admin/views/class-obmann-view.php:34
 #: admin/views/class-settings-view.php:190
 #: admin/views/class-submissions-view.php:103
 msgid "Aktionen"
@@ -341,79 +339,6 @@ msgstr ""
 msgid "Fehler beim Wiederherstellen"
 msgstr ""
 
-#: admin/controllers/class-obmann-controller.php:33
-msgid "Wildart ist erforderlich"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:54
-msgid "Alle Felder sind erforderlich"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:60
-#: admin/controllers/class-wildart-controller.php:298
-msgid "Benutzer nicht gefunden"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:65
-msgid "Meldegruppe existiert nicht für diese Wildart"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:86
-#, php-format
-msgid "Obmann %s ist bereits der Meldegruppe %s (%s) zugewiesen"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:99
-#, php-format
-msgid "Obmann %s erfolgreich der Meldegruppe %s (%s) zugewiesen"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:109
-#: admin/controllers/class-wildart-controller.php:313
-msgid "Fehler beim Zuweisen des Obmanns"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:113
-#, php-format
-msgid "Fehler beim Zuweisen: %s"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:129
-msgid "User ID und Wildart sind erforderlich"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:141
-#, php-format
-msgid "Zuweisung für %s (%s) erfolgreich entfernt"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:149
-msgid "Fehler beim Entfernen der Zuweisung"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:153
-#, php-format
-msgid "Fehler beim Entfernen: %s"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:178
-msgid "Keine Obmann-Zuweisungen zum Entfernen gefunden"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:194
-#, php-format
-msgid "Alle Obmann-Zuweisungen erfolgreich entfernt (%d Einträge)"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:200
-msgid "Fehler beim Entfernen der Zuweisungen"
-msgstr ""
-
-#: admin/controllers/class-obmann-controller.php:204
-#, php-format
-msgid "Fehler beim Zurücksetzen: %s"
-msgstr ""
-
 #: admin/controllers/class-settings-controller.php:44
 msgid "Datenbank"
 msgstr ""
@@ -428,8 +353,8 @@ msgstr ""
 
 #: admin/controllers/class-settings-controller.php:85
 #: admin/controllers/class-settings-controller.php:118
-#: admin/controllers/class-submissions-controller.php:74
-#: admin/controllers/class-submissions-controller.php:255
+#: admin/controllers/class-submissions-controller.php:73
+#: admin/controllers/class-submissions-controller.php:254
 msgid "Insufficient permissions"
 msgstr ""
 
@@ -464,161 +389,148 @@ msgstr ""
 msgid "Gespeichert"
 msgstr ""
 
-#: admin/controllers/class-submissions-controller.php:55
-#: admin/controllers/class-submissions-controller.php:277
-#: admin/controllers/class-submissions-controller.php:298
+#: admin/controllers/class-submissions-controller.php:54
+#: admin/controllers/class-submissions-controller.php:276
+#: admin/controllers/class-submissions-controller.php:297
 msgid "Ungültige Meldungs-ID"
 msgstr ""
 
-#: admin/controllers/class-submissions-controller.php:61
+#: admin/controllers/class-submissions-controller.php:60
 msgid "Meldung erfolgreich gelöscht"
 msgstr ""
 
-#: admin/controllers/class-submissions-controller.php:63
+#: admin/controllers/class-submissions-controller.php:62
 msgid "Fehler beim Löschen der Meldung"
 msgstr ""
 
-#: admin/controllers/class-submissions-controller.php:80
-#: admin/controllers/class-submissions-controller.php:183
+#: admin/controllers/class-submissions-controller.php:79
+#: admin/controllers/class-submissions-controller.php:182
 msgid "Ungueltige Meldungs-ID"
 msgstr ""
 
-#: admin/controllers/class-submissions-controller.php:86
+#: admin/controllers/class-submissions-controller.php:85
 msgid "Meldung nicht gefunden"
 msgstr ""
 
-#: admin/controllers/class-submissions-controller.php:238
+#: admin/controllers/class-submissions-controller.php:237
 msgid "Kategorie ist ein Pflichtfeld"
 msgstr ""
 
-#: admin/controllers/class-submissions-controller.php:242
+#: admin/controllers/class-submissions-controller.php:241
 msgid "Meldung erfolgreich aktualisiert"
 msgstr ""
 
-#: admin/controllers/class-submissions-controller.php:244
+#: admin/controllers/class-submissions-controller.php:243
 msgid "Fehler beim Aktualisieren der Meldung"
 msgstr ""
 
-#: admin/controllers/class-submissions-controller.php:261
+#: admin/controllers/class-submissions-controller.php:260
 msgid "Meldegruppe ist erforderlich"
 msgstr ""
 
-#: admin/controllers/class-submissions-controller.php:284
+#: admin/controllers/class-submissions-controller.php:283
 msgid "Meldung erfolgreich freigegeben"
 msgstr ""
 
-#: admin/controllers/class-submissions-controller.php:286
+#: admin/controllers/class-submissions-controller.php:285
 msgid "Fehler beim Freigeben der Meldung"
 msgstr ""
 
-#: admin/controllers/class-submissions-controller.php:306
+#: admin/controllers/class-submissions-controller.php:305
 #: admin/services/class-moderation-service.php:192
 msgid "Meldung abgelehnt"
 msgstr ""
 
-#: admin/controllers/class-submissions-controller.php:308
+#: admin/controllers/class-submissions-controller.php:307
 msgid "Fehler beim Ablehnen der Meldung"
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:95
+#: admin/controllers/class-wildart-controller.php:98
 msgid "Ungültiger Wildart-Name"
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:120
-#: admin/controllers/class-wildart-controller.php:145
-#: admin/controllers/class-wildart-controller.php:174
-#: admin/controllers/class-wildart-controller.php:203
-#: admin/controllers/class-wildart-controller.php:261
+#: admin/controllers/class-wildart-controller.php:123
+#: admin/controllers/class-wildart-controller.php:148
+#: admin/controllers/class-wildart-controller.php:177
+#: admin/controllers/class-wildart-controller.php:206
+#: admin/controllers/class-wildart-controller.php:264
 msgid "Wildart nicht angegeben"
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:128
+#: admin/controllers/class-wildart-controller.php:131
 msgid "Fehler beim Löschen: "
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:155
+#: admin/controllers/class-wildart-controller.php:158
 msgid "Fehler beim Laden: "
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:180
+#: admin/controllers/class-wildart-controller.php:183
 msgid "Kategorien erfolgreich gespeichert"
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:184
-#: admin/controllers/class-wildart-controller.php:213
-#: admin/controllers/class-wildart-controller.php:418
+#: admin/controllers/class-wildart-controller.php:187
+#: admin/controllers/class-wildart-controller.php:216
 msgid "Fehler beim Speichern: "
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:209
+#: admin/controllers/class-wildart-controller.php:212
 msgid "Meldegruppen erfolgreich gespeichert"
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:232
-#: admin/controllers/class-wildart-controller.php:292
-#: admin/controllers/class-wildart-controller.php:330
+#: admin/controllers/class-wildart-controller.php:235
+#: admin/controllers/class-wildart-controller.php:295
+#: admin/controllers/class-wildart-controller.php:333
 msgid "Ungültige Parameter"
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:238
+#: admin/controllers/class-wildart-controller.php:241
 msgid "Limit-Modus erfolgreich geändert"
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:242
+#: admin/controllers/class-wildart-controller.php:245
 msgid "Fehler beim Ändern des Modus: "
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:269
+#: admin/controllers/class-wildart-controller.php:272
 msgid "Limits erfolgreich gespeichert"
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:273
+#: admin/controllers/class-wildart-controller.php:276
 msgid "Fehler beim Speichern der Limits: "
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:305
+#: admin/controllers/class-wildart-controller.php:301
+msgid "Benutzer nicht gefunden"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:308
 #, php-format
 msgid "%s erfolgreich als Obmann für %s (%s) zugewiesen"
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:336
+#: admin/controllers/class-wildart-controller.php:316
+msgid "Fehler beim Zuweisen des Obmanns"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:339
 msgid "Obmann-Zuweisung erfolgreich entfernt"
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:340
+#: admin/controllers/class-wildart-controller.php:343
 msgid "Fehler beim Entfernen der Obmann-Zuweisung"
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:356
+#: admin/controllers/class-wildart-controller.php:359
 msgid "Ungültige Meldegruppe-ID"
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:365
+#: admin/controllers/class-wildart-controller.php:368
 msgid "Jagdbezirke erfolgreich gespeichert"
 msgstr ""
 
-#: admin/controllers/class-wildart-controller.php:370
+#: admin/controllers/class-wildart-controller.php:373
 msgid "Fehler beim Speichern der Jagdbezirke"
-msgstr ""
-
-#: admin/controllers/class-wildart-controller.php:389
-msgid "Fehler beim Laden der Zuweisungen: "
-msgstr ""
-
-#: admin/controllers/class-wildart-controller.php:406
-msgid "Ungültige Reihenfolge-Daten"
-msgstr ""
-
-#: admin/controllers/class-wildart-controller.php:414
-msgid "Reihenfolge erfolgreich gespeichert"
-msgstr ""
-
-#: admin/controllers/class-wildart-controller.php:434
-msgid "Wildart erforderlich"
-msgstr ""
-
-#: admin/controllers/class-wildart-controller.php:456
-msgid "Alle Zuweisungen zurückgesetzt"
 msgstr ""
 
 #: admin/services/class-export-service.php:87
@@ -869,7 +781,6 @@ msgid "Keine Daten vorhanden."
 msgstr ""
 
 #: admin/views/class-dashboard-view.php:282
-#: admin/views/class-obmann-view.php:32
 #: admin/views/class-submissions-view.php:94
 #: frontend/templates/table.php:48
 #: frontend/templates/table.php:95
@@ -1128,39 +1039,6 @@ msgstr ""
 msgid "Limits speichern"
 msgstr ""
 
-#: admin/views/class-obmann-view.php:20
-msgid "Noch keine Obmann-Zuweisungen vorhanden."
-msgstr ""
-
-#: admin/views/class-obmann-view.php:29
-msgid "Benutzername"
-msgstr ""
-
-#: admin/views/class-obmann-view.php:31
-msgid "E-Mail"
-msgstr ""
-
-#: admin/views/class-obmann-view.php:33
-#: admin/views/class-submissions-view.php:99
-#: frontend/templates/table.php:51
-#: frontend/templates/table.php:98
-#: templates/form-template.php:100
-#: templates/public-form-template.php:89
-#: templates/summary-table-template.php:55
-#: templates/summary-table-template.php:80
-#: templates/table-template.php:55
-#: templates/table-template.php:81
-msgid "Meldegruppe"
-msgstr ""
-
-#: admin/views/class-obmann-view.php:68
-msgid "Zuweisung bearbeiten"
-msgstr ""
-
-#: admin/views/class-obmann-view.php:74
-msgid "Zuweisung entfernen"
-msgstr ""
-
 #: admin/views/class-settings-view.php:21
 msgid "Datenbank-Verwaltung"
 msgstr ""
@@ -1333,6 +1211,18 @@ msgstr ""
 #: templates/table-template.php:60
 #: templates/table-template.php:90
 msgid "Bemerkung"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:99
+#: frontend/templates/table.php:51
+#: frontend/templates/table.php:98
+#: templates/form-template.php:100
+#: templates/public-form-template.php:89
+#: templates/summary-table-template.php:55
+#: templates/summary-table-template.php:80
+#: templates/table-template.php:55
+#: templates/table-template.php:81
+msgid "Meldegruppe"
 msgstr ""
 
 #: admin/views/class-submissions-view.php:100
@@ -1648,32 +1538,6 @@ msgstr ""
 msgid "Fehler beim Löschen der Meldung."
 msgstr ""
 
-#: frontend/shortcodes/class-table-shortcode.php:478
-msgid "Meldungen Navigation"
-msgstr ""
-
-#: frontend/shortcodes/class-table-shortcode.php:485
-#: frontend/shortcodes/class-table-shortcode.php:487
-#: frontend/templates/table.php:188
-#: frontend/templates/table.php:193
-#: templates/summary-table-template.php:94
-#: templates/summary-table-template.php:99
-#: templates/table-template.php:148
-#: templates/table-template.php:153
-msgid "Zurück"
-msgstr ""
-
-#: frontend/shortcodes/class-table-shortcode.php:532
-#: frontend/shortcodes/class-table-shortcode.php:534
-#: frontend/templates/table.php:242
-#: frontend/templates/table.php:247
-#: templates/summary-table-template.php:153
-#: templates/summary-table-template.php:158
-#: templates/table-template.php:207
-#: templates/table-template.php:212
-msgid "Weiter"
-msgstr ""
-
 #: frontend/templates/table.php:24
 #: templates/summary-table-template.php:24
 #: templates/table-template.php:20
@@ -1777,10 +1641,28 @@ msgstr ""
 msgid "Vorherige Seite"
 msgstr ""
 
+#: frontend/templates/table.php:188
+#: frontend/templates/table.php:193
+#: templates/summary-table-template.php:94
+#: templates/summary-table-template.php:99
+#: templates/table-template.php:148
+#: templates/table-template.php:153
+msgid "Zurück"
+msgstr ""
+
 #: frontend/templates/table.php:241
 #: templates/summary-table-template.php:152
 #: templates/table-template.php:206
 msgid "Nächste Seite"
+msgstr ""
+
+#: frontend/templates/table.php:242
+#: frontend/templates/table.php:247
+#: templates/summary-table-template.php:153
+#: templates/summary-table-template.php:158
+#: templates/table-template.php:207
+#: templates/table-template.php:212
+msgid "Weiter"
 msgstr ""
 
 #: frontend/templates/table.php:261
@@ -1881,7 +1763,7 @@ msgid "Sie haben keine Berechtigung für diese Aktion."
 msgstr ""
 
 #: includes/class-form-handler.php:522
-#: includes/class-form-handler.php:873
+#: includes/class-form-handler.php:847
 msgid "Sicherheitscheck fehlgeschlagen."
 msgstr ""
 
@@ -1889,7 +1771,7 @@ msgstr ""
 msgid "Höchstgrenzen erfolgreich gespeichert."
 msgstr ""
 
-#: includes/class-form-handler.php:906
+#: includes/class-form-handler.php:880
 msgid "Meldegruppe ist erforderlich."
 msgstr ""
 
