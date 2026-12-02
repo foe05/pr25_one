@@ -1,0 +1,33 @@
+== GET /ahgmh/v1/categories als anonym
+Parameter: {"species":"Rehwild Süd"}
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": {
+        "species": "Rehwild Süd",
+        "categories": [
+            {
+                "name": "Rehkitz",
+                "limit": 6,
+                "current_count": 1,
+                "allow_exceeding": false,
+                "is_at_limit": false
+            },
+            {
+                "name": "Schmalreh",
+                "limit": 4,
+                "current_count": 2,
+                "allow_exceeding": true,
+                "is_at_limit": false
+            },
+            {
+                "name": "Bock & Jährling",
+                "limit": 5,
+                "current_count": 2,
+                "allow_exceeding": false,
+                "is_at_limit": false
+            }
+        ]
+    }
+}

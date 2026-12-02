@@ -1,0 +1,31 @@
+== GET /ahgmh/v1/summary als admin
+Parameter: {"species":"Rehwild Süd"}
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": {
+        "species": "Rehwild Süd",
+        "meldegruppe": null,
+        "categories": [
+            "Rehkitz",
+            "Schmalreh",
+            "Bock & Jährling"
+        ],
+        "limits": {
+            "Rehkitz": 0,
+            "Schmalreh": 0,
+            "Bock & Jährling": 0
+        },
+        "counts": {
+            "Rehkitz": 1,
+            "Bock & Jährling": 2,
+            "Schmalreh": 2
+        },
+        "allow_exceeding": {
+            "Rehkitz": false,
+            "Schmalreh": true,
+            "Bock & Jährling": false
+        }
+    }
+}

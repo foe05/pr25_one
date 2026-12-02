@@ -1,0 +1,26 @@
+== GET /ahgmh/v1/submissions/my als obmann_rot
+Parameter: {"per_page":"1","page":"2"}
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": [
+        {
+            "id": 2,
+            "species": "Rotwild",
+            "date": "2026-05-09 00:00:00",
+            "category": "Wildkalb (AK0)",
+            "wus": "1000102",
+            "jagdbezirk": "Eichenhain",
+            "interne_notiz": "",
+            "status": "approved",
+            "created_at": "2026-05-09 20:03:00"
+        }
+    ],
+    "pagination": {
+        "current_page": 2,
+        "per_page": 1,
+        "total_items": 3,
+        "total_pages": 3
+    }
+}

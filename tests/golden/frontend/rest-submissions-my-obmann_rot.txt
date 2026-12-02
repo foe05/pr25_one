@@ -1,0 +1,48 @@
+== GET /ahgmh/v1/submissions/my als obmann_rot
+Parameter: (keine)
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": [
+        {
+            "id": 12,
+            "species": "Rotwild",
+            "date": "2026-08-15 00:00:00",
+            "category": "Hirschkalb (AK 0)",
+            "wus": "1000112",
+            "jagdbezirk": "Eichenhain",
+            "interne_notiz": "Rücksprache mit Jagdpächter Jürgen Müller wegen Wildschäden nötig",
+            "status": "approved",
+            "created_at": "2026-08-15 19:15:00"
+        },
+        {
+            "id": 2,
+            "species": "Rotwild",
+            "date": "2026-05-09 00:00:00",
+            "category": "Wildkalb (AK0)",
+            "wus": "1000102",
+            "jagdbezirk": "Eichenhain",
+            "interne_notiz": "",
+            "status": "approved",
+            "created_at": "2026-05-09 20:03:00"
+        },
+        {
+            "id": 1,
+            "species": "Rotwild",
+            "date": "2026-05-02 00:00:00",
+            "category": "Schmaltier (AK 1)",
+            "wus": "1000101",
+            "jagdbezirk": "Eichenhain",
+            "interne_notiz": "",
+            "status": "approved",
+            "created_at": "2026-05-02 18:12:00"
+        }
+    ],
+    "pagination": {
+        "current_page": 1,
+        "per_page": 20,
+        "total_items": 3,
+        "total_pages": 1
+    }
+}

@@ -1,0 +1,353 @@
+== Widget ahgmh_dashboard_widget (Kontext/Prioritaet: Titel)
+normal/core: 🦌 Abschussplan HGMH - Übersicht <span class="postbox-title-action"><a href="?edit=ahgmh_dashboard_widget#ahgmh_dashboard_widget" class="edit-box open-box">Configure</a></span>
+== Widget-Inhalt
+        <div class="ahgmh-wp-dashboard-widget">
+            <!-- Quick Stats -->
+            <div class="ahgmh-wp-stats-grid">
+                <div class="ahgmh-wp-stat-item">
+                    <span class="dashicons dashicons-list-view ahgmh-wp-stat-icon"></span>
+                    <div class="ahgmh-wp-stat-content">
+                        <strong>26</strong>
+                        <span>Gesamt</span>
+                    </div>
+                </div>
+                
+                <div class="ahgmh-wp-stat-item">
+                    <span class="dashicons dashicons-calendar-alt ahgmh-wp-stat-icon"></span>
+                    <div class="ahgmh-wp-stat-content">
+                        <strong>0</strong>
+                        <span>Dieser Monat</span>
+                    </div>
+                </div>
+                
+                <div class="ahgmh-wp-stat-item">
+                    <span class="dashicons dashicons-groups ahgmh-wp-stat-icon"></span>
+                    <div class="ahgmh-wp-stat-content">
+                        <strong>8</strong>
+                        <span>Aktive Jäger</span>
+                    </div>
+                </div>
+                
+                <div class="ahgmh-wp-stat-item">
+                    <span class="dashicons dashicons-location ahgmh-wp-stat-icon"></span>
+                    <div class="ahgmh-wp-stat-content">
+                        <strong>3</strong>
+                        <span>Wildarten</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Species Progress Summary -->
+            <div class="ahgmh-wp-progress-section">
+                <h4 class="ahgmh-wp-section-title">
+                    <span class="dashicons dashicons-chart-line"></span>
+                    Wildarten Status                </h4>
+                
+                <div class="ahgmh-wp-progress-list">
+                                            <div class="ahgmh-wp-progress-item">
+                            <div class="ahgmh-wp-progress-info">
+                                <span class="species-name">Rotwild</span>
+                                <span class="species-count">0/0</span>
+                            </div>
+                            <div class="ahgmh-wp-progress-bar">
+                                <div class="progress-fill low" 
+                                     style="width: 0%"></div>
+                            </div>
+                            <span class="ahgmh-wp-status-badge status-low">
+                                0%
+                            </span>
+                        </div>
+                                                <div class="ahgmh-wp-progress-item">
+                            <div class="ahgmh-wp-progress-info">
+                                <span class="species-name">Damwild</span>
+                                <span class="species-count">0/0</span>
+                            </div>
+                            <div class="ahgmh-wp-progress-bar">
+                                <div class="progress-fill low" 
+                                     style="width: 0%"></div>
+                            </div>
+                            <span class="ahgmh-wp-status-badge status-low">
+                                0%
+                            </span>
+                        </div>
+                                                <div class="ahgmh-wp-progress-item">
+                            <div class="ahgmh-wp-progress-info">
+                                <span class="species-name">Rehwild Süd</span>
+                                <span class="species-count">0/0</span>
+                            </div>
+                            <div class="ahgmh-wp-progress-bar">
+                                <div class="progress-fill low" 
+                                     style="width: 0%"></div>
+                            </div>
+                            <span class="ahgmh-wp-status-badge status-low">
+                                0%
+                            </span>
+                        </div>
+                                        </div>
+            </div>
+
+            <!-- Recent Activity -->
+                        <div class="ahgmh-wp-activity-section">
+                <h4 class="ahgmh-wp-section-title">
+                    <span class="dashicons dashicons-clock"></span>
+                    Letzte Aktivitäten                </h4>
+                
+                <div class="ahgmh-wp-activity-list">
+                                            <div class="ahgmh-wp-activity-item">
+                            <span class="activity-user">Unbekannt</span>
+                            <span class="activity-details"> - </span>
+                            <span class="activity-time">vor 57 years</span>
+                        </div>
+                                                <div class="ahgmh-wp-activity-item">
+                            <span class="activity-user">Unbekannt</span>
+                            <span class="activity-details"> - </span>
+                            <span class="activity-time">vor 57 years</span>
+                        </div>
+                                                <div class="ahgmh-wp-activity-item">
+                            <span class="activity-user">Unbekannt</span>
+                            <span class="activity-details"> - </span>
+                            <span class="activity-time">vor 57 years</span>
+                        </div>
+                                        </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="ahgmh-wp-actions">
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh" class="button button-primary">
+                    <span class="dashicons dashicons-chart-pie"></span>
+                    Zum Dashboard                </a>
+                
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-data" class="button">
+                    <span class="dashicons dashicons-list-view"></span>
+                    Alle Meldungen                </a>
+                
+                <a href="http://example.org/wp-admin/admin-ajax.php?action=export_abschuss_csv" 
+                   class="button" target="_blank">
+                    <span class="dashicons dashicons-download"></span>
+                    CSV Export                </a>
+            </div>
+        </div>
+
+        <style>
+        .ahgmh-wp-dashboard-widget {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .ahgmh-wp-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .ahgmh-wp-stat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            border-left: 3px solid #2271b1;
+        }
+
+        .ahgmh-wp-stat-icon {
+            color: #2271b1;
+            font-size: 20px;
+            width: 20px;
+            height: 20px;
+        }
+
+        .ahgmh-wp-stat-content strong {
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1d2327;
+            line-height: 1;
+        }
+
+        .ahgmh-wp-stat-content span {
+            font-size: 11px;
+            color: #646970;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ahgmh-wp-section-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 15px 0 10px 0;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1d2327;
+            border-bottom: 1px solid #f0f0f1;
+            padding-bottom: 5px;
+        }
+
+        .ahgmh-wp-section-title .dashicons {
+            color: #2271b1;
+            font-size: 16px;
+            width: 16px;
+            height: 16px;
+        }
+
+        .ahgmh-wp-progress-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f1;
+        }
+
+        .ahgmh-wp-progress-item:last-child {
+            border-bottom: none;
+        }
+
+        .ahgmh-wp-progress-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 80px;
+        }
+
+        .ahgmh-wp-progress-info .species-name {
+            font-weight: 600;
+            font-size: 12px;
+            color: #1d2327;
+        }
+
+        .ahgmh-wp-progress-info .species-count {
+            font-size: 11px;
+            color: #646970;
+        }
+
+        .ahgmh-wp-progress-bar {
+            flex: 1;
+            height: 6px;
+            background: #f0f0f1;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .ahgmh-wp-progress-bar .progress-fill {
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .ahgmh-wp-progress-bar .progress-fill.low {
+            background: #00a32a;
+        }
+
+        .ahgmh-wp-progress-bar .progress-fill.medium {
+            background: #dba617;
+        }
+
+        .ahgmh-wp-progress-bar .progress-fill.high {
+            background: #d63638;
+        }
+
+        .ahgmh-wp-status-badge {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 35px;
+            text-align: center;
+        }
+
+        .ahgmh-wp-status-badge.status-low {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .ahgmh-wp-status-badge.status-medium {
+            background: #fff3cd;
+            color: #664d03;
+        }
+
+        .ahgmh-wp-status-badge.status-high {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .ahgmh-wp-activity-item {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f1;
+        }
+
+        .ahgmh-wp-activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .ahgmh-wp-activity-item .activity-user {
+            font-weight: 600;
+            font-size: 12px;
+            color: #1d2327;
+        }
+
+        .ahgmh-wp-activity-item .activity-details {
+            font-size: 11px;
+            color: #2271b1;
+        }
+
+        .ahgmh-wp-activity-item .activity-time {
+            font-size: 10px;
+            color: #8c8f94;
+        }
+
+        .ahgmh-wp-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f1;
+            flex-wrap: wrap;
+        }
+
+        .ahgmh-wp-actions .button {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            font-size: 11px;
+            height: auto;
+            text-decoration: none;
+        }
+
+        .ahgmh-wp-actions .button .dashicons {
+            font-size: 14px;
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 782px) {
+            .ahgmh-wp-stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ahgmh-wp-actions {
+                flex-direction: column;
+            }
+            
+            .ahgmh-wp-actions .button {
+                justify-content: center;
+            }
+        }
+        </style>
+        
+== Konfiguration
+        <p>
+            <label>
+                <input type="checkbox" name="show_progress"  checked='checked' />
+                Wildarten-Fortschritt anzeigen            </label>
+        </p>
+        <p>
+            <label>
+                <input type="checkbox" name="show_activity"  checked='checked' />
+                Letzte Aktivitäten anzeigen            </label>
+        </p>
+        <input type="hidden" name="ahgmh_dashboard_config" value="1" />
+        

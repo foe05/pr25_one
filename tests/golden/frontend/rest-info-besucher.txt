@@ -1,0 +1,20 @@
+== GET /ahgmh/v1/info als besucher
+Parameter: (keine)
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": {
+        "plugin_name": "Abschussplan HGMH",
+        "plugin_version": "<PLUGIN_VERSION>",
+        "api_version": "1.0.0",
+        "app_compatible": true,
+        "site_name": "Test Blog",
+        "site_url": "http://example.org",
+        "features": {
+            "submissions": true,
+            "export": true,
+            "notifications": false
+        }
+    }
+}

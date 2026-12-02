@@ -1,0 +1,24 @@
+== GET /ahgmh/v1/jagdbezirke als anonym
+Parameter: (keine)
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": {
+        "Nord": [
+            {
+                "jagdbezirk": "Eichenhain"
+            }
+        ],
+        "Ost": [
+            {
+                "jagdbezirk": "Eichenhain"
+            }
+        ],
+        "Süd": [
+            {
+                "jagdbezirk": "Bärental"
+            }
+        ]
+    }
+}

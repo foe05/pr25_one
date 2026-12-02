@@ -1,0 +1,33 @@
+== GET /ahgmh/v1/summary als besucher
+Parameter: {"species":"Rotwild","meldegruppe":"Nord"}
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": {
+        "species": "Rotwild",
+        "meldegruppe": "Nord",
+        "categories": [
+            "Wildkalb (AK0)",
+            "Schmaltier (AK 1)",
+            "Alttier (AK 2)",
+            "Hirschkalb (AK 0)",
+            "Schmalspießer (AK1)",
+            "Junger Hirsch (AK 2)",
+            "Mittelalter Hirsch (AK 3)",
+            "Alter Hirsch (AK 4)"
+        ],
+        "limits": {
+            "Wildkalb (AK0)": 3,
+            "Schmaltier (AK 1)": 4,
+            "Alttier (AK 2)": 2,
+            "Hirschkalb (AK 0)": 3,
+            "Schmalspießer (AK1)": 2,
+            "Junger Hirsch (AK 2)": 1,
+            "Mittelalter Hirsch (AK 3)": 1,
+            "Alter Hirsch (AK 4)": 0
+        },
+        "counts": [],
+        "allow_exceeding": []
+    }
+}

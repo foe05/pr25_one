@@ -1,0 +1,97 @@
+== Seite abschussplan-hgmh-settings GET tab=logging als admin
+        <div class="wrap ahgmh-admin-modern">
+            <h1 class="ahgmh-page-title">
+                <span class="dashicons dashicons-admin-settings"></span>
+                Einstellungen            </h1>
+
+            <nav class="nav-tab-wrapper">
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-settings&#038;tab=database"
+                   class="nav-tab ">
+                    Datenbank                </a>
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-settings&#038;tab=logging"
+                   class="nav-tab nav-tab-active">
+                    Logging                </a>
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-settings&#038;tab=migrations"
+                   class="nav-tab ">
+                    Migrationen                </a>
+            </nav>
+
+            <!-- Tab Content -->
+            <div class="ahgmh-tab-content">
+                        <div class="ahgmh-panel">
+            <h2>Zentrales Logging</h2>
+
+            <div class="ahgmh-settings-section">
+                <table class="form-table">
+                    <tr>
+                        <th scope="row">
+                            <label for="hege_log_api_key">Logging API-Key</label>
+                        </th>
+                        <td>
+                            <input type="password"
+                                   id="hege_log_api_key"
+                                   name="hege_log_api_key"
+                                   value=""
+                                   class="regular-text"
+                                   autocomplete="off" />
+                            <p class="description">
+                                API-Key für das zentrale Nutzungs-Logging. Leer lassen um Logging zu deaktivieren.                            </p>
+                        </td>
+                    </tr>
+                </table>
+
+                <p>
+                    <button type="button" class="button button-primary" id="ahgmh-save-log-api-key">
+                        Speichern                    </button>
+                    <span id="ahgmh-log-api-key-status" style="margin-left: 10px;"></span>
+                </p>
+            </div>
+        </div>
+
+        <script>
+        jQuery(function($) {
+            $('#ahgmh-save-log-api-key').on('click', function() {
+                var $btn = $(this);
+                var $status = $('#ahgmh-log-api-key-status');
+                $btn.prop('disabled', true);
+                $status.text('Speichert...');
+
+                $.post(ajaxurl, {
+                    action: 'ahgmh_save_log_api_key',
+                    nonce: 'nf203df6c0',
+                    api_key: $('#hege_log_api_key').val()
+                }, function(response) {
+                    $btn.prop('disabled', false);
+                    if (response.success) {
+                        $status.html('<span style="color:green;">' + response.data + '</span>');
+                    } else {
+                        $status.html('<span style="color:red;">' + response.data + '</span>');
+                    }
+                });
+            });
+        });
+        </script>
+                    </div>
+            
+            <!-- Limits Configuration Modal (available on all tabs) -->
+            <div id="limits-config-modal" class="ahgmh-modal" style="display: none;">
+                <div class="ahgmh-modal-content">
+                    <div class="ahgmh-modal-header">
+                        <h3>Limits für Meldegruppe konfigurieren</h3>
+                        <button type="button" class="ahgmh-modal-close">&times;</button>
+                    </div>
+                    <div class="ahgmh-modal-body">
+                        <div id="limits-config-content">
+                            <!-- Content will be loaded dynamically -->
+                        </div>
+                    </div>
+                    <div class="ahgmh-modal-footer">
+                        <button type="button" class="button button-secondary ahgmh-modal-close">
+                            Abbrechen                        </button>
+                        <button type="button" class="button button-primary" id="save-limits-config">
+                            Limits speichern                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        

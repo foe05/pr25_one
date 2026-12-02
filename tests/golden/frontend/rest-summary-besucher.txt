@@ -1,0 +1,67 @@
+== GET /ahgmh/v1/summary als besucher
+Parameter: (keine)
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": {
+        "species": null,
+        "meldegruppe": null,
+        "categories": [
+            "Wildkalb (AK0)",
+            "Schmaltier (AK 1)",
+            "Alttier (AK 2)",
+            "Hirschkalb (AK 0)",
+            "Schmalspießer (AK1)",
+            "Junger Hirsch (AK 2)",
+            "Mittelalter Hirsch (AK 3)",
+            "Alter Hirsch (AK 4)",
+            "Schaufler (AK 2)",
+            "Rehkitz",
+            "Schmalreh",
+            "Bock & Jährling"
+        ],
+        "limits": {
+            "Wildkalb (AK0)": 12,
+            "Schmaltier (AK 1)": 10,
+            "Alttier (AK 2)": 8,
+            "Hirschkalb (AK 0)": 5,
+            "Schmalspießer (AK1)": 6,
+            "Junger Hirsch (AK 2)": 2,
+            "Mittelalter Hirsch (AK 3)": 1,
+            "Alter Hirsch (AK 4)": 1,
+            "Schaufler (AK 2)": 1,
+            "Rehkitz": 0,
+            "Schmalreh": 0,
+            "Bock & Jährling": 0
+        },
+        "counts": {
+            "Wildkalb (AK0)": 3,
+            "Schmaltier (AK 1)": 7,
+            "Alttier (AK 2)": 4,
+            "Hirschkalb (AK 0)": 3,
+            "Schmalspießer (AK1)": 2,
+            "Junger Hirsch (AK 2)": 2,
+            "Mittelalter Hirsch (AK 3)": 0,
+            "Alter Hirsch (AK 4)": 0,
+            "Schaufler (AK 2)": 1,
+            "Rehkitz": 1,
+            "Schmalreh": 2,
+            "Bock & Jährling": 2
+        },
+        "allow_exceeding": {
+            "Wildkalb (AK0)": false,
+            "Schmaltier (AK 1)": false,
+            "Alttier (AK 2)": false,
+            "Hirschkalb (AK 0)": false,
+            "Schmalspießer (AK1)": false,
+            "Junger Hirsch (AK 2)": false,
+            "Mittelalter Hirsch (AK 3)": false,
+            "Alter Hirsch (AK 4)": false,
+            "Schaufler (AK 2)": false,
+            "Rehkitz": false,
+            "Schmalreh": true,
+            "Bock & Jährling": false
+        }
+    }
+}

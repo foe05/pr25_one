@@ -1,0 +1,20 @@
+== GET /ahgmh/v1/user/profile als besucher
+Parameter: (keine)
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": {
+        "id": 1004,
+        "username": "besucher",
+        "display_name": "Bernd Besucher",
+        "email": "besucher@example.org",
+        "role": "obmann",
+        "wildarten": [],
+        "capabilities": {
+            "can_create_submissions": true,
+            "can_export": true,
+            "can_manage_settings": false
+        }
+    }
+}

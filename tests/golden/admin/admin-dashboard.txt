@@ -1,0 +1,411 @@
+== Seite abschussplan-hgmh GET (keine) als admin
+        <div class="wrap ahgmh-admin-modern">
+            <h1 class="ahgmh-page-title">
+                <span class="dashicons dashicons-chart-pie"></span>
+                Abschussplan HGMH - Dashboard                <span class="ahgmh-version-badge">v<PLUGIN_VERSION></span>
+            </h1>
+
+            <!-- Top Stats Cards -->
+            <div class="ahgmh-dashboard-stats">
+                <div class="ahgmh-stat-card">
+                    <div class="stat-icon dashicons dashicons-list-view"></div>
+                    <div class="stat-content">
+                        <div class="stat-number">26</div>
+                        <div class="stat-label">Gesamte Meldungen</div>
+                    </div>
+                </div>
+
+                <div class="ahgmh-stat-card">
+                    <div class="stat-icon dashicons dashicons-calendar-alt"></div>
+                    <div class="stat-content">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">Dieser Monat</div>
+                                            </div>
+                </div>
+
+                                <div class="ahgmh-stat-card highlight">
+                    <div class="stat-icon dashicons dashicons-calendar-alt"></div>
+                    <div class="stat-content">
+                        <div class="stat-number"></div>
+                        <div class="stat-label">Letzte WUS-Nummer</div>
+                        <div class="stat-details">
+                             -                         </div>
+                    </div>
+                </div>
+                
+                <div class="ahgmh-stat-card">
+                    <div class="stat-icon dashicons dashicons-location"></div>
+                    <div class="stat-content">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Wildarten</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- This Month Status Panel -->
+            <div class="ahgmh-dashboard-row">
+                <div class="ahgmh-panel ahgmh-month-status">
+                    <h2 class="panel-title">
+                        <span class="dashicons dashicons-calendar-alt"></span>
+                        Dieser Monat - Status-Übersicht                    </h2>
+                    <div class="month-status-grid">
+                        <div class="status-item status-pending">
+                            <span class="status-icon dashicons dashicons-clock"></span>
+                            <span class="status-count">0</span>
+                            <span class="status-label">Ausstehend</span>
+                        </div>
+                        <div class="status-item status-approved">
+                            <span class="status-icon dashicons dashicons-yes-alt"></span>
+                            <span class="status-count">0</span>
+                            <span class="status-label">Genehmigt</span>
+                        </div>
+                        <div class="status-item status-rejected">
+                            <span class="status-icon dashicons dashicons-dismiss"></span>
+                            <span class="status-count">0</span>
+                            <span class="status-label">Abgelehnt</span>
+                        </div>
+                        <div class="status-item status-total">
+                            <span class="status-icon dashicons dashicons-chart-bar"></span>
+                            <span class="status-count">0</span>
+                            <span class="status-label">Gesamt</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ahgmh-dashboard-content">
+                <!-- Quick Actions Panel -->
+                <div class="ahgmh-panel ahgmh-quick-actions">
+                    <h2 class="panel-title">
+                        <span class="dashicons dashicons-admin-tools"></span>
+                        Schnellaktionen                    </h2>
+                    <div class="quick-actions-grid">
+                        <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-data" class="quick-action-btn">
+                            <span class="dashicons dashicons-list-view"></span>
+                            Alle Meldungen                        </a>
+                        <button class="quick-action-btn" id="quick-export">
+                            <span class="dashicons dashicons-download"></span>
+                            CSV Export                        </button>
+                        <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-settings" class="quick-action-btn">
+                            <span class="dashicons dashicons-admin-settings"></span>
+                            Einstellungen                        </a>
+                    </div>
+                </div>
+
+                <!-- Species Status Panel -->
+                <div class="ahgmh-panel ahgmh-species-status">
+                    <h2 class="panel-title">
+                        <span class="dashicons dashicons-chart-line"></span>
+                        Status nach Wildart                    </h2>
+                    <div class="species-status-content">
+                        <p class="no-data">Keine Daten vorhanden.</p>                    </div>
+                </div>
+
+                <!-- Species Progress Panel -->
+                <div class="ahgmh-panel ahgmh-species-progress">
+                    <h2 class="panel-title">
+                        <span class="dashicons dashicons-chart-area"></span>
+                        Erfüllungsstand Abschussplan                    </h2>
+                    <div class="species-progress-content">
+                                    <div class="species-progress-item">
+                <div class="species-info">
+                    <span class="species-name">Rotwild</span>
+                    <span class="species-numbers">0/0</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill low" 
+                             style="width: 0%"></div>
+                    </div>
+                    <span class="progress-percentage">0%</span>
+                </div>
+            </div>
+                        <div class="species-progress-item">
+                <div class="species-info">
+                    <span class="species-name">Damwild</span>
+                    <span class="species-numbers">0/0</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill low" 
+                             style="width: 0%"></div>
+                    </div>
+                    <span class="progress-percentage">0%</span>
+                </div>
+            </div>
+                        <div class="species-progress-item">
+                <div class="species-info">
+                    <span class="species-name">Rehwild Süd</span>
+                    <span class="species-numbers">0/0</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill low" 
+                             style="width: 0%"></div>
+                    </div>
+                    <span class="progress-percentage">0%</span>
+                </div>
+            </div>
+                                </div>
+                </div>
+
+                <!-- Recent Activity Panel -->
+                <div class="ahgmh-panel ahgmh-recent-activity">
+                    <h2 class="panel-title">
+                        <span class="dashicons dashicons-clock"></span>
+                        Letzte Aktivitäten                    </h2>
+                    <div class="recent-activity-content">
+                                    <div class="activity-item">
+                <div class="activity-icon">
+                    <span class="dashicons dashicons-plus-alt"></span>
+                </div>
+                <div class="activity-content">
+                    <span class="activity-user">Unbekannter Benutzer</span>
+                    <span class="activity-action">hat eine Meldung hinzugefügt:</span>
+                    <span class="activity-details"> - </span>
+                    <span class="activity-time">vor 57 years</span>
+                </div>
+            </div>
+                        <div class="activity-item">
+                <div class="activity-icon">
+                    <span class="dashicons dashicons-plus-alt"></span>
+                </div>
+                <div class="activity-content">
+                    <span class="activity-user">Unbekannter Benutzer</span>
+                    <span class="activity-action">hat eine Meldung hinzugefügt:</span>
+                    <span class="activity-details"> - </span>
+                    <span class="activity-time">vor 57 years</span>
+                </div>
+            </div>
+                        <div class="activity-item">
+                <div class="activity-icon">
+                    <span class="dashicons dashicons-plus-alt"></span>
+                </div>
+                <div class="activity-content">
+                    <span class="activity-user">Unbekannter Benutzer</span>
+                    <span class="activity-action">hat eine Meldung hinzugefügt:</span>
+                    <span class="activity-details"> - </span>
+                    <span class="activity-time">vor 57 years</span>
+                </div>
+            </div>
+                        <div class="activity-item">
+                <div class="activity-icon">
+                    <span class="dashicons dashicons-plus-alt"></span>
+                </div>
+                <div class="activity-content">
+                    <span class="activity-user">Unbekannter Benutzer</span>
+                    <span class="activity-action">hat eine Meldung hinzugefügt:</span>
+                    <span class="activity-details"> - </span>
+                    <span class="activity-time">vor 57 years</span>
+                </div>
+            </div>
+                        <div class="activity-item">
+                <div class="activity-icon">
+                    <span class="dashicons dashicons-plus-alt"></span>
+                </div>
+                <div class="activity-content">
+                    <span class="activity-user">Unbekannter Benutzer</span>
+                    <span class="activity-action">hat eine Meldung hinzugefügt:</span>
+                    <span class="activity-details"> - </span>
+                    <span class="activity-time">vor 57 years</span>
+                </div>
+            </div>
+                                </div>
+                </div>
+
+                <!-- Shortcode Reference Panel -->
+                <div class="ahgmh-panel ahgmh-shortcodes">
+                    <h2 class="panel-title">
+                        <span class="dashicons dashicons-editor-code"></span>
+                        Shortcode Referenz                    </h2>
+                    <div class="shortcodes-content">
+                                        <div class="shortcode-category">
+                    <h4 class="category-title">Formulare</h4>
+                                        <div class="shortcode-item">
+                        <div class="shortcode-code-wrapper">
+                            <code class="shortcode-code">[abschuss_form species=&quot;Rotwild&quot;]</code>
+                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_form species=&quot;Rotwild&quot;]">
+                                <span class="dashicons dashicons-clipboard"></span>
+                            </button>
+                        </div>
+                        <div class="shortcode-info">
+                            <span class="shortcode-description">Erfassungsformular - Zeigt das Abschussformular für eine bestimmte Wildart an (nur für angemeldete Benutzer)</span>
+                            <small class="shortcode-attributes">species (Pflicht): Wildart (z.B. Rotwild, Damwild)</small>
+                        </div>
+                    </div>
+                                    </div>
+                                <div class="shortcode-category">
+                    <h4 class="category-title">Tabellen</h4>
+                                        <div class="shortcode-item">
+                        <div class="shortcode-code-wrapper">
+                            <code class="shortcode-code">[abschuss_table species=&quot;Rotwild&quot; limit=&quot;10&quot;]</code>
+                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_table species=&quot;Rotwild&quot; limit=&quot;10&quot;]">
+                                <span class="dashicons dashicons-clipboard"></span>
+                            </button>
+                        </div>
+                        <div class="shortcode-info">
+                            <span class="shortcode-description">Meldungstabelle mit Moderation - Zeigt alle Abschussmeldungen in einer Tabelle mit Bearbeitungsmöglichkeiten</span>
+                            <small class="shortcode-attributes">species: Wildart filtern | limit: Einträge pro Seite (Standard: 10) | page: Seitennummer</small>
+                        </div>
+                    </div>
+                                        <div class="shortcode-item">
+                        <div class="shortcode-code-wrapper">
+                            <code class="shortcode-code">[abschuss_summary_table species=&quot;Rotwild&quot;]</code>
+                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_summary_table species=&quot;Rotwild&quot;]">
+                                <span class="dashicons dashicons-clipboard"></span>
+                            </button>
+                        </div>
+                        <div class="shortcode-info">
+                            <span class="shortcode-description">Zusammenfassungstabelle - Zeigt eine öffentliche Tabelle mit genehmigten Meldungen</span>
+                            <small class="shortcode-attributes">species: Wildart filtern | meldegruppe: Jagdbezirk filtern</small>
+                        </div>
+                    </div>
+                                        <div class="shortcode-item">
+                        <div class="shortcode-code-wrapper">
+                            <code class="shortcode-code">[ahgmh_submissions]</code>
+                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[ahgmh_submissions]">
+                                <span class="dashicons dashicons-clipboard"></span>
+                            </button>
+                        </div>
+                        <div class="shortcode-info">
+                            <span class="shortcode-description">Alternative Meldungstabelle - Legacy-Shortcode für Abschussmeldungen</span>
+                            <small class="shortcode-attributes">Keine Parameter erforderlich</small>
+                        </div>
+                    </div>
+                                    </div>
+                                <div class="shortcode-category">
+                    <h4 class="category-title">Zusammenfassungen</h4>
+                                        <div class="shortcode-item">
+                        <div class="shortcode-code-wrapper">
+                            <code class="shortcode-code">[abschuss_summary species=&quot;Rotwild&quot;]</code>
+                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_summary species=&quot;Rotwild&quot;]">
+                                <span class="dashicons dashicons-clipboard"></span>
+                            </button>
+                        </div>
+                        <div class="shortcode-info">
+                            <span class="shortcode-description">Wildart-Zusammenfassung - Zeigt Statistiken und Ist/Soll-Vergleich für eine Wildart</span>
+                            <small class="shortcode-attributes">species (Pflicht): Wildart für die Zusammenfassung</small>
+                        </div>
+                    </div>
+                                        <div class="shortcode-item">
+                        <div class="shortcode-code-wrapper">
+                            <code class="shortcode-code">[abschuss_summary meldegruppe=&quot;Revier_Nord&quot;]</code>
+                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_summary meldegruppe=&quot;Revier_Nord&quot;]">
+                                <span class="dashicons dashicons-clipboard"></span>
+                            </button>
+                        </div>
+                        <div class="shortcode-info">
+                            <span class="shortcode-description">Jagdbezirk-Zusammenfassung - Zeigt Statistiken für einen bestimmten Jagdbezirk</span>
+                            <small class="shortcode-attributes">meldegruppe: Name des Jagdbezirks (intern als Jagdbezirk behandelt)</small>
+                        </div>
+                    </div>
+                                        <div class="shortcode-item">
+                        <div class="shortcode-code-wrapper">
+                            <code class="shortcode-code">[abschuss_summary species=&quot;Rotwild&quot; meldegruppe=&quot;Revier_Nord&quot;]</code>
+                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_summary species=&quot;Rotwild&quot; meldegruppe=&quot;Revier_Nord&quot;]">
+                                <span class="dashicons dashicons-clipboard"></span>
+                            </button>
+                        </div>
+                        <div class="shortcode-info">
+                            <span class="shortcode-description">Kombinierte Zusammenfassung - Zeigt Daten für Wildart + Jagdbezirk</span>
+                            <small class="shortcode-attributes">Beide Filter kombinierbar für detaillierte Auswertung</small>
+                        </div>
+                    </div>
+                                    </div>
+                                <div class="shortcode-category">
+                    <h4 class="category-title">Administration</h4>
+                                        <div class="shortcode-item">
+                        <div class="shortcode-code-wrapper">
+                            <code class="shortcode-code">[abschuss_limits species=&quot;Rotwild&quot;]</code>
+                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_limits species=&quot;Rotwild&quot;]">
+                                <span class="dashicons dashicons-clipboard"></span>
+                            </button>
+                        </div>
+                        <div class="shortcode-info">
+                            <span class="shortcode-description">Limits-Verwaltung - Zeigt und bearbeitet Abschusskontingente (nur für Administratoren)</span>
+                            <small class="shortcode-attributes">species (Pflicht): Wildart für die Limits-Konfiguration</small>
+                        </div>
+                    </div>
+                                        <div class="shortcode-item">
+                        <div class="shortcode-code-wrapper">
+                            <code class="shortcode-code">[abschuss_admin]</code>
+                            <button class="copy-shortcode" title="Kopieren" data-shortcode="[abschuss_admin]">
+                                <span class="dashicons dashicons-clipboard"></span>
+                            </button>
+                        </div>
+                        <div class="shortcode-info">
+                            <span class="shortcode-description">Admin-Bereich - Zeigt die vollständige Admin-Konfiguration auf einer Frontend-Seite</span>
+                            <small class="shortcode-attributes">Keine Parameter - nur für Administratoren sichtbar</small>
+                        </div>
+                    </div>
+                                    </div>
+                                    </div>
+                </div>
+
+                <!-- Plugin Info Panel -->
+                <div class="ahgmh-panel ahgmh-plugin-info">
+                    <h2 class="panel-title">
+                        <span class="dashicons dashicons-info"></span>
+                        Plugin-Informationen                    </h2>
+                    <div class="plugin-info-content">
+                                <div class="plugin-info-grid">
+            <div class="info-section">
+                <h3>Versionen</h3>
+                <table class="info-table">
+                    <tr>
+                        <td>Plugin-Version:</td>
+                        <td><strong><PLUGIN_VERSION></strong></td>
+                    </tr>
+                    <tr>
+                        <td>Datenbank-Version:</td>
+                        <td>12</td>
+                    </tr>
+                    <tr>
+                        <td>WordPress:</td>
+                        <td><WP_VERSION></td>
+                    </tr>
+                    <tr>
+                        <td>PHP:</td>
+                        <td><PHP_VERSION></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-section">
+                <h3>Anforderungen</h3>
+                <table class="info-table">
+                    <tr>
+                        <td>WordPress mind.:</td>
+                        <td>5.0</td>
+                    </tr>
+                    <tr>
+                        <td>Getestet bis:</td>
+                        <td>6.5</td>
+                    </tr>
+                    <tr>
+                        <td>PHP mind.:</td>
+                        <td>7.4</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="info-section">
+                <h3>Links</h3>
+                <div class="github-links">
+                    <a href="https://github.com/foe05/pr25_one" target="_blank" class="github-link">
+                        <span class="dashicons dashicons-admin-site-alt3"></span>
+                        GitHub Repository                    </a>
+                    <a href="https://github.com/foe05/pr25_one/issues" target="_blank" class="github-link">
+                        <span class="dashicons dashicons-warning"></span>
+                        Fehler melden                    </a>
+                    <a href="https://github.com/foe05/pr25_one#readme" target="_blank" class="github-link">
+                        <span class="dashicons dashicons-book"></span>
+                        Dokumentation                    </a>
+                </div>
+            </div>
+        </div>
+                            </div>
+                </div>
+            </div>
+        </div>
+        

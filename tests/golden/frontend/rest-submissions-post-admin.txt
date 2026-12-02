@@ -1,0 +1,15 @@
+== POST /ahgmh/v1/submissions als admin
+Parameter: {"species":"Rotwild","date":"2026-11-30","category":"Alttier (AK 2)","wus":"1234567","jagdbezirk":"Eichenhain","bemerkung":"REST-Test","interne_notiz":"intern"}
+Status: 200
+== Antwort
+{
+    "success": true,
+    "message": "Abschussmeldung erfolgreich gespeichert",
+    "data": {
+        "submission_id": 29
+    }
+}
+== Aenderungen dump_state()
+- -- hgmh_submissions_v2: 26 Zeilen
++ -- hgmh_submissions_v2: 27 Zeilen
++ {"id":"29","wildart_id":"1","eigenjagdbezirk_id":"1","category":"Alttier (AK 2)","harvest_date":"2026-11-30 00:00:00","wus_number":"1234567","notes":"REST-Test","internal_note":"intern","submitted_by_user_id":"1001","submitted_by_email":"","submitted_at":"<HEUTE> <ZEIT>","status":"approved","verification_token":null,"verified_at":null,"approved_by_user_id":null,"approved_at":null,"approval_comment":null,"time_to_email_verify":null,"time_to_approval":null,"total_processing_time":null,"updated_at":"<HEUTE> <ZEIT>"}

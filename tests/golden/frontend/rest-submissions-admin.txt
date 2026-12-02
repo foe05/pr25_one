@@ -1,0 +1,215 @@
+== GET /ahgmh/v1/submissions als admin
+Parameter: (keine)
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": [
+        {
+            "id": 15,
+            "species": "Rotwild",
+            "date": "2026-11-28 00:00:00",
+            "category": "Schmalspießer (AK1)",
+            "wus": "1000115",
+            "jagdbezirk": "Bärental",
+            "meldegruppe": "Süd",
+            "created_at": "2026-11-28 17:25:00"
+        },
+        {
+            "id": 26,
+            "species": "Rehwild Süd",
+            "date": "2026-11-14 00:00:00",
+            "category": "Schmalreh",
+            "wus": "3000126",
+            "jagdbezirk": "",
+            "meldegruppe": "",
+            "created_at": "2026-11-14 18:40:00"
+        },
+        {
+            "id": 25,
+            "species": "Rehwild Süd",
+            "date": "2026-10-24 00:00:00",
+            "category": "Bock & Jährling",
+            "wus": "",
+            "jagdbezirk": "",
+            "meldegruppe": "",
+            "created_at": "2026-10-24 17:55:00"
+        },
+        {
+            "id": 13,
+            "species": "Rotwild",
+            "date": "2026-09-05 00:00:00",
+            "category": "Alttier (AK 2)",
+            "wus": "1000113",
+            "jagdbezirk": "Bärental",
+            "meldegruppe": "Süd",
+            "created_at": "2026-09-05 18:00:00"
+        },
+        {
+            "id": 12,
+            "species": "Rotwild",
+            "date": "2026-08-15 00:00:00",
+            "category": "Hirschkalb (AK 0)",
+            "wus": "1000112",
+            "jagdbezirk": "Eichenhain",
+            "meldegruppe": "Nord",
+            "created_at": "2026-08-15 19:15:00"
+        },
+        {
+            "id": 12,
+            "species": "Rotwild",
+            "date": "2026-08-15 00:00:00",
+            "category": "Hirschkalb (AK 0)",
+            "wus": "1000112",
+            "jagdbezirk": "Eichenhain",
+            "meldegruppe": "Ost",
+            "created_at": "2026-08-15 19:15:00"
+        },
+        {
+            "id": 18,
+            "species": "Damwild",
+            "date": "2026-07-25 00:00:00",
+            "category": "Schaufler (AK 2)",
+            "wus": "2000118",
+            "jagdbezirk": "",
+            "meldegruppe": "",
+            "created_at": "2026-07-25 20:10:00"
+        },
+        {
+            "id": 23,
+            "species": "Rehwild Süd",
+            "date": "2026-07-08 00:00:00",
+            "category": "Bock & Jährling",
+            "wus": "",
+            "jagdbezirk": "",
+            "meldegruppe": "",
+            "created_at": "2026-07-08 21:20:00"
+        },
+        {
+            "id": 17,
+            "species": "Damwild",
+            "date": "2026-06-27 00:00:00",
+            "category": "Hirschkalb (AK 0)",
+            "wus": "",
+            "jagdbezirk": "Eichenhain",
+            "meldegruppe": "Nord",
+            "created_at": "2026-06-27 19:40:00"
+        },
+        {
+            "id": 17,
+            "species": "Damwild",
+            "date": "2026-06-27 00:00:00",
+            "category": "Hirschkalb (AK 0)",
+            "wus": "",
+            "jagdbezirk": "Eichenhain",
+            "meldegruppe": "Ost",
+            "created_at": "2026-06-27 19:40:00"
+        },
+        {
+            "id": 5,
+            "species": "Rotwild",
+            "date": "2026-06-06 00:00:00",
+            "category": "Schmalspießer (AK1)",
+            "wus": "1000105",
+            "jagdbezirk": "Alte Mühle",
+            "meldegruppe": "Nord (alt)",
+            "created_at": "2026-06-06 21:10:00"
+        },
+        {
+            "id": 22,
+            "species": "Rehwild Süd",
+            "date": "2026-06-01 00:00:00",
+            "category": "Rehkitz",
+            "wus": "3000122",
+            "jagdbezirk": "",
+            "meldegruppe": "",
+            "created_at": "2026-06-01 06:50:00"
+        },
+        {
+            "id": 16,
+            "species": "Damwild",
+            "date": "2026-05-30 00:00:00",
+            "category": "Schmaltier (AK 1)",
+            "wus": "2000116",
+            "jagdbezirk": "Eichenhain",
+            "meldegruppe": "Nord",
+            "created_at": "2026-05-30 18:30:00"
+        },
+        {
+            "id": 16,
+            "species": "Damwild",
+            "date": "2026-05-30 00:00:00",
+            "category": "Schmaltier (AK 1)",
+            "wus": "2000116",
+            "jagdbezirk": "Eichenhain",
+            "meldegruppe": "Ost",
+            "created_at": "2026-05-30 18:30:00"
+        },
+        {
+            "id": 4,
+            "species": "Rotwild",
+            "date": "2026-05-23 00:00:00",
+            "category": "Alttier (AK 2)",
+            "wus": "",
+            "jagdbezirk": "Bärental",
+            "meldegruppe": "Süd",
+            "created_at": "2026-05-23 19:45:00"
+        },
+        {
+            "id": 3,
+            "species": "Rotwild",
+            "date": "2026-05-16 00:00:00",
+            "category": "Hirschkalb (AK 0)",
+            "wus": "1000103",
+            "jagdbezirk": "Bärental",
+            "meldegruppe": "Süd",
+            "created_at": "2026-05-17 09:30:00"
+        },
+        {
+            "id": 2,
+            "species": "Rotwild",
+            "date": "2026-05-09 00:00:00",
+            "category": "Wildkalb (AK0)",
+            "wus": "1000102",
+            "jagdbezirk": "Eichenhain",
+            "meldegruppe": "Nord",
+            "created_at": "2026-05-09 20:03:00"
+        },
+        {
+            "id": 2,
+            "species": "Rotwild",
+            "date": "2026-05-09 00:00:00",
+            "category": "Wildkalb (AK0)",
+            "wus": "1000102",
+            "jagdbezirk": "Eichenhain",
+            "meldegruppe": "Ost",
+            "created_at": "2026-05-09 20:03:00"
+        },
+        {
+            "id": 1,
+            "species": "Rotwild",
+            "date": "2026-05-02 00:00:00",
+            "category": "Schmaltier (AK 1)",
+            "wus": "1000101",
+            "jagdbezirk": "Eichenhain",
+            "meldegruppe": "Nord",
+            "created_at": "2026-05-02 18:12:00"
+        },
+        {
+            "id": 1,
+            "species": "Rotwild",
+            "date": "2026-05-02 00:00:00",
+            "category": "Schmaltier (AK 1)",
+            "wus": "1000101",
+            "jagdbezirk": "Eichenhain",
+            "meldegruppe": "Ost",
+            "created_at": "2026-05-02 18:12:00"
+        }
+    ],
+    "pagination": {
+        "current_page": 1,
+        "per_page": 20,
+        "total_items": 15,
+        "total_pages": 1
+    }
+}

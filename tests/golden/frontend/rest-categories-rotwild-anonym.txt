@@ -1,0 +1,68 @@
+== GET /ahgmh/v1/categories als anonym
+Parameter: {"species":"Rotwild"}
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": {
+        "species": "Rotwild",
+        "categories": [
+            {
+                "name": "Wildkalb (AK0)",
+                "limit": 0,
+                "current_count": 3,
+                "allow_exceeding": false,
+                "is_at_limit": false
+            },
+            {
+                "name": "Schmaltier (AK 1)",
+                "limit": 0,
+                "current_count": 5,
+                "allow_exceeding": false,
+                "is_at_limit": false
+            },
+            {
+                "name": "Alttier (AK 2)",
+                "limit": 0,
+                "current_count": 2,
+                "allow_exceeding": false,
+                "is_at_limit": false
+            },
+            {
+                "name": "Hirschkalb (AK 0)",
+                "limit": 0,
+                "current_count": 3,
+                "allow_exceeding": false,
+                "is_at_limit": false
+            },
+            {
+                "name": "Schmalspießer (AK1)",
+                "limit": 0,
+                "current_count": 2,
+                "allow_exceeding": false,
+                "is_at_limit": false
+            },
+            {
+                "name": "Junger Hirsch (AK 2)",
+                "limit": 0,
+                "current_count": 2,
+                "allow_exceeding": false,
+                "is_at_limit": false
+            },
+            {
+                "name": "Mittelalter Hirsch (AK 3)",
+                "limit": 0,
+                "current_count": 0,
+                "allow_exceeding": false,
+                "is_at_limit": false
+            },
+            {
+                "name": "Alter Hirsch (AK 4)",
+                "limit": 0,
+                "current_count": 0,
+                "allow_exceeding": false,
+                "is_at_limit": false
+            }
+        ]
+    }
+}

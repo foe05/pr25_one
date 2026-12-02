@@ -1,0 +1,45 @@
+== GET /ahgmh/v1/submissions als besucher
+Parameter: {"per_page":"3","page":"2"}
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": [
+        {
+            "id": 13,
+            "species": "Rotwild",
+            "date": "2026-09-05 00:00:00",
+            "category": "Alttier (AK 2)",
+            "wus": "1000113",
+            "jagdbezirk": "Bärental",
+            "meldegruppe": "Süd",
+            "created_at": "2026-09-05 18:00:00"
+        },
+        {
+            "id": 12,
+            "species": "Rotwild",
+            "date": "2026-08-15 00:00:00",
+            "category": "Hirschkalb (AK 0)",
+            "wus": "1000112",
+            "jagdbezirk": "Eichenhain",
+            "meldegruppe": "Nord",
+            "created_at": "2026-08-15 19:15:00"
+        },
+        {
+            "id": 12,
+            "species": "Rotwild",
+            "date": "2026-08-15 00:00:00",
+            "category": "Hirschkalb (AK 0)",
+            "wus": "1000112",
+            "jagdbezirk": "Eichenhain",
+            "meldegruppe": "Ost",
+            "created_at": "2026-08-15 19:15:00"
+        }
+    ],
+    "pagination": {
+        "current_page": 2,
+        "per_page": 3,
+        "total_items": 15,
+        "total_pages": 5
+    }
+}

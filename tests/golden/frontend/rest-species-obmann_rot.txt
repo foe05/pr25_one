@@ -1,0 +1,12 @@
+== GET /ahgmh/v1/species als obmann_rot
+Parameter: (keine)
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": [
+        "Rotwild",
+        "Damwild",
+        "Rehwild Süd"
+    ]
+}

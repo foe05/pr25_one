@@ -1,0 +1,375 @@
+== Seite abschussplan-hgmh-wildarten GET tab=config Option ahgmh_current_wildart=Rehwild Süd als admin
+        <div class="wrap ahgmh-admin-modern">
+            <h1 class="ahgmh-page-title">
+                <span class="dashicons dashicons-admin-network"></span>
+                Wildarten konfigurieren            </h1>
+
+            <nav class="nav-tab-wrapper">
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-wildarten&#038;tab=config"
+                   class="nav-tab nav-tab-active">
+                    Konfiguration                </a>
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-wildarten&#038;tab=jagdbezirke"
+                   class="nav-tab ">
+                    Jagdbezirke                </a>
+            </nav>
+
+            <div class="ahgmh-tab-content">
+                        <div class="ahgmh-panel ahgmh-wildart-config">
+            <h2 class="panel-title">
+                <span class="dashicons dashicons-admin-network"></span>
+                Wildarten-Konfiguration            </h2>
+            <p class="panel-description">
+                Konfigurieren Sie wildartspezifische Kategorien und Meldegruppen. Wählen Sie eine Wildart aus der linken Sidebar um deren Einstellungen zu bearbeiten.            </p>
+
+            <div class="ahgmh-master-detail-container">
+                <!-- Left Sidebar - Wildart Navigation -->
+                <div class="ahgmh-master-sidebar">
+                    <div class="sidebar-header">
+                        <h3>Wildarten</h3>
+                        <button type="button" class="button button-primary" id="add-new-wildart">
+                            <span class="dashicons dashicons-plus-alt"></span>
+                            Neue Wildart                        </button>
+                    </div>
+                    <div class="wildart-list" id="wildart-navigation">
+                                                <div class="wildart-item " 
+                             data-wildart="Rotwild">
+                            <span class="wildart-name">Rotwild</span>
+                            <button type="button" class="wildart-delete" data-wildart="Rotwild">
+                                <span class="dashicons dashicons-trash"></span>
+                            </button>
+                        </div>
+                                                <div class="wildart-item " 
+                             data-wildart="Damwild">
+                            <span class="wildart-name">Damwild</span>
+                            <button type="button" class="wildart-delete" data-wildart="Damwild">
+                                <span class="dashicons dashicons-trash"></span>
+                            </button>
+                        </div>
+                                                <div class="wildart-item active" 
+                             data-wildart="Rehwild Süd">
+                            <span class="wildart-name">Rehwild Süd</span>
+                            <button type="button" class="wildart-delete" data-wildart="Rehwild Süd">
+                                <span class="dashicons dashicons-trash"></span>
+                            </button>
+                        </div>
+                                            </div>
+                    
+                    <!-- New wildart inline form -->
+                    <div class="new-wildart-form" id="new-wildart-form" style="display: none;">
+                        <input type="text" id="new-wildart-name" placeholder="Wildart Name...">
+                        <div class="form-buttons">
+                            <button type="button" class="button button-primary" id="save-new-wildart">
+                                Speichern                            </button>
+                            <button type="button" class="button" id="cancel-new-wildart">
+                                Abbrechen                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Detail Configuration -->
+                <div class="ahgmh-detail-panel">
+                    <div id="wildart-detail-content">
+                        <!-- Content will be loaded dynamically -->
+                                <div class="wildart-detail-header">
+            <h2>Konfiguration für Rehwild Süd</h2>
+        </div>
+
+        <!-- Overview Dashboard -->
+        <div class="wildart-overview-box">
+            <h3>📊 Rehwild Süd - Übersicht</h3>
+            <div class="overview-stats">
+                <div class="stat-item">
+                    <span class="label">Gesamt-Ist:</span>
+                    <span class="value">5/0</span>
+                    <span class="status-indicator status-low">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Aktive Meldegruppen:</span>
+                    <span class="value">2</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Kategorien:</span>
+                    <span class="value">3</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="wildart-config-columns">
+            <!-- Categories Box -->
+            <div class="config-box categories-box">
+                <h3>📋 Kategorien für Rehwild Süd</h3>
+                <div class="config-items" id="categories-list">
+                                        <div class="config-item">
+                        <input type="text" value="Rehkitz" class="category-input" data-original="Rehkitz">
+                        <button type="button" class="remove-item" data-type="category" data-value="Rehkitz">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                        <div class="config-item">
+                        <input type="text" value="Schmalreh" class="category-input" data-original="Schmalreh">
+                        <button type="button" class="remove-item" data-type="category" data-value="Schmalreh">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                        <div class="config-item">
+                        <input type="text" value="Bock &amp; Jährling" class="category-input" data-original="Bock &amp; Jährling">
+                        <button type="button" class="remove-item" data-type="category" data-value="Bock &amp; Jährling">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                    </div>
+                <div class="add-new-item">
+                    <input type="text" id="new-category-input" placeholder="Neue Kategorie...">
+                    <button type="button" class="button button-primary" id="add-category">
+                        <span class="dashicons dashicons-plus-alt"></span>
+                        Kategorie hinzufügen                    </button>
+                </div>
+                <button type="button" class="button button-primary save-categories" data-wildart="Rehwild Süd">
+                    Kategorien speichern                </button>
+            </div>
+
+            <!-- Meldegruppen Box -->
+            <div class="config-box meldegruppen-box">
+                <h3>👥 Meldegruppen für Rehwild Süd</h3>
+                <div class="config-items" id="meldegruppen-list">
+                                        <div class="config-item">
+                        <input type="text" value="Höhenzug" class="meldegruppe-input" data-original="Höhenzug">
+                        <button type="button" class="remove-item" data-type="meldegruppe" data-value="Höhenzug">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                        <div class="config-item">
+                        <input type="text" value="Talgrund" class="meldegruppe-input" data-original="Talgrund">
+                        <button type="button" class="remove-item" data-type="meldegruppe" data-value="Talgrund">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                    </div>
+                <div class="add-new-item">
+                    <input type="text" id="new-meldegruppe-input" placeholder="Neue Meldegruppe...">
+                    <button type="button" class="button button-primary" id="add-meldegruppe">
+                        <span class="dashicons dashicons-plus-alt"></span>
+                        Meldegruppe hinzufügen                    </button>
+                </div>
+                <button type="button" class="button button-primary save-meldegruppen" data-wildart="Rehwild Süd">
+                    Meldegruppen speichern                </button>
+            </div>
+        </div>
+        
+        <!-- Limits Configuration Section -->
+                
+        <div class="limits-config-section">
+            <h3>⚙️ Limits-Konfiguration für Rehwild Süd</h3>
+            
+            <!-- Limit Mode Selector -->
+            <div class="limit-mode-selector">
+                <h4>Limit-Modus:</h4>
+                <label>
+                    <input type="radio" name="limit_mode_Rehwild Süd" value="meldegruppen_specific" 
+                                                      class="limit-mode-radio" data-wildart="Rehwild Süd">
+                    Meldegruppen-spezifische Limits                </label>
+                <label>
+                    <input type="radio" name="limit_mode_Rehwild Süd" value="hegegemeinschaft_total" 
+                            checked='checked'                           class="limit-mode-radio" data-wildart="Rehwild Süd">
+                    Gesamt-Hegegemeinschaft Limits                </label>
+            </div>
+            
+            <!-- Meldegruppen-specific Limits Matrix -->
+            <div class="limits-matrix meldegruppen-specific" id="meldegruppen-limits-Rehwild Süd" 
+                 style="display: none">
+                <h4>📋 Abschuss-Limits für Rehwild Süd (Meldegruppen-spezifisch)</h4>
+                
+                <table class="ahgmh-limits-table">
+                    <thead>
+                        <tr>
+                            <th>SOLL-WERTE</th>
+                                                            <th>Höhenzug</th>
+                                                            <th>Talgrund</th>
+                                                        <th>GESAMT-SOLL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                <tr>
+                            <td><strong>Rehkitz</strong></td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rehwild Süd][Höhenzug][Rehkitz]" 
+                                    value=""
+                                    data-meldegruppe="Höhenzug"
+                                    data-kategorie="Rehkitz"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rehwild Süd][Talgrund][Rehkitz]" 
+                                    value=""
+                                    data-meldegruppe="Talgrund"
+                                    data-kategorie="Rehkitz"
+                                            class="limit-input" />
+                                </td>
+                                                        <td class="gesamt-cell" id="gesamt_rehkitz">
+                                0                            </td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Schmalreh</strong></td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rehwild Süd][Höhenzug][Schmalreh]" 
+                                    value=""
+                                    data-meldegruppe="Höhenzug"
+                                    data-kategorie="Schmalreh"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rehwild Süd][Talgrund][Schmalreh]" 
+                                    value=""
+                                    data-meldegruppe="Talgrund"
+                                    data-kategorie="Schmalreh"
+                                            class="limit-input" />
+                                </td>
+                                                        <td class="gesamt-cell" id="gesamt_schmalreh">
+                                0                            </td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Bock &amp; Jährling</strong></td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rehwild Süd][Höhenzug][Bock &amp; Jährling]" 
+                                    value=""
+                                    data-meldegruppe="Höhenzug"
+                                    data-kategorie="Bock &amp; Jährling"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rehwild Süd][Talgrund][Bock &amp; Jährling]" 
+                                    value=""
+                                    data-meldegruppe="Talgrund"
+                                    data-kategorie="Bock &amp; Jährling"
+                                            class="limit-input" />
+                                </td>
+                                                        <td class="gesamt-cell" id="gesamt_bock___j__hrling">
+                                0                            </td>
+                        </tr>
+                                            </tbody>
+                </table>
+                
+                <!-- IST-WERTE & STATUS (Read-only, Live-Daten) -->
+                <h4>IST-WERTE &amp; STATUS:</h4>
+                <table class="ahgmh-ist-table">
+                    <thead>
+                        <tr>
+                            <th>IST-WERTE</th>
+                                                            <th>Höhenzug</th>
+                                                            <th>Talgrund</th>
+                                                        <th>GESAMT-IST</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                <tr>
+                            <td><strong>Rehkitz</strong></td>
+                                                            <td>0</td>
+                                                            <td>0</td>
+                                                        <td><strong>0</strong></td>
+                            <td><span class="status-badge status-unknown">-</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Schmalreh</strong></td>
+                                                            <td>0</td>
+                                                            <td>0</td>
+                                                        <td><strong>0</strong></td>
+                            <td><span class="status-badge status-unknown">-</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Bock &amp; Jährling</strong></td>
+                                                            <td>0</td>
+                                                            <td>0</td>
+                                                        <td><strong>0</strong></td>
+                            <td><span class="status-badge status-unknown">-</span></td>
+                        </tr>
+                                            </tbody>
+                </table>
+            </div>
+            
+            <!-- Hegegemeinschaft Total Limits (Simplified Mode - no complex breakdown) -->
+            <div class="limits-matrix hegegemeinschaft-total" id="hegegemeinschaft-limits-Rehwild Süd" 
+                 style="display: block">
+                <h4>🎯 Abschuss-Limits für Rehwild Süd (Gesamt-Hegegemeinschaft)</h4>
+                
+                <table class="ahgmh-limits-table">
+                    <thead>
+                        <tr>
+                            <th>Kategorie</th>
+                            <th>Gesamt-Limit (SOLL)</th>
+                            <th>Aktuell (IST)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                <tr>
+                            <td><strong>Rehkitz</strong></td>
+                            <td>
+                                <input type="number" 
+                                       name="total_limit[Rehwild Süd][Rehkitz]" 
+                                       value=""
+                                       data-kategorie="Rehkitz"
+                                       data-meldegruppe="total"
+                                       class="limit-input total-limit-input" 
+                                       min="0" 
+                                       placeholder="0" />
+                            </td>
+                            <td><strong>0</strong></td>
+                            <td><span class="status-badge status-unknown">-</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Schmalreh</strong></td>
+                            <td>
+                                <input type="number" 
+                                       name="total_limit[Rehwild Süd][Schmalreh]" 
+                                       value=""
+                                       data-kategorie="Schmalreh"
+                                       data-meldegruppe="total"
+                                       class="limit-input total-limit-input" 
+                                       min="0" 
+                                       placeholder="0" />
+                            </td>
+                            <td><strong>0</strong></td>
+                            <td><span class="status-badge status-unknown">-</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Bock &amp; Jährling</strong></td>
+                            <td>
+                                <input type="number" 
+                                       name="total_limit[Rehwild Süd][Bock &amp; Jährling]" 
+                                       value=""
+                                       data-kategorie="Bock &amp; Jährling"
+                                       data-meldegruppe="total"
+                                       class="limit-input total-limit-input" 
+                                       min="0" 
+                                       placeholder="0" />
+                            </td>
+                            <td><strong>0</strong></td>
+                            <td><span class="status-badge status-unknown">-</span></td>
+                        </tr>
+                                            </tbody>
+                </table>
+            </div>
+            
+            <!-- Save Button -->
+            <div class="limits-save-section">
+                <button type="button" class="button button-primary save-limits-btn" data-wildart="Rehwild Süd">
+                    <span class="dashicons dashicons-yes"></span>
+                    Limits speichern                </button>
+                <div class="limits-save-status" id="limits-save-status-Rehwild Süd"></div>
+            </div>
+        </div>
+                
+                            </div>
+                </div>
+            </div>
+        </div>
+                    </div>
+        </div>
+        

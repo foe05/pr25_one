@@ -1,0 +1,276 @@
+== Seite abschussplan-hgmh-settings GET tab=migrations als admin
+        <div class="wrap ahgmh-admin-modern">
+            <h1 class="ahgmh-page-title">
+                <span class="dashicons dashicons-admin-settings"></span>
+                Einstellungen            </h1>
+
+            <nav class="nav-tab-wrapper">
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-settings&#038;tab=database"
+                   class="nav-tab ">
+                    Datenbank                </a>
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-settings&#038;tab=logging"
+                   class="nav-tab ">
+                    Logging                </a>
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-settings&#038;tab=migrations"
+                   class="nav-tab nav-tab-active">
+                    Migrationen                </a>
+            </nav>
+
+            <!-- Tab Content -->
+            <div class="ahgmh-tab-content">
+                        <div class="ahgmh-settings-panel">
+            <h2 class="panel-title">
+                <span class="dashicons dashicons-update"></span>
+                Datenbank-Migrationen            </h2>
+            <p class="panel-description">
+                Verwalten Sie die Datenbankschema-Versionen und Migrationen.            </p>
+
+            <!-- Current Status -->
+            <div class="ahgmh-migration-status">
+                <div class="status-card status-warning">
+                    <div class="status-icon">
+                        <span class="dashicons dashicons-warning"></span>
+                    </div>
+                    <div class="status-content">
+                        <h3>Aktuelle Schema-Version: 0</h3>
+                        <p>
+                                                            Es sind 4 ausstehende Migration(en) verfuegbar. Neueste Version: 4                                                    </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Migration Actions -->
+            <div class="ahgmh-migration-actions">
+                <button type="button" class="button button-primary" id="run-all-migrations" >
+                    <span class="dashicons dashicons-update"></span>
+                    Alle Migrationen ausfuehren                </button>
+                <button type="button" class="button" id="refresh-migration-status">
+                    <span class="dashicons dashicons-image-rotate"></span>
+                    Status aktualisieren                </button>
+            </div>
+
+            <!-- Migrations List -->
+            <div class="ahgmh-migrations-list">
+                <h3>Verfuegbare Migrationen</h3>
+                                    <table class="widefat striped">
+                        <thead>
+                            <tr>
+                                <th>Version</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Aktionen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                                            <tr class="migration-row pending">
+                                    <td><strong>1</strong></td>
+                                    <td>Create new schema</td>
+                                    <td>
+                                                                                    <span class="migration-status pending">
+                                                <span class="dashicons dashicons-clock"></span>
+                                                Ausstehend                                            </span>
+                                                                            </td>
+                                    <td>
+                                                                                    <button type="button" class="button button-small run-single-migration" data-version="1">
+                                                Ausfuehren                                            </button>
+                                                                            </td>
+                                </tr>
+                                                            <tr class="migration-row pending">
+                                    <td><strong>2</strong></td>
+                                    <td>Migrate existing data</td>
+                                    <td>
+                                                                                    <span class="migration-status pending">
+                                                <span class="dashicons dashicons-clock"></span>
+                                                Ausstehend                                            </span>
+                                                                            </td>
+                                    <td>
+                                                                                    <button type="button" class="button button-small run-single-migration" data-version="2">
+                                                Ausfuehren                                            </button>
+                                                                            </td>
+                                </tr>
+                                                            <tr class="migration-row pending">
+                                    <td><strong>3</strong></td>
+                                    <td>Create jagdbezirk meldegruppen junction</td>
+                                    <td>
+                                                                                    <span class="migration-status pending">
+                                                <span class="dashicons dashicons-clock"></span>
+                                                Ausstehend                                            </span>
+                                                                            </td>
+                                    <td>
+                                                                                    <button type="button" class="button button-small run-single-migration" data-version="3">
+                                                Ausfuehren                                            </button>
+                                                                            </td>
+                                </tr>
+                                                            <tr class="migration-row pending">
+                                    <td><strong>4</strong></td>
+                                    <td>Sync obmann assignments</td>
+                                    <td>
+                                                                                    <span class="migration-status pending">
+                                                <span class="dashicons dashicons-clock"></span>
+                                                Ausstehend                                            </span>
+                                                                            </td>
+                                    <td>
+                                                                                    <button type="button" class="button button-small run-single-migration" data-version="4">
+                                                Ausfuehren                                            </button>
+                                                                            </td>
+                                </tr>
+                                                    </tbody>
+                    </table>
+                            </div>
+
+            <!-- Migration Log -->
+            <div class="ahgmh-migration-log" id="migration-log" style="display: none;">
+                <h3>Migrationsprotokoll</h3>
+                <div class="log-content" id="migration-log-content"></div>
+            </div>
+        </div>
+
+        <style>
+            .ahgmh-migration-status { margin: 20px 0; }
+            .status-card { display: flex; align-items: center; padding: 15px 20px; border-radius: 4px; background: #f0f0f1; border-left: 4px solid #72aee6; }
+            .status-card.status-success { background: #edfaef; border-left-color: #00a32a; }
+            .status-card.status-warning { background: #fcf9e8; border-left-color: #dba617; }
+            .status-icon { margin-right: 15px; }
+            .status-icon .dashicons { font-size: 36px; width: 36px; height: 36px; }
+            .status-success .status-icon .dashicons { color: #00a32a; }
+            .status-warning .status-icon .dashicons { color: #dba617; }
+            .status-content h3 { margin: 0 0 5px; }
+            .status-content p { margin: 0; color: #646970; }
+            .ahgmh-migration-actions { margin: 20px 0; display: flex; gap: 10px; }
+            .ahgmh-migration-actions .dashicons { margin-right: 5px; vertical-align: middle; }
+            .ahgmh-migrations-list { margin: 20px 0; }
+            .migration-row.applied { background-color: #edfaef; }
+            .migration-row.pending { background-color: #fcf9e8; }
+            .migration-status { display: inline-flex; align-items: center; gap: 5px; }
+            .migration-status.applied { color: #00a32a; }
+            .migration-status.pending { color: #dba617; }
+            .migration-status .dashicons { font-size: 16px; width: 16px; height: 16px; }
+            .ahgmh-migration-log { margin-top: 20px; padding: 15px; background: #23282d; border-radius: 4px; }
+            .ahgmh-migration-log h3 { color: #fff; margin-top: 0; }
+            .log-content { font-family: monospace; font-size: 13px; color: #50c878; white-space: pre-wrap; max-height: 300px; overflow-y: auto; }
+        </style>
+
+        <script type="text/javascript">
+        jQuery(document).ready(function($) {
+            // Run all migrations
+            $('#run-all-migrations').on('click', function() {
+                var $btn = $(this);
+                $btn.prop('disabled', true).text('Migrationen werden ausgefuehrt...');
+
+                $.ajax({
+                    url: ajaxurl,
+                    type: 'POST',
+                    data: {
+                        action: 'ahgmh_run_migration',
+                        nonce: ahgmhAdmin.nonce
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            showMigrationLog(response.data.log);
+                            location.reload();
+                        } else {
+                            alert(response.data.message || 'Migration fehlgeschlagen');
+                            $btn.prop('disabled', false).html('<span class="dashicons dashicons-update"></span> Alle Migrationen ausfuehren');
+                        }
+                    },
+                    error: function() {
+                        alert('Fehler bei der Kommunikation mit dem Server');
+                        $btn.prop('disabled', false).html('<span class="dashicons dashicons-update"></span> Alle Migrationen ausfuehren');
+                    }
+                });
+            });
+
+            // Run single migration
+            $('.run-single-migration').on('click', function() {
+                var version = $(this).data('version');
+                var $btn = $(this);
+                $btn.prop('disabled', true);
+
+                $.ajax({
+                    url: ajaxurl,
+                    type: 'POST',
+                    data: {
+                        action: 'ahgmh_run_migration',
+                        target_version: version,
+                        nonce: ahgmhAdmin.nonce
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            showMigrationLog(response.data.log);
+                            location.reload();
+                        } else {
+                            alert(response.data.message || 'Migration fehlgeschlagen');
+                            $btn.prop('disabled', false);
+                        }
+                    }
+                });
+            });
+
+            // Rollback migration
+            $('.rollback-migration').on('click', function() {
+                if (!confirm('Sind Sie sicher, dass Sie diese Migration zuruecksetzen moechten? Dies kann Datenverlust verursachen!')) {
+                    return;
+                }
+
+                var version = $(this).data('version');
+                var $btn = $(this);
+                $btn.prop('disabled', true);
+
+                $.ajax({
+                    url: ajaxurl,
+                    type: 'POST',
+                    data: {
+                        action: 'ahgmh_rollback_migration',
+                        target_version: version,
+                        nonce: ahgmhAdmin.nonce
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            showMigrationLog(response.data.log);
+                            location.reload();
+                        } else {
+                            alert(response.data.message || 'Rollback fehlgeschlagen');
+                            $btn.prop('disabled', false);
+                        }
+                    }
+                });
+            });
+
+            // Refresh status
+            $('#refresh-migration-status').on('click', function() {
+                location.reload();
+            });
+
+            // Show migration log
+            function showMigrationLog(log) {
+                if (log && log.length > 0) {
+                    $('#migration-log').show();
+                    $('#migration-log-content').text(log.join('\n'));
+                }
+            }
+        });
+        </script>
+                    </div>
+            
+            <!-- Limits Configuration Modal (available on all tabs) -->
+            <div id="limits-config-modal" class="ahgmh-modal" style="display: none;">
+                <div class="ahgmh-modal-content">
+                    <div class="ahgmh-modal-header">
+                        <h3>Limits für Meldegruppe konfigurieren</h3>
+                        <button type="button" class="ahgmh-modal-close">&times;</button>
+                    </div>
+                    <div class="ahgmh-modal-body">
+                        <div id="limits-config-content">
+                            <!-- Content will be loaded dynamically -->
+                        </div>
+                    </div>
+                    <div class="ahgmh-modal-footer">
+                        <button type="button" class="button button-secondary ahgmh-modal-close">
+                            Abbrechen                        </button>
+                        <button type="button" class="button button-primary" id="save-limits-config">
+                            Limits speichern                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        

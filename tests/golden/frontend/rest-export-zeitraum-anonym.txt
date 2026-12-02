@@ -1,0 +1,11 @@
+== GET /ahgmh/v1/export als anonym
+Parameter: {"from_date":"2026-06-01","to_date":"2026-08-31"}
+Status: 401
+== Antwort
+{
+    "code": "rest_forbidden",
+    "message": "Sorry, you are not allowed to do that.",
+    "data": {
+        "status": 401
+    }
+}

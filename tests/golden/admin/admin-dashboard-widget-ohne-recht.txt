@@ -1,0 +1,1 @@
+Plugin-Widgets fuer obmann_rot (ohne manage_options): (keine)

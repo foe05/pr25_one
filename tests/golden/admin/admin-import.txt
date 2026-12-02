@@ -1,0 +1,151 @@
+== Seite abschussplan-hgmh-import GET (keine) als admin
+        <div class="wrap ahgmh-admin-modern">
+            <h1 class="ahgmh-page-title">
+                <span class="dashicons dashicons-download"></span>
+                Export            </h1>
+            <div class="ahgmh-tab-content">
+                        <div class="ahgmh-card">
+            <div class="ahgmh-card-header">
+                <h2><i class="dashicons dashicons-download"></i> CSV Export (Admin-Bereich)</h2>
+                <p class="description">Hier können Sie gezielt CSV-Exports erstellen und herunterladen.</p>
+            </div>
+            <div class="ahgmh-card-content">
+                
+                <!-- Export Form -->
+                <form id="admin-csv-export-form" class="ahgmh-export-form">
+                    <div class="ahgmh-form-grid">
+                        <div class="ahgmh-form-group">
+                            <label for="export_species">Wildart</label>
+                            <select name="export_species" id="export_species">
+                                <option value="">Alle Wildarten</option>
+                                <option value="Rotwild">Rotwild</option><option value="Damwild">Damwild</option><option value="Rehwild Süd">Rehwild Süd</option>                            </select>
+                        </div>
+                        
+                        <div class="ahgmh-form-group">
+                            <label for="export_meldegruppe">Meldegruppe</label>
+                            <select name="export_meldegruppe" id="export_meldegruppe">
+                                <option value="">Alle Meldegruppen</option>
+                                <option value="Höhenzug">Höhenzug</option><option value="Nord">Nord</option><option value="Nord (alt)">Nord (alt)</option><option value="Ost">Ost</option><option value="Süd">Süd</option><option value="Talgrund">Talgrund</option><option value="West">West</option>                            </select>
+                        </div>
+                        
+                        <div class="ahgmh-form-group">
+                            <label for="export_from">Von Datum</label>
+                            <input type="date" name="export_from" id="export_from" class="regular-text">
+                        </div>
+                        
+                        <div class="ahgmh-form-group">
+                            <label for="export_to">Bis Datum</label>
+                            <input type="date" name="export_to" id="export_to" class="regular-text">
+                        </div>
+                    </div>
+                    
+                    <div class="ahgmh-form-actions">
+                        <button type="button" onclick="generateExportURL()" class="button button-secondary">
+                            <i class="dashicons dashicons-admin-links"></i>
+                            Export URL generieren
+                        </button>
+                        <button type="button" onclick="downloadCSVDirect()" class="button button-primary">
+                            <i class="dashicons dashicons-download"></i>
+                            Direkter Download
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Generated URLs Display -->
+                <div class="ahgmh-export-urls" id="export-urls-section" style="display: none;">
+                    <h3>Generierte Export-URLs</h3>
+                    <div class="ahgmh-url-display">
+                        <label>CSV Export URL:</label>
+                        <div class="ahgmh-url-container">
+                            <input type="text" id="generated-csv-url" readonly class="regular-text code">
+                            <button type="button" onclick="copyToClipboard('generated-csv-url')" class="button">
+                                <i class="dashicons dashicons-admin-page"></i>
+                                Kopieren
+                            </button>
+                        </div>
+                    </div>
+                    <p class="description">
+                        Diese URLs sind <strong>öffentlich zugänglich</strong> ohne Anmeldung. 
+                        Sie können direkt an Personen weitergegeben werden, die Zugriff auf die Daten benötigen.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Export Configuration -->
+        <div class="ahgmh-card" style="margin-top: 20px;">
+            <div class="ahgmh-card-header">
+                <h2><i class="dashicons dashicons-admin-settings"></i> Export-Konfiguration</h2>
+            </div>
+            <div class="ahgmh-card-content">
+                <div class="ahgmh-form-row">
+                    <label for="export_filename_pattern">Dateiname-Muster:</label>
+                    <input type="text"
+                           id="export_filename_pattern"
+                           name="export_filename_pattern"
+                           value="abschussplan_{species}_{date}"
+                           placeholder="abschussplan_{species}_{date}"
+                           class="regular-text">
+                    <p class="description">
+                        Verfügbare Platzhalter: {species} (Wildart), {date} (YYYY-MM-DD), {datetime} (YYYY-MM-DD_HH-MM)                    </p>
+                </div>
+
+                <div class="ahgmh-form-row">
+                    <label>
+                        <input type="checkbox"
+                               id="export_include_time"
+                               name="export_include_time"
+                               >
+                        Uhrzeit in Dateinamen einschließen                    </label>
+                </div>
+
+                <button type="button" class="button" id="save_export_config">
+                    Export-Einstellungen speichern                </button>
+            </div>
+        </div>
+
+        <script>
+        function generateExportURL() {
+            var baseUrl = 'http://example.org/wp-admin/admin-ajax.php';
+            var params = new URLSearchParams();
+            params.append('action', 'export_abschuss_csv');
+            
+            var species = document.getElementById('export_species').value;
+            var meldegruppe = document.getElementById('export_meldegruppe').value;
+            var from = document.getElementById('export_from').value;
+            var to = document.getElementById('export_to').value;
+            
+            if (species) params.append('species', species);
+            if (meldegruppe) params.append('meldegruppe', meldegruppe);
+            if (from) params.append('from', from);
+            if (to) params.append('to', to);
+            
+            var fullUrl = baseUrl + '?' + params.toString();
+            
+            document.getElementById('generated-csv-url').value = fullUrl;
+            document.getElementById('export-urls-section').style.display = 'block';
+        }
+        
+        function downloadCSVDirect() {
+            generateExportURL();
+            var url = document.getElementById('generated-csv-url').value;
+            window.open(url, '_blank');
+        }
+        
+        function copyToClipboard(elementId) {
+            var element = document.getElementById(elementId);
+            element.select();
+            document.execCommand('copy');
+            
+            // Show notification
+            if (typeof showNotification === 'function') {
+                showNotification('URL in Zwischenablage kopiert!', 'success');
+            } else {
+                alert('URL in Zwischenablage kopiert!');
+            }
+        }
+        </script>
+                    </div>
+        </div>
+        

@@ -1,0 +1,49 @@
+== GET /ahgmh/v1/summary als obmann_rot
+Parameter: {"species":"Rotwild"}
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": {
+        "species": "Rotwild",
+        "meldegruppe": null,
+        "categories": [
+            "Wildkalb (AK0)",
+            "Schmaltier (AK 1)",
+            "Alttier (AK 2)",
+            "Hirschkalb (AK 0)",
+            "Schmalspießer (AK1)",
+            "Junger Hirsch (AK 2)",
+            "Mittelalter Hirsch (AK 3)",
+            "Alter Hirsch (AK 4)"
+        ],
+        "limits": {
+            "Wildkalb (AK0)": 6,
+            "Schmaltier (AK 1)": 6,
+            "Alttier (AK 2)": 5,
+            "Hirschkalb (AK 0)": 5,
+            "Schmalspießer (AK1)": 4,
+            "Junger Hirsch (AK 2)": 2,
+            "Mittelalter Hirsch (AK 3)": 1,
+            "Alter Hirsch (AK 4)": 1
+        },
+        "counts": {
+            "Schmaltier (AK 1)": 5,
+            "Wildkalb (AK0)": 3,
+            "Hirschkalb (AK 0)": 3,
+            "Alttier (AK 2)": 2,
+            "Schmalspießer (AK1)": 2,
+            "Junger Hirsch (AK 2)": 2
+        },
+        "allow_exceeding": {
+            "Wildkalb (AK0)": false,
+            "Schmaltier (AK 1)": false,
+            "Alttier (AK 2)": false,
+            "Hirschkalb (AK 0)": false,
+            "Schmalspießer (AK1)": false,
+            "Junger Hirsch (AK 2)": false,
+            "Mittelalter Hirsch (AK 3)": false,
+            "Alter Hirsch (AK 4)": false
+        }
+    }
+}

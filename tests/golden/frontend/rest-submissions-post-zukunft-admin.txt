@@ -1,0 +1,13 @@
+== POST /ahgmh/v1/submissions als admin
+Parameter: {"date":"2026-12-02","species":"Rotwild","category":"Alttier (AK 2)","wus":"1234567","jagdbezirk":"Eichenhain","bemerkung":"REST-Test","interne_notiz":"intern"}
+Status: 400
+== Antwort
+{
+    "code": "invalid_date",
+    "message": "Das Datum darf nicht in der Zukunft liegen",
+    "data": {
+        "status": 400
+    }
+}
+== Aenderungen dump_state()
+(keine)

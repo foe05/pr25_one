@@ -1,0 +1,22 @@
+== GET /ahgmh/v1/user/profile als obmann_rot
+Parameter: (keine)
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": {
+        "id": 1002,
+        "username": "obmann_rot",
+        "display_name": "Otto Rot",
+        "email": "obmann.rot@example.org",
+        "role": "obmann",
+        "wildarten": [
+            "Rotwild"
+        ],
+        "capabilities": {
+            "can_create_submissions": true,
+            "can_export": true,
+            "can_manage_settings": false
+        }
+    }
+}

@@ -1,0 +1,20 @@
+== GET /ahgmh/v1/user/profile als admin
+Parameter: (keine)
+Status: 200
+== Antwort
+{
+    "success": true,
+    "data": {
+        "id": 1001,
+        "username": "vorstand",
+        "display_name": "Vera Vorstand",
+        "email": "vorstand@example.org",
+        "role": "vorstand",
+        "wildarten": [],
+        "capabilities": {
+            "can_create_submissions": true,
+            "can_export": true,
+            "can_manage_settings": true
+        }
+    }
+}

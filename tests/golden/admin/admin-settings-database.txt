@@ -1,0 +1,187 @@
+== Seite abschussplan-hgmh-settings GET tab=database als admin
+        <div class="wrap ahgmh-admin-modern">
+            <h1 class="ahgmh-page-title">
+                <span class="dashicons dashicons-admin-settings"></span>
+                Einstellungen            </h1>
+
+            <nav class="nav-tab-wrapper">
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-settings&#038;tab=database"
+                   class="nav-tab nav-tab-active">
+                    Datenbank                </a>
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-settings&#038;tab=logging"
+                   class="nav-tab ">
+                    Logging                </a>
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-settings&#038;tab=migrations"
+                   class="nav-tab ">
+                    Migrationen                </a>
+            </nav>
+
+            <!-- Tab Content -->
+            <div class="ahgmh-tab-content">
+                        <div class="ahgmh-panel">
+            <h2>Datenbank-Verwaltung</h2>
+            
+            <!-- Database Status -->
+            <div class="ahgmh-settings-section">
+                <h3>Datenbank-Status</h3>
+                <table class="form-table">
+                    <tr>
+                        <th scope="row">Tabellen-Status</th>
+                        <td>
+                            <span class="dashicons dashicons-yes-alt" style="color: green;"></span>
+                            Datenbanktabellen sind aktiv                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Gesamte Datensätze</th>
+                        <td>26 Meldungen</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Aktive Benutzer</th>
+                        <td>8 Benutzer</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Database Management Actions -->
+            <div class="ahgmh-settings-section">
+                <h3>Datenverwaltung</h3>
+                <p class="description">
+                    Achtung: Diese Aktionen können nicht rückgängig gemacht werden. Erstellen Sie vor der Durchführung ein Backup.                </p>
+                
+                <div class="ahgmh-danger-zone">
+                    <h4>Gefährliche Aktionen</h4>
+                    
+                    <div class="danger-action">
+                        <h5>Alle Meldungen löschen</h5>
+                        <p>Löscht alle Meldungen aus der Datenbank. Jagdbezirke bleiben erhalten.</p>
+                        <button class="button button-secondary ahgmh-danger-btn" 
+                                data-action="delete_all_submissions" 
+                                data-confirm="Sind Sie sicher? Alle Meldungen werden unwiderruflich gelöscht!">
+                            <span class="dashicons dashicons-trash"></span>
+                            Alle Meldungen löschen                        </button>
+                    </div>
+
+                    <div class="danger-action">
+                        <h5>Meldungen nach Wildart löschen</h5>
+                        <p>Löscht alle Meldungen einer bestimmten Wildart.</p>
+                        <div style="margin-bottom: 10px;">
+                            <select id="ahgmh-species-select">
+                                <option value="">Wildart auswählen...</option>
+                                                                    <option value="Rotwild">Rotwild</option>
+                                                                    <option value="Damwild">Damwild</option>
+                                                                    <option value="Rehwild Süd">Rehwild Süd</option>
+                                                            </select>
+                        </div>
+                        <button class="button button-secondary ahgmh-danger-btn" 
+                                data-action="delete_species_submissions" 
+                                data-confirm="Sind Sie sicher? Alle Meldungen dieser Wildart werden unwiderruflich gelöscht!">
+                            <span class="dashicons dashicons-trash"></span>
+                            Wildart-Meldungen löschen                        </button>
+                    </div>
+
+                    <div class="danger-action">
+                        <h5>Meldungen nach Datumsbereich löschen</h5>
+                        <p>Löscht alle Meldungen zwischen den ausgewählten Daten (inklusive).</p>
+                        <div style="margin-bottom: 15px;">
+                            <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                                <div>
+                                    <label for="ahgmh-date-from" style="display: block; margin-bottom: 5px; font-weight: 600;">
+                                        Von:                                    </label>
+                                    <input type="date" 
+                                           id="ahgmh-date-from" 
+                                           class="regular-text ahgmh-datepicker"
+                                           style="width: 150px;">
+                                </div>
+                                <div>
+                                    <label for="ahgmh-date-to" style="display: block; margin-bottom: 5px; font-weight: 600;">
+                                        Bis:                                    </label>
+                                    <input type="date" 
+                                           id="ahgmh-date-to" 
+                                           class="regular-text ahgmh-datepicker"
+                                           style="width: 150px;">
+                                </div>
+                            </div>
+                            <p class="description" style="margin-top: 8px;">
+                                Beide Felder müssen ausgefüllt werden. Das &quot;Von&quot;-Datum darf nicht nach dem &quot;Bis&quot;-Datum liegen.                            </p>
+                        </div>
+                        <button class="button button-secondary ahgmh-danger-btn" 
+                                data-action="delete_daterange_submissions" 
+                                data-confirm="Sind Sie sicher? Alle Meldungen im ausgewählten Datumsbereich werden unwiderruflich gelöscht!">
+                            <span class="dashicons dashicons-trash"></span>
+                            Meldungen im Datumsbereich löschen                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Rename -->
+            <div class="ahgmh-settings-section">
+                <h3>Datenbankentabelle umbenennen</h3>
+                <div class="ahgmh-danger-zone">
+                    <p class="description">
+                        <strong>Warnung:</strong>
+                        Das Umbenennen der Datenbanktabelle kann zu Datenverlust führen. Erstellen Sie unbedingt ein Backup vor dieser Aktion!                    </p>
+                    
+                    <form id="ahgmh-rename-table-form" class="ahgmh-form">
+                        <table class="form-table">
+                            <tr>
+                                <th scope="row">
+                                    <label for="current_table_name">Aktuelle Tabelle</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="current_table_name" value="wptests_hgmh_submissions_v2" readonly class="regular-text">
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">
+                                    <label for="new_table_name">Neuer Tabellenname</label>
+                                </th>
+                                <td>
+                                    <input type="text" id="new_table_name" name="new_table_name" class="regular-text" placeholder="wp_ahgmh_submissions_new">
+                                    <p class="description">Neuer Name für die Datenbanktabelle (ohne Prefix)</p>
+                                </td>
+                            </tr>
+                        </table>
+                        
+                        <p class="submit">
+                            <button type="submit" class="button button-secondary ahgmh-danger-btn">
+                                <span class="dashicons dashicons-admin-tools"></span>
+                                Tabelle umbenennen                            </button>
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Backup Information -->
+            <div class="ahgmh-settings-section">
+                <h3>Backup &amp; Export</h3>
+                <p>Erstellen Sie regelmäßig Backups Ihrer Daten:</p>
+                
+                <button class="button button-primary ahgmh-export-btn" data-format="csv" data-species="">
+                    <span class="dashicons dashicons-download"></span>
+                    Vollständiges Backup (CSV)                </button>
+            </div>
+        </div>
+                    </div>
+            
+            <!-- Limits Configuration Modal (available on all tabs) -->
+            <div id="limits-config-modal" class="ahgmh-modal" style="display: none;">
+                <div class="ahgmh-modal-content">
+                    <div class="ahgmh-modal-header">
+                        <h3>Limits für Meldegruppe konfigurieren</h3>
+                        <button type="button" class="ahgmh-modal-close">&times;</button>
+                    </div>
+                    <div class="ahgmh-modal-body">
+                        <div id="limits-config-content">
+                            <!-- Content will be loaded dynamically -->
+                        </div>
+                    </div>
+                    <div class="ahgmh-modal-footer">
+                        <button type="button" class="button button-secondary ahgmh-modal-close">
+                            Abbrechen                        </button>
+                        <button type="button" class="button button-primary" id="save-limits-config">
+                            Limits speichern                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        

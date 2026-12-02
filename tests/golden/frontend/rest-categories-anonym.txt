@@ -1,0 +1,11 @@
+== GET /ahgmh/v1/categories als anonym
+Parameter: (keine)
+Status: 400
+== Antwort
+{
+    "code": "missing_species",
+    "message": "Parameter \"species\" ist erforderlich",
+    "data": {
+        "status": 400
+    }
+}

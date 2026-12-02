@@ -1,0 +1,700 @@
+== Seite abschussplan-hgmh-wildarten GET tab=config&wildart=Rehwild+S%C3%BCd als admin
+        <div class="wrap ahgmh-admin-modern">
+            <h1 class="ahgmh-page-title">
+                <span class="dashicons dashicons-admin-network"></span>
+                Wildarten konfigurieren            </h1>
+
+            <nav class="nav-tab-wrapper">
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-wildarten&#038;tab=config"
+                   class="nav-tab nav-tab-active">
+                    Konfiguration                </a>
+                <a href="http://example.org/wp-admin/admin.php?page=abschussplan-hgmh-wildarten&#038;tab=jagdbezirke"
+                   class="nav-tab ">
+                    Jagdbezirke                </a>
+            </nav>
+
+            <div class="ahgmh-tab-content">
+                        <div class="ahgmh-panel ahgmh-wildart-config">
+            <h2 class="panel-title">
+                <span class="dashicons dashicons-admin-network"></span>
+                Wildarten-Konfiguration            </h2>
+            <p class="panel-description">
+                Konfigurieren Sie wildartspezifische Kategorien und Meldegruppen. Wählen Sie eine Wildart aus der linken Sidebar um deren Einstellungen zu bearbeiten.            </p>
+
+            <div class="ahgmh-master-detail-container">
+                <!-- Left Sidebar - Wildart Navigation -->
+                <div class="ahgmh-master-sidebar">
+                    <div class="sidebar-header">
+                        <h3>Wildarten</h3>
+                        <button type="button" class="button button-primary" id="add-new-wildart">
+                            <span class="dashicons dashicons-plus-alt"></span>
+                            Neue Wildart                        </button>
+                    </div>
+                    <div class="wildart-list" id="wildart-navigation">
+                                                <div class="wildart-item active" 
+                             data-wildart="Rotwild">
+                            <span class="wildart-name">Rotwild</span>
+                            <button type="button" class="wildart-delete" data-wildart="Rotwild">
+                                <span class="dashicons dashicons-trash"></span>
+                            </button>
+                        </div>
+                                                <div class="wildart-item " 
+                             data-wildart="Damwild">
+                            <span class="wildart-name">Damwild</span>
+                            <button type="button" class="wildart-delete" data-wildart="Damwild">
+                                <span class="dashicons dashicons-trash"></span>
+                            </button>
+                        </div>
+                                                <div class="wildart-item " 
+                             data-wildart="Rehwild Süd">
+                            <span class="wildart-name">Rehwild Süd</span>
+                            <button type="button" class="wildart-delete" data-wildart="Rehwild Süd">
+                                <span class="dashicons dashicons-trash"></span>
+                            </button>
+                        </div>
+                                            </div>
+                    
+                    <!-- New wildart inline form -->
+                    <div class="new-wildart-form" id="new-wildart-form" style="display: none;">
+                        <input type="text" id="new-wildart-name" placeholder="Wildart Name...">
+                        <div class="form-buttons">
+                            <button type="button" class="button button-primary" id="save-new-wildart">
+                                Speichern                            </button>
+                            <button type="button" class="button" id="cancel-new-wildart">
+                                Abbrechen                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Detail Configuration -->
+                <div class="ahgmh-detail-panel">
+                    <div id="wildart-detail-content">
+                        <!-- Content will be loaded dynamically -->
+                                <div class="wildart-detail-header">
+            <h2>Konfiguration für Rotwild</h2>
+        </div>
+
+        <!-- Overview Dashboard -->
+        <div class="wildart-overview-box">
+            <h3>📊 Rotwild - Übersicht</h3>
+            <div class="overview-stats">
+                <div class="stat-item">
+                    <span class="label">Gesamt-Ist:</span>
+                    <span class="value">12/0</span>
+                    <span class="status-indicator status-low">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Aktive Meldegruppen:</span>
+                    <span class="value">3</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Kategorien:</span>
+                    <span class="value">8</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="wildart-config-columns">
+            <!-- Categories Box -->
+            <div class="config-box categories-box">
+                <h3>📋 Kategorien für Rotwild</h3>
+                <div class="config-items" id="categories-list">
+                                        <div class="config-item">
+                        <input type="text" value="Wildkalb (AK0)" class="category-input" data-original="Wildkalb (AK0)">
+                        <button type="button" class="remove-item" data-type="category" data-value="Wildkalb (AK0)">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                        <div class="config-item">
+                        <input type="text" value="Schmaltier (AK 1)" class="category-input" data-original="Schmaltier (AK 1)">
+                        <button type="button" class="remove-item" data-type="category" data-value="Schmaltier (AK 1)">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                        <div class="config-item">
+                        <input type="text" value="Alttier (AK 2)" class="category-input" data-original="Alttier (AK 2)">
+                        <button type="button" class="remove-item" data-type="category" data-value="Alttier (AK 2)">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                        <div class="config-item">
+                        <input type="text" value="Hirschkalb (AK 0)" class="category-input" data-original="Hirschkalb (AK 0)">
+                        <button type="button" class="remove-item" data-type="category" data-value="Hirschkalb (AK 0)">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                        <div class="config-item">
+                        <input type="text" value="Schmalspießer (AK1)" class="category-input" data-original="Schmalspießer (AK1)">
+                        <button type="button" class="remove-item" data-type="category" data-value="Schmalspießer (AK1)">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                        <div class="config-item">
+                        <input type="text" value="Junger Hirsch (AK 2)" class="category-input" data-original="Junger Hirsch (AK 2)">
+                        <button type="button" class="remove-item" data-type="category" data-value="Junger Hirsch (AK 2)">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                        <div class="config-item">
+                        <input type="text" value="Mittelalter Hirsch (AK 3)" class="category-input" data-original="Mittelalter Hirsch (AK 3)">
+                        <button type="button" class="remove-item" data-type="category" data-value="Mittelalter Hirsch (AK 3)">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                        <div class="config-item">
+                        <input type="text" value="Alter Hirsch (AK 4)" class="category-input" data-original="Alter Hirsch (AK 4)">
+                        <button type="button" class="remove-item" data-type="category" data-value="Alter Hirsch (AK 4)">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                    </div>
+                <div class="add-new-item">
+                    <input type="text" id="new-category-input" placeholder="Neue Kategorie...">
+                    <button type="button" class="button button-primary" id="add-category">
+                        <span class="dashicons dashicons-plus-alt"></span>
+                        Kategorie hinzufügen                    </button>
+                </div>
+                <button type="button" class="button button-primary save-categories" data-wildart="Rotwild">
+                    Kategorien speichern                </button>
+            </div>
+
+            <!-- Meldegruppen Box -->
+            <div class="config-box meldegruppen-box">
+                <h3>👥 Meldegruppen für Rotwild</h3>
+                <div class="config-items" id="meldegruppen-list">
+                                        <div class="config-item">
+                        <input type="text" value="Nord" class="meldegruppe-input" data-original="Nord">
+                        <button type="button" class="remove-item" data-type="meldegruppe" data-value="Nord">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                        <div class="config-item">
+                        <input type="text" value="Süd" class="meldegruppe-input" data-original="Süd">
+                        <button type="button" class="remove-item" data-type="meldegruppe" data-value="Süd">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                        <div class="config-item">
+                        <input type="text" value="Nord (alt)" class="meldegruppe-input" data-original="Nord (alt)">
+                        <button type="button" class="remove-item" data-type="meldegruppe" data-value="Nord (alt)">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                                    </div>
+                <div class="add-new-item">
+                    <input type="text" id="new-meldegruppe-input" placeholder="Neue Meldegruppe...">
+                    <button type="button" class="button button-primary" id="add-meldegruppe">
+                        <span class="dashicons dashicons-plus-alt"></span>
+                        Meldegruppe hinzufügen                    </button>
+                </div>
+                <button type="button" class="button button-primary save-meldegruppen" data-wildart="Rotwild">
+                    Meldegruppen speichern                </button>
+            </div>
+        </div>
+        
+        <!-- Limits Configuration Section -->
+                
+        <div class="limits-config-section">
+            <h3>⚙️ Limits-Konfiguration für Rotwild</h3>
+            
+            <!-- Limit Mode Selector -->
+            <div class="limit-mode-selector">
+                <h4>Limit-Modus:</h4>
+                <label>
+                    <input type="radio" name="limit_mode_Rotwild" value="meldegruppen_specific" 
+                            checked='checked'                           class="limit-mode-radio" data-wildart="Rotwild">
+                    Meldegruppen-spezifische Limits                </label>
+                <label>
+                    <input type="radio" name="limit_mode_Rotwild" value="hegegemeinschaft_total" 
+                                                      class="limit-mode-radio" data-wildart="Rotwild">
+                    Gesamt-Hegegemeinschaft Limits                </label>
+            </div>
+            
+            <!-- Meldegruppen-specific Limits Matrix -->
+            <div class="limits-matrix meldegruppen-specific" id="meldegruppen-limits-Rotwild" 
+                 style="display: block">
+                <h4>📋 Abschuss-Limits für Rotwild (Meldegruppen-spezifisch)</h4>
+                
+                <table class="ahgmh-limits-table">
+                    <thead>
+                        <tr>
+                            <th>SOLL-WERTE</th>
+                                                            <th>Nord</th>
+                                                            <th>Süd</th>
+                                                            <th>Nord (alt)</th>
+                                                        <th>GESAMT-SOLL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                <tr>
+                            <td><strong>Wildkalb (AK0)</strong></td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord][Wildkalb (AK0)]" 
+                                    value="3"
+                                    data-meldegruppe="Nord"
+                                    data-kategorie="Wildkalb (AK0)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Süd][Wildkalb (AK0)]" 
+                                    value="2"
+                                    data-meldegruppe="Süd"
+                                    data-kategorie="Wildkalb (AK0)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord (alt)][Wildkalb (AK0)]" 
+                                    value="1"
+                                    data-meldegruppe="Nord (alt)"
+                                    data-kategorie="Wildkalb (AK0)"
+                                            class="limit-input" />
+                                </td>
+                                                        <td class="gesamt-cell" id="gesamt_wildkalb__ak0_">
+                                6                            </td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Schmaltier (AK 1)</strong></td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord][Schmaltier (AK 1)]" 
+                                    value="4"
+                                    data-meldegruppe="Nord"
+                                    data-kategorie="Schmaltier (AK 1)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Süd][Schmaltier (AK 1)]" 
+                                    value="2"
+                                    data-meldegruppe="Süd"
+                                    data-kategorie="Schmaltier (AK 1)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord (alt)][Schmaltier (AK 1)]" 
+                                    value="0"
+                                    data-meldegruppe="Nord (alt)"
+                                    data-kategorie="Schmaltier (AK 1)"
+                                            class="limit-input" />
+                                </td>
+                                                        <td class="gesamt-cell" id="gesamt_schmaltier__ak_1_">
+                                6                            </td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Alttier (AK 2)</strong></td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord][Alttier (AK 2)]" 
+                                    value="2"
+                                    data-meldegruppe="Nord"
+                                    data-kategorie="Alttier (AK 2)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Süd][Alttier (AK 2)]" 
+                                    value="3"
+                                    data-meldegruppe="Süd"
+                                    data-kategorie="Alttier (AK 2)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord (alt)][Alttier (AK 2)]" 
+                                    value="0"
+                                    data-meldegruppe="Nord (alt)"
+                                    data-kategorie="Alttier (AK 2)"
+                                            class="limit-input" />
+                                </td>
+                                                        <td class="gesamt-cell" id="gesamt_alttier__ak_2_">
+                                5                            </td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Hirschkalb (AK 0)</strong></td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord][Hirschkalb (AK 0)]" 
+                                    value="3"
+                                    data-meldegruppe="Nord"
+                                    data-kategorie="Hirschkalb (AK 0)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Süd][Hirschkalb (AK 0)]" 
+                                    value="2"
+                                    data-meldegruppe="Süd"
+                                    data-kategorie="Hirschkalb (AK 0)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord (alt)][Hirschkalb (AK 0)]" 
+                                    value="0"
+                                    data-meldegruppe="Nord (alt)"
+                                    data-kategorie="Hirschkalb (AK 0)"
+                                            class="limit-input" />
+                                </td>
+                                                        <td class="gesamt-cell" id="gesamt_hirschkalb__ak_0_">
+                                5                            </td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Schmalspießer (AK1)</strong></td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord][Schmalspießer (AK1)]" 
+                                    value="2"
+                                    data-meldegruppe="Nord"
+                                    data-kategorie="Schmalspießer (AK1)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Süd][Schmalspießer (AK1)]" 
+                                    value="1"
+                                    data-meldegruppe="Süd"
+                                    data-kategorie="Schmalspießer (AK1)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord (alt)][Schmalspießer (AK1)]" 
+                                    value="1"
+                                    data-meldegruppe="Nord (alt)"
+                                    data-kategorie="Schmalspießer (AK1)"
+                                            class="limit-input" />
+                                </td>
+                                                        <td class="gesamt-cell" id="gesamt_schmalspie__er__ak1_">
+                                4                            </td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Junger Hirsch (AK 2)</strong></td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord][Junger Hirsch (AK 2)]" 
+                                    value="1"
+                                    data-meldegruppe="Nord"
+                                    data-kategorie="Junger Hirsch (AK 2)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Süd][Junger Hirsch (AK 2)]" 
+                                    value="1"
+                                    data-meldegruppe="Süd"
+                                    data-kategorie="Junger Hirsch (AK 2)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord (alt)][Junger Hirsch (AK 2)]" 
+                                    value="0"
+                                    data-meldegruppe="Nord (alt)"
+                                    data-kategorie="Junger Hirsch (AK 2)"
+                                            class="limit-input" />
+                                </td>
+                                                        <td class="gesamt-cell" id="gesamt_junger_hirsch__ak_2_">
+                                2                            </td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Mittelalter Hirsch (AK 3)</strong></td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord][Mittelalter Hirsch (AK 3)]" 
+                                    value="1"
+                                    data-meldegruppe="Nord"
+                                    data-kategorie="Mittelalter Hirsch (AK 3)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Süd][Mittelalter Hirsch (AK 3)]" 
+                                    value="0"
+                                    data-meldegruppe="Süd"
+                                    data-kategorie="Mittelalter Hirsch (AK 3)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord (alt)][Mittelalter Hirsch (AK 3)]" 
+                                    value="0"
+                                    data-meldegruppe="Nord (alt)"
+                                    data-kategorie="Mittelalter Hirsch (AK 3)"
+                                            class="limit-input" />
+                                </td>
+                                                        <td class="gesamt-cell" id="gesamt_mittelalter_hirsch__ak_3_">
+                                1                            </td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Alter Hirsch (AK 4)</strong></td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord][Alter Hirsch (AK 4)]" 
+                                    value="0"
+                                    data-meldegruppe="Nord"
+                                    data-kategorie="Alter Hirsch (AK 4)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Süd][Alter Hirsch (AK 4)]" 
+                                    value="1"
+                                    data-meldegruppe="Süd"
+                                    data-kategorie="Alter Hirsch (AK 4)"
+                                            class="limit-input" />
+                                </td>
+                                                            <td>
+                                    <input type="number" 
+                                    name="limit[Rotwild][Nord (alt)][Alter Hirsch (AK 4)]" 
+                                    value="0"
+                                    data-meldegruppe="Nord (alt)"
+                                    data-kategorie="Alter Hirsch (AK 4)"
+                                            class="limit-input" />
+                                </td>
+                                                        <td class="gesamt-cell" id="gesamt_alter_hirsch__ak_4_">
+                                1                            </td>
+                        </tr>
+                                            </tbody>
+                </table>
+                
+                <!-- IST-WERTE & STATUS (Read-only, Live-Daten) -->
+                <h4>IST-WERTE &amp; STATUS:</h4>
+                <table class="ahgmh-ist-table">
+                    <thead>
+                        <tr>
+                            <th>IST-WERTE</th>
+                                                            <th>Nord</th>
+                                                            <th>Süd</th>
+                                                            <th>Nord (alt)</th>
+                                                        <th>GESAMT-IST</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                <tr>
+                            <td><strong>Wildkalb (AK0)</strong></td>
+                                                            <td>1</td>
+                                                            <td>1</td>
+                                                            <td>0</td>
+                                                        <td><strong>2</strong></td>
+                            <td><span class="status-badge status-good">33.3%</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Schmaltier (AK 1)</strong></td>
+                                                            <td>2</td>
+                                                            <td>1</td>
+                                                            <td>0</td>
+                                                        <td><strong>3</strong></td>
+                            <td><span class="status-badge status-good">50%</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Alttier (AK 2)</strong></td>
+                                                            <td>0</td>
+                                                            <td>2</td>
+                                                            <td>0</td>
+                                                        <td><strong>2</strong></td>
+                            <td><span class="status-badge status-good">40%</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Hirschkalb (AK 0)</strong></td>
+                                                            <td>1</td>
+                                                            <td>1</td>
+                                                            <td>0</td>
+                                                        <td><strong>2</strong></td>
+                            <td><span class="status-badge status-good">40%</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Schmalspießer (AK1)</strong></td>
+                                                            <td>0</td>
+                                                            <td>1</td>
+                                                            <td>1</td>
+                                                        <td><strong>2</strong></td>
+                            <td><span class="status-badge status-good">50%</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Junger Hirsch (AK 2)</strong></td>
+                                                            <td>1</td>
+                                                            <td>0</td>
+                                                            <td>0</td>
+                                                        <td><strong>1</strong></td>
+                            <td><span class="status-badge status-good">50%</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Mittelalter Hirsch (AK 3)</strong></td>
+                                                            <td>0</td>
+                                                            <td>0</td>
+                                                            <td>0</td>
+                                                        <td><strong>0</strong></td>
+                            <td><span class="status-badge status-good">0%</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Alter Hirsch (AK 4)</strong></td>
+                                                            <td>0</td>
+                                                            <td>0</td>
+                                                            <td>0</td>
+                                                        <td><strong>0</strong></td>
+                            <td><span class="status-badge status-good">0%</span></td>
+                        </tr>
+                                            </tbody>
+                </table>
+            </div>
+            
+            <!-- Hegegemeinschaft Total Limits (Simplified Mode - no complex breakdown) -->
+            <div class="limits-matrix hegegemeinschaft-total" id="hegegemeinschaft-limits-Rotwild" 
+                 style="display: none">
+                <h4>🎯 Abschuss-Limits für Rotwild (Gesamt-Hegegemeinschaft)</h4>
+                
+                <table class="ahgmh-limits-table">
+                    <thead>
+                        <tr>
+                            <th>Kategorie</th>
+                            <th>Gesamt-Limit (SOLL)</th>
+                            <th>Aktuell (IST)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                <tr>
+                            <td><strong>Wildkalb (AK0)</strong></td>
+                            <td>
+                                <input type="number" 
+                                       name="total_limit[Rotwild][Wildkalb (AK0)]" 
+                                       value=""
+                                       data-kategorie="Wildkalb (AK0)"
+                                       data-meldegruppe="total"
+                                       class="limit-input total-limit-input" 
+                                       min="0" 
+                                       placeholder="0" />
+                            </td>
+                            <td><strong>2</strong></td>
+                            <td><span class="status-badge status-unknown">-</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Schmaltier (AK 1)</strong></td>
+                            <td>
+                                <input type="number" 
+                                       name="total_limit[Rotwild][Schmaltier (AK 1)]" 
+                                       value=""
+                                       data-kategorie="Schmaltier (AK 1)"
+                                       data-meldegruppe="total"
+                                       class="limit-input total-limit-input" 
+                                       min="0" 
+                                       placeholder="0" />
+                            </td>
+                            <td><strong>3</strong></td>
+                            <td><span class="status-badge status-unknown">-</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Alttier (AK 2)</strong></td>
+                            <td>
+                                <input type="number" 
+                                       name="total_limit[Rotwild][Alttier (AK 2)]" 
+                                       value=""
+                                       data-kategorie="Alttier (AK 2)"
+                                       data-meldegruppe="total"
+                                       class="limit-input total-limit-input" 
+                                       min="0" 
+                                       placeholder="0" />
+                            </td>
+                            <td><strong>2</strong></td>
+                            <td><span class="status-badge status-unknown">-</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Hirschkalb (AK 0)</strong></td>
+                            <td>
+                                <input type="number" 
+                                       name="total_limit[Rotwild][Hirschkalb (AK 0)]" 
+                                       value=""
+                                       data-kategorie="Hirschkalb (AK 0)"
+                                       data-meldegruppe="total"
+                                       class="limit-input total-limit-input" 
+                                       min="0" 
+                                       placeholder="0" />
+                            </td>
+                            <td><strong>2</strong></td>
+                            <td><span class="status-badge status-unknown">-</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Schmalspießer (AK1)</strong></td>
+                            <td>
+                                <input type="number" 
+                                       name="total_limit[Rotwild][Schmalspießer (AK1)]" 
+                                       value=""
+                                       data-kategorie="Schmalspießer (AK1)"
+                                       data-meldegruppe="total"
+                                       class="limit-input total-limit-input" 
+                                       min="0" 
+                                       placeholder="0" />
+                            </td>
+                            <td><strong>2</strong></td>
+                            <td><span class="status-badge status-unknown">-</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Junger Hirsch (AK 2)</strong></td>
+                            <td>
+                                <input type="number" 
+                                       name="total_limit[Rotwild][Junger Hirsch (AK 2)]" 
+                                       value=""
+                                       data-kategorie="Junger Hirsch (AK 2)"
+                                       data-meldegruppe="total"
+                                       class="limit-input total-limit-input" 
+                                       min="0" 
+                                       placeholder="0" />
+                            </td>
+                            <td><strong>1</strong></td>
+                            <td><span class="status-badge status-unknown">-</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Mittelalter Hirsch (AK 3)</strong></td>
+                            <td>
+                                <input type="number" 
+                                       name="total_limit[Rotwild][Mittelalter Hirsch (AK 3)]" 
+                                       value=""
+                                       data-kategorie="Mittelalter Hirsch (AK 3)"
+                                       data-meldegruppe="total"
+                                       class="limit-input total-limit-input" 
+                                       min="0" 
+                                       placeholder="0" />
+                            </td>
+                            <td><strong>0</strong></td>
+                            <td><span class="status-badge status-unknown">-</span></td>
+                        </tr>
+                                                <tr>
+                            <td><strong>Alter Hirsch (AK 4)</strong></td>
+                            <td>
+                                <input type="number" 
+                                       name="total_limit[Rotwild][Alter Hirsch (AK 4)]" 
+                                       value=""
+                                       data-kategorie="Alter Hirsch (AK 4)"
+                                       data-meldegruppe="total"
+                                       class="limit-input total-limit-input" 
+                                       min="0" 
+                                       placeholder="0" />
+                            </td>
+                            <td><strong>0</strong></td>
+                            <td><span class="status-badge status-unknown">-</span></td>
+                        </tr>
+                                            </tbody>
+                </table>
+            </div>
+            
+            <!-- Save Button -->
+            <div class="limits-save-section">
+                <button type="button" class="button button-primary save-limits-btn" data-wildart="Rotwild">
+                    <span class="dashicons dashicons-yes"></span>
+                    Limits speichern                </button>
+                <div class="limits-save-status" id="limits-save-status-Rotwild"></div>
+            </div>
+        </div>
+                
+                            </div>
+                </div>
+            </div>
+        </div>
+                    </div>
+        </div>
+        

@@ -1,0 +1,793 @@
+== Seite abschussplan-hgmh-data GET species=Rotwild als admin
+        <div class="wrap ahgmh-admin-modern">
+            <h1 class="ahgmh-page-title">
+                <span class="dashicons dashicons-list-view"></span>
+                Meldungen verwalten            </h1>
+
+            <div class="ahgmh-tab-content">
+                        <div class="ahgmh-panel">
+            <div class="tablenav top">
+                <div class="alignleft actions bulkactions">
+                    <label for="bulk-action-selector-top" class="screen-reader-text">Massenaktion wählen</label>
+                    <select name="action" id="bulk-action-selector-top">
+                        <option value="-1">Massenaktionen</option>
+                        <option value="bulk_delete">Löschen</option>
+                        <option value="bulk_assign">Jagdbezirk zuweisen</option>
+                    </select>
+                    <button type="button" id="doaction" class="button action" disabled>
+                        Anwenden                    </button>
+
+                    <span class="bulk-select-info" style="margin-left: 10px; display: none;">
+                        <strong><span id="bulk-selected-count">0</span></strong> ausgewählt                    </span>
+                </div>
+
+                <div class="alignleft actions" style="margin-left: 10px;">
+                    <form method="get" style="display: inline-block;">
+                        <input type="hidden" name="page" value="abschussplan-hgmh-data">
+                        <input type="hidden" name="tab" value="submissions">
+                        <select name="species" onchange="this.form.submit()">
+                            <option value="">Alle Wildarten</option>
+                                                            <option value="Rotwild"  selected='selected'>
+                                    Rotwild                                </option>
+                                                            <option value="Damwild" >
+                                    Damwild                                </option>
+                                                            <option value="Rehwild Süd" >
+                                    Rehwild Süd                                </option>
+                                                    </select>
+                    </form>
+
+                    <button class="button button-secondary ahgmh-export-btn" data-format="csv" data-species="Rotwild">
+                        <span class="dashicons dashicons-download"></span>
+                        Aktuelle Auswahl exportieren                    </button>
+                </div>
+
+                <!-- Hidden jagdbezirke data for JS -->
+                <script type="text/javascript">
+                    var ahgmh_jagdbezirke = ["Alte M\u00fchle","B\u00e4rental","Eichenhain","Eichenhain"];
+                </script>
+                
+                            </div>
+
+            <table class="wp-list-table widefat fixed striped">
+                <thead>
+                    <tr>
+                        <td id="cb" class="manage-column column-cb check-column">
+                            <label class="screen-reader-text" for="cb-select-all-1">Alle auswählen</label>
+                            <input id="cb-select-all-1" type="checkbox">
+                        </td>
+                        <th scope="col">ID</th>
+                        <th scope="col">Wildart</th>
+                        <th scope="col">Kategorie</th>
+                        <th scope="col">WUS-Nummer</th>
+                        <th scope="col">Interne Notiz</th>
+                        <th scope="col">Bemerkung</th>
+                        <th scope="col">Meldegruppe</th>
+                        <th scope="col">Jagdbezirk</th>
+                        <th scope="col">Datum</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Aktionen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                                                                                                                            <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-15">
+                                        Meldung 15 auswählen                                    </label>
+                                    <input id="cb-select-15"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="15"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>15</td>
+                                <td>Rotwild</td>
+                                <td>Schmalspießer (AK1)</td>
+                                <td>1000115</td>
+                                <td></td>
+                                <td></td>
+                                <td>Süd</td>
+                                <td>Bärental</td>
+                                <td>28.11.2026 17:25</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#5cb85c;">
+                                        Freigegeben                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="15">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="15"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-14">
+                                        Meldung 14 auswählen                                    </label>
+                                    <input id="cb-select-14"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="14"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>14</td>
+                                <td>Rotwild</td>
+                                <td>Wildkalb (AK0)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>Nord</td>
+                                <td>Eichenhain</td>
+                                <td>03.10.2026 20:45</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#777;">
+                                        expired                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="14">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="14"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-14">
+                                        Meldung 14 auswählen                                    </label>
+                                    <input id="cb-select-14"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="14"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>14</td>
+                                <td>Rotwild</td>
+                                <td>Wildkalb (AK0)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>Ost</td>
+                                <td>Eichenhain</td>
+                                <td>03.10.2026 20:45</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#777;">
+                                        expired                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="14">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="14"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-13">
+                                        Meldung 13 auswählen                                    </label>
+                                    <input id="cb-select-13"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="13"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>13</td>
+                                <td>Rotwild</td>
+                                <td>Alttier (AK 2)</td>
+                                <td>1000113</td>
+                                <td></td>
+                                <td></td>
+                                <td>Süd</td>
+                                <td>Bärental</td>
+                                <td>05.09.2026 18:00</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#5cb85c;">
+                                        Freigegeben                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="13">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="13"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-12">
+                                        Meldung 12 auswählen                                    </label>
+                                    <input id="cb-select-12"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="12"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>12</td>
+                                <td>Rotwild</td>
+                                <td>Hirschkalb (AK 0)</td>
+                                <td>1000112</td>
+                                <td>Rücksprache mit Jagdpächter Jürgen Müller wegen Wildschäden nötig</td>
+                                <td>Stück im Bärengrund geborgen, Gewicht 38 kg</td>
+                                <td>Nord</td>
+                                <td>Eichenhain</td>
+                                <td>15.08.2026 19:15</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#5cb85c;">
+                                        Freigegeben                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="12">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="12"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-12">
+                                        Meldung 12 auswählen                                    </label>
+                                    <input id="cb-select-12"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="12"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>12</td>
+                                <td>Rotwild</td>
+                                <td>Hirschkalb (AK 0)</td>
+                                <td>1000112</td>
+                                <td>Rücksprache mit Jagdpächter Jürgen Müller wegen Wildschäden nötig</td>
+                                <td>Stück im Bärengrund geborgen, Gewicht 38 kg</td>
+                                <td>Ost</td>
+                                <td>Eichenhain</td>
+                                <td>15.08.2026 19:15</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#5cb85c;">
+                                        Freigegeben                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="12">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="12"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-11">
+                                        Meldung 11 auswählen                                    </label>
+                                    <input id="cb-select-11"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="11"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>11</td>
+                                <td>Rotwild</td>
+                                <td>Schmaltier (AK 1)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>Süd</td>
+                                <td>Bärental</td>
+                                <td>01.08.2026 21:30</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#777;">
+                                        verified                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="11">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="11"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-10">
+                                        Meldung 10 auswählen                                    </label>
+                                    <input id="cb-select-10"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="10"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>10</td>
+                                <td>Rotwild</td>
+                                <td>Schmaltier (AK 1)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>Nord</td>
+                                <td>Eichenhain</td>
+                                <td>18.07.2026 18:55</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#777;">
+                                        pending_approval                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small ahgmh-admin-approve-submission"
+                                            style="color:#fff;background:#5cb85c;border-color:#4cae4c;"
+                                            data-id="10">
+                                        Freigeben                                    </button>
+                                    <button class="button button-small ahgmh-admin-reject-submission"
+                                            style="color:#fff;background:#d9534f;border-color:#d43f3a;"
+                                            data-id="10">
+                                        Ablehnen                                    </button>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="10">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="10"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-10">
+                                        Meldung 10 auswählen                                    </label>
+                                    <input id="cb-select-10"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="10"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>10</td>
+                                <td>Rotwild</td>
+                                <td>Schmaltier (AK 1)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>Ost</td>
+                                <td>Eichenhain</td>
+                                <td>18.07.2026 18:55</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#777;">
+                                        pending_approval                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small ahgmh-admin-approve-submission"
+                                            style="color:#fff;background:#5cb85c;border-color:#4cae4c;"
+                                            data-id="10">
+                                        Freigeben                                    </button>
+                                    <button class="button button-small ahgmh-admin-reject-submission"
+                                            style="color:#fff;background:#d9534f;border-color:#d43f3a;"
+                                            data-id="10">
+                                        Ablehnen                                    </button>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="10">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="10"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-9">
+                                        Meldung 9 auswählen                                    </label>
+                                    <input id="cb-select-9"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="9"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>9</td>
+                                <td>Rotwild</td>
+                                <td>Wildkalb (AK0)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>Süd</td>
+                                <td>Bärental</td>
+                                <td>11.07.2026 19:05</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#777;">
+                                        email_verified                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small ahgmh-admin-approve-submission"
+                                            style="color:#fff;background:#5cb85c;border-color:#4cae4c;"
+                                            data-id="9">
+                                        Freigeben                                    </button>
+                                    <button class="button button-small ahgmh-admin-reject-submission"
+                                            style="color:#fff;background:#d9534f;border-color:#d43f3a;"
+                                            data-id="9">
+                                        Ablehnen                                    </button>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="9">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="9"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-8">
+                                        Meldung 8 auswählen                                    </label>
+                                    <input id="cb-select-8"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="8"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>8</td>
+                                <td>Rotwild</td>
+                                <td>Alter Hirsch (AK 4)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>Nord</td>
+                                <td>Eichenhain</td>
+                                <td>04.07.2026 20:20</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#f0ad4e;">
+                                        E-Mail ausstehend                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small ahgmh-admin-approve-submission"
+                                            style="color:#fff;background:#5cb85c;border-color:#4cae4c;"
+                                            data-id="8">
+                                        Freigeben                                    </button>
+                                    <button class="button button-small ahgmh-admin-reject-submission"
+                                            style="color:#fff;background:#d9534f;border-color:#d43f3a;"
+                                            data-id="8">
+                                        Ablehnen                                    </button>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="8">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="8"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-8">
+                                        Meldung 8 auswählen                                    </label>
+                                    <input id="cb-select-8"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="8"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>8</td>
+                                <td>Rotwild</td>
+                                <td>Alter Hirsch (AK 4)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>Ost</td>
+                                <td>Eichenhain</td>
+                                <td>04.07.2026 20:20</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#f0ad4e;">
+                                        E-Mail ausstehend                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small ahgmh-admin-approve-submission"
+                                            style="color:#fff;background:#5cb85c;border-color:#4cae4c;"
+                                            data-id="8">
+                                        Freigeben                                    </button>
+                                    <button class="button button-small ahgmh-admin-reject-submission"
+                                            style="color:#fff;background:#d9534f;border-color:#d43f3a;"
+                                            data-id="8">
+                                        Ablehnen                                    </button>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="8">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="8"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-7">
+                                        Meldung 7 auswählen                                    </label>
+                                    <input id="cb-select-7"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="7"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>7</td>
+                                <td>Rotwild</td>
+                                <td>Mittelalter Hirsch (AK 3)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>Süd</td>
+                                <td>Bärental</td>
+                                <td>20.06.2026 17:40</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#d9534f;">
+                                        Abgelehnt                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="7">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="7"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-6">
+                                        Meldung 6 auswählen                                    </label>
+                                    <input id="cb-select-6"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="6"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>6</td>
+                                <td>Rotwild</td>
+                                <td>Junger Hirsch (AK 2)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>Nord</td>
+                                <td>Eichenhain</td>
+                                <td>13.06.2026 22:01</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#f39c12;">
+                                        Warten auf Freigabe                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small ahgmh-admin-approve-submission"
+                                            style="color:#fff;background:#5cb85c;border-color:#4cae4c;"
+                                            data-id="6">
+                                        Freigeben                                    </button>
+                                    <button class="button button-small ahgmh-admin-reject-submission"
+                                            style="color:#fff;background:#d9534f;border-color:#d43f3a;"
+                                            data-id="6">
+                                        Ablehnen                                    </button>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="6">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="6"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-6">
+                                        Meldung 6 auswählen                                    </label>
+                                    <input id="cb-select-6"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="6"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>6</td>
+                                <td>Rotwild</td>
+                                <td>Junger Hirsch (AK 2)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>Ost</td>
+                                <td>Eichenhain</td>
+                                <td>13.06.2026 22:01</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#f39c12;">
+                                        Warten auf Freigabe                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small ahgmh-admin-approve-submission"
+                                            style="color:#fff;background:#5cb85c;border-color:#4cae4c;"
+                                            data-id="6">
+                                        Freigeben                                    </button>
+                                    <button class="button button-small ahgmh-admin-reject-submission"
+                                            style="color:#fff;background:#d9534f;border-color:#d43f3a;"
+                                            data-id="6">
+                                        Ablehnen                                    </button>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="6">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="6"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-5">
+                                        Meldung 5 auswählen                                    </label>
+                                    <input id="cb-select-5"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="5"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>5</td>
+                                <td>Rotwild</td>
+                                <td>Schmalspießer (AK1)</td>
+                                <td>1000105</td>
+                                <td></td>
+                                <td></td>
+                                <td>Nord (alt)</td>
+                                <td>Alte Mühle</td>
+                                <td>06.06.2026 21:10</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#5cb85c;">
+                                        Freigegeben                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="5">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="5"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-4">
+                                        Meldung 4 auswählen                                    </label>
+                                    <input id="cb-select-4"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="4"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>4</td>
+                                <td>Rotwild</td>
+                                <td>Alttier (AK 2)</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>Süd</td>
+                                <td>Bärental</td>
+                                <td>23.05.2026 19:45</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#5cb85c;">
+                                        Freigegeben                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="4">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="4"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-3">
+                                        Meldung 3 auswählen                                    </label>
+                                    <input id="cb-select-3"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="3"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>3</td>
+                                <td>Rotwild</td>
+                                <td>Hirschkalb (AK 0)</td>
+                                <td>1000103</td>
+                                <td></td>
+                                <td></td>
+                                <td>Süd</td>
+                                <td>Bärental</td>
+                                <td>17.05.2026 09:30</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#5cb85c;">
+                                        Freigegeben                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="3">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="3"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-2">
+                                        Meldung 2 auswählen                                    </label>
+                                    <input id="cb-select-2"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="2"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>2</td>
+                                <td>Rotwild</td>
+                                <td>Wildkalb (AK0)</td>
+                                <td>1000102</td>
+                                <td></td>
+                                <td>Nachsuche mit Hund</td>
+                                <td>Nord</td>
+                                <td>Eichenhain</td>
+                                <td>09.05.2026 20:03</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#5cb85c;">
+                                        Freigegeben                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="2">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="2"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <th scope="row" class="check-column">
+                                    <label class="screen-reader-text" for="cb-select-2">
+                                        Meldung 2 auswählen                                    </label>
+                                    <input id="cb-select-2"
+                                           type="checkbox"
+                                           name="submission[]"
+                                           value="2"
+                                           class="ahgmh-submission-checkbox">
+                                </th>
+                                <td>2</td>
+                                <td>Rotwild</td>
+                                <td>Wildkalb (AK0)</td>
+                                <td>1000102</td>
+                                <td></td>
+                                <td>Nachsuche mit Hund</td>
+                                <td>Ost</td>
+                                <td>Eichenhain</td>
+                                <td>09.05.2026 20:03</td>
+                                <td>
+                                    <span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600;color:#fff;background:#5cb85c;">
+                                        Freigegeben                                    </span>
+                                </td>
+                                <td>
+                                                                        <button class="button button-small button-secondary ahgmh-edit-submission"
+                                            data-id="2">
+                                        Bearbeiten                                    </button>
+                                    <button class="button button-small button-link-delete ahgmh-delete-submission"
+                                            data-id="2"
+                                            data-nonce="nbac309ca3">
+                                        Löschen                                    </button>
+                                </td>
+                            </tr>
+                                                            </tbody>
+            </table>
+        </div>
+                    </div>
+        </div>
+        

@@ -1,0 +1,13 @@
+== POST /ahgmh/v1/submissions als anonym
+Parameter: {"species":"Rotwild","date":"2026-11-30","category":"Alttier (AK 2)","jagdbezirk":"Eichenhain","bemerkung":"REST-Test","interne_notiz":"intern"}
+Status: 401
+== Antwort
+{
+    "code": "rest_forbidden",
+    "message": "Sorry, you are not allowed to do that.",
+    "data": {
+        "status": 401
+    }
+}
+== Aenderungen dump_state()
+(keine)
