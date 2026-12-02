@@ -76,8 +76,9 @@ wurden deshalb nur dokumentiert, nicht behoben. Jeder Punkt hier ist eine Entsch
 
 1. `dashboard.js` ruft die nicht registrierte AJAX-Aktion `ahgmh_dashboard_stats` (Antwort `0`); bewusst nicht
    registriert (Kommentar in `class-dashboard-controller.php`).
-2. **PHP-8.4-Deprecations:** `fputcsv` ohne `$escape` (`class-form-handler.php`, `export_csv`); `strtotime(null)` im
-   Dashboard (Folge der fehlenden Spalte `created_at`). Siehe `docs/superpowers/plans/deprecations.md`.
+2. **PHP-8.4-Deprecations – behoben in 26.12.0:** `fputcsv` mit explizitem `$escape` (`class-form-handler.php`,
+   `export_csv`), `strtotime((string) …)` im Dashboard; Ausgaben unverändert. Die Warnungen `Undefined array key
+   "created_at"` im Dashboard bleiben (Fachlich 3). Siehe `docs/superpowers/plans/deprecations.md`.
 3. `P/includes/class-database-handler.php` enthält neben dem Schema noch `@deprecated`-Fassaden, die auf die
    Repositories zeigen; sie bleiben, weil Fremdcode sie aufrufen könnte.
 4. Deinstallation (`P/uninstall.php`) räumt `abschuss_export_filename` nicht auf (Muster `ahgmh_%` /

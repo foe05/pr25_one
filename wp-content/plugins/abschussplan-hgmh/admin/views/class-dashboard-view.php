@@ -249,7 +249,7 @@ class AHGMH_Dashboard_View {
         foreach ($recent_submissions as $submission) {
             $user = get_userdata($submission['user_id']);
             $user_name = $user ? $user->display_name : __('Unbekannter Benutzer', 'abschussplan-hgmh');
-            $time_ago = human_time_diff(strtotime($submission['created_at']), current_time('timestamp'));
+            $time_ago = human_time_diff(strtotime((string) $submission['created_at']), current_time('timestamp'));
             ?>
             <div class="activity-item">
                 <div class="activity-icon">
@@ -564,7 +564,7 @@ class AHGMH_Dashboard_View {
                     foreach ($recent_items as $submission) {
                         $user = get_userdata($submission['user_id']);
                         $user_name = $user ? $user->display_name : __('Unbekannt', 'abschussplan-hgmh');
-                        $time_ago = human_time_diff(strtotime($submission['created_at']), current_time('timestamp'));
+                        $time_ago = human_time_diff(strtotime((string) $submission['created_at']), current_time('timestamp'));
                         ?>
                         <div class="ahgmh-wp-activity-item">
                             <span class="activity-user"><?php echo esc_html($user_name); ?></span>

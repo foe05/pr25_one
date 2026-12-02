@@ -91,11 +91,6 @@ class AdminPagesTest extends AHGMH_TestCase {
 				if ( ! ( error_reporting() & $no ) || 0 === strpos( $msg, 'Cannot modify header information - headers already sent' ) ) {
 					return true;
 				}
-				// Nur PHP >= 8.1 meldet "Passing null to parameter" (strtotime(null)); unter 7.4 still. Damit die Goldens
-				// auf beiden Versionen gleich sind, wird diese Meldung nicht erfasst (Befund im Report).
-				if ( E_DEPRECATED === $no && false !== strpos( $msg, 'Passing null to parameter' ) ) {
-					return true;
-				}
 				$msg  = preg_replace(
 					array( '/^Undefined index: (.*)$/s', '/^Undefined offset: (-?\d+)$/', '/^Undefined variable: (\w+)$/' ),
 					array( 'Undefined array key "$1"', 'Undefined array key $1', 'Undefined variable $$1' ),

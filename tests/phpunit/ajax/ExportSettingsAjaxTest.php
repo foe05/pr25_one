@@ -184,9 +184,7 @@ class ExportSettingsAjaxTest extends AHGMH_Ajax_TestCase {
 			delete_option( 'hege_log_api_key' );
 			$results[ $name ] = $this->run_case( $case );
 		}
-		// PHP 8.4 meldet fputcsv() ohne $escape als Deprecated, PHP 7.4 kennt die Meldung nicht (siehe Bericht).
 		$text = preg_replace( '/ made by .*?, WP_Ajax_UnitTestCase->_handleAjax, /', ' made by ..., WP_Ajax_UnitTestCase->_handleAjax, ', $this->notices_golden( $results ) );
-		$text = preg_replace( '/^export_abschuss_csv-[a-z_]+: fputcsv\(\): the \$escape parameter[^\n]*\n/m', '', $text );
 		$this->assertGolden( 'ajax-export-settings-php-notices', $text );
 	}
 }

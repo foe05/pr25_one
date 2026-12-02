@@ -829,7 +829,7 @@ class AHGMH_Form_Handler {
                 'Interne Notiz',
                 'Erstellt von',
                 'Erstellt am'
-            ));
+            ), ',', '"', '\\');
             
             // Write data rows
             foreach ($submissions as $submission) {
@@ -848,7 +848,7 @@ class AHGMH_Form_Handler {
                     $submission['internal_note'],
                     $created_by,
                     $submission['created_at'],
-                ));
+                ), ',', '"', '\\');
             }
             
             fclose($output);

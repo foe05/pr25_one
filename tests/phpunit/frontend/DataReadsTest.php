@@ -82,9 +82,6 @@ class DataReadsTest extends AHGMH_TestCase {
 				if ( ! ( error_reporting() & $no ) ) {
 					return true;
 				}
-				if ( E_DEPRECATED === $no && false !== strpos( $msg, 'Passing null to parameter' ) ) {
-					return true; // nur PHP >= 8.1
-				}
 				$msg = preg_replace(
 					array( '/^Undefined index: (.*)$/s', '/^Undefined offset: (-?\d+)$/', '/^Undefined variable: (\w+)$/' ),
 					array( 'Undefined array key "$1"', 'Undefined array key $1', 'Undefined variable $$1' ),
