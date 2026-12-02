@@ -190,57 +190,5 @@ class AHGMH_Admin_Page_Modern {
                 true
             );
         }
-
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    /**
-     * Render export settings tab
-     */
-
-    // ========================================
-    // AJAX HANDLERS
-    // ========================================
-
-
-    
-    
-    
-    
-    
-
-
-
-
-    // REMOVED: Legacy AJAX handler - now handled by class-wildart-controller.php
-    
-
-
-
-
-
-
 }
