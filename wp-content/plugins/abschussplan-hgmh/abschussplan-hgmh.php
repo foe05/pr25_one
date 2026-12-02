@@ -74,11 +74,13 @@ if ( is_admin() ) {
     // Admin views.
     require_once AHGMH_PLUGIN_DIR . 'admin/views/class-dashboard-view.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/views/class-wildart-view.php';
+    require_once AHGMH_PLUGIN_DIR . 'admin/views/class-submissions-view.php';
 
     // Admin controllers.
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-wildart-controller.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-jagdbezirk-controller.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-export-controller.php';
+    require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-submissions-controller.php';
 
     // Legacy admin page (monolith -- provides menus and page rendering).
     require_once AHGMH_PLUGIN_DIR . 'admin/class-admin-page-modern.php';
@@ -220,7 +222,8 @@ class Abschussplan_HGMH {
      */
     private function init_admin() {
         // Legacy admin page (menus + page renders).
-        $this->admin = new AHGMH_Admin_Page_Modern();
+        $submissions_controller = new AHGMH_Submissions_Controller();
+        $this->admin = new AHGMH_Admin_Page_Modern($submissions_controller);
 
         // Modular controllers -- each registers its own AJAX handlers.
         new AHGMH_Jagdbezirk_Controller();
