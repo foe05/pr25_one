@@ -12,6 +12,289 @@ if (!defined('ABSPATH')) {
 
 class AHGMH_Wildart_View {
 
+    /** @var AHGMH_Limits_View */
+    private $limits_view;
+
+    public function __construct() {
+        $this->limits_view = new AHGMH_Limits_View();
+    }
+
+    /**
+     * Render Wildarten configuration page (promoted from settings sub-tab)
+     */
+    public function render_page($active_tab) {
+        ?>
+        <div class="wrap ahgmh-admin-modern">
+            <h1 class="ahgmh-page-title">
+                <span class="dashicons dashicons-admin-network"></span>
+                <?php echo esc_html__('Wildarten konfigurieren', 'abschussplan-hgmh'); ?>
+            </h1>
+
+            <nav class="nav-tab-wrapper">
+                <a href="<?php echo esc_url(admin_url('admin.php?page=abschussplan-hgmh-wildarten&tab=config')); ?>"
+                   class="nav-tab <?php echo $active_tab === 'config' ? 'nav-tab-active' : ''; ?>">
+                    <?php echo esc_html__('Konfiguration', 'abschussplan-hgmh'); ?>
+                </a>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=abschussplan-hgmh-wildarten&tab=jagdbezirke')); ?>"
+                   class="nav-tab <?php echo $active_tab === 'jagdbezirke' ? 'nav-tab-active' : ''; ?>">
+                    <?php echo esc_html__('Jagdbezirke', 'abschussplan-hgmh'); ?>
+                </a>
+            </nav>
+
+            <div class="ahgmh-tab-content">
+                <?php
+                switch ($active_tab) {
+                    case 'jagdbezirke':
+                        $this->render_jagdbezirke_settings();
+                        break;
+                    case 'config':
+                    default:
+                        $this->render_wildart_config();
+                        break;
+                }
+                ?>
+            </div>
+        </div>
+        <?php
+    }
+
+    /**
+     * Render Jagdbezirke settings tab
+     */
+    private function render_jagdbezirke_settings() {
+        // Initialize the Jagdbezirk controller and render its content
+        $jagdbezirk_controller = new AHGMH_Jagdbezirk_Controller();
+        echo $jagdbezirk_controller->render_tab_content();
+    }
+
+    /**
+     * Render wildart configuration with master-detail interface
+     */
+    private function render_wildart_config() {
+        $available_species = get_option('ahgmh_species', array('Rotwild', 'Damwild'));
+        $current_wildart = get_option('ahgmh_current_wildart', $available_species[0] ?? 'Rotwild');
+        ?>
+        <div class="ahgmh-panel ahgmh-wildart-config">
+            <h2 class="panel-title">
+                <span class="dashicons dashicons-admin-network"></span>
+                <?php echo esc_html__('Wildarten-Konfiguration', 'abschussplan-hgmh'); ?>
+            </h2>
+            <p class="panel-description">
+                <?php echo esc_html__('Konfigurieren Sie wildartspezifische Kategorien und Meldegruppen. Wählen Sie eine Wildart aus der linken Sidebar um deren Einstellungen zu bearbeiten.', 'abschussplan-hgmh'); ?>
+            </p>
+
+            <div class="ahgmh-master-detail-container">
+                <!-- Left Sidebar - Wildart Navigation -->
+                <div class="ahgmh-master-sidebar">
+                    <div class="sidebar-header">
+                        <h3><?php echo esc_html__('Wildarten', 'abschussplan-hgmh'); ?></h3>
+                        <button type="button" class="button button-primary" id="add-new-wildart">
+                            <span class="dashicons dashicons-plus-alt"></span>
+                            <?php echo esc_html__('Neue Wildart', 'abschussplan-hgmh'); ?>
+                        </button>
+                    </div>
+                    <div class="wildart-list" id="wildart-navigation">
+                        <?php foreach ($available_species as $species): ?>
+                        <div class="wildart-item <?php echo $current_wildart === $species ? 'active' : ''; ?>" 
+                             data-wildart="<?php echo esc_attr($species); ?>">
+                            <span class="wildart-name"><?php echo esc_html($species); ?></span>
+                            <button type="button" class="wildart-delete" data-wildart="<?php echo esc_attr($species); ?>">
+                                <span class="dashicons dashicons-trash"></span>
+                            </button>
+                        </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Detail Configuration -->
+                <div class="ahgmh-detail-panel">
+                    <div id="wildart-detail-content">
+                        <!-- Content will be loaded dynamically -->
+                        <?php $this->render_wildart_detail($current_wildart); ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <?php
+    }
+
+    /**
+     * Render detail configuration for selected wildart
+     */
+    private function render_wildart_detail($wildart) {
+        $database = abschussplan_hgmh()->database;
+        
+        // Get categories for this wildart
+        $categories_key = 'ahgmh_categories_' . sanitize_key($wildart);
+        $categories = get_option($categories_key, array());
+        
+        // If no categories exist, use defaults
+        if (empty($categories)) {
+            $categories = $this->get_default_categories($wildart);
+            // Save defaults to database
+            if (!empty($categories)) {
+                update_option($categories_key, $categories);
+            }
+        }
+        
+        // Get meldegruppen for this wildart - FIX: read from correct option
+        $wildart_meldegruppen = get_option('ahgmh_wildart_meldegruppen', []);
+        $meldegruppen = isset($wildart_meldegruppen[$wildart]) ? $wildart_meldegruppen[$wildart] : ['Gruppe_A', 'Gruppe_B'];
+        
+        // Get overview statistics
+        $stats = $this->get_wildart_overview_stats($wildart);
+        ?>
+        <div class="wildart-detail-header">
+            <h2><?php echo esc_html(sprintf(__('Konfiguration für %s', 'abschussplan-hgmh'), $wildart)); ?></h2>
+        </div>
+
+        <!-- Overview Dashboard -->
+        <div class="wildart-overview-box">
+            <h3>📊 <?php echo esc_html(sprintf(__('%s - Übersicht', 'abschussplan-hgmh'), $wildart)); ?></h3>
+            <div class="overview-stats">
+                <div class="stat-item">
+                    <span class="label"><?php echo esc_html__('Gesamt-Ist:', 'abschussplan-hgmh'); ?></span>
+                    <span class="value"><?php echo esc_html($stats['current'] . '/' . $stats['limit']); ?></span>
+                    <span class="status-indicator status-<?php echo esc_attr($stats['status']); ?>"><?php echo esc_html($stats['percentage']); ?>%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label"><?php echo esc_html__('Aktive Meldegruppen:', 'abschussplan-hgmh'); ?></span>
+                    <span class="value"><?php echo esc_html(count($meldegruppen)); ?></span>
+                </div>
+                <div class="stat-item">
+                    <span class="label"><?php echo esc_html__('Kategorien:', 'abschussplan-hgmh'); ?></span>
+                    <span class="value"><?php echo esc_html(count($categories)); ?></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="wildart-config-columns">
+            <!-- Categories Box -->
+            <div class="config-box categories-box">
+                <h3>📋 <?php echo esc_html(sprintf(__('Kategorien für %s', 'abschussplan-hgmh'), $wildart)); ?></h3>
+                <div class="config-items" id="categories-list">
+                    <?php foreach ($categories as $category): ?>
+                    <div class="config-item">
+                        <input type="text" value="<?php echo esc_attr($category); ?>" class="category-input" data-original="<?php echo esc_attr($category); ?>">
+                        <button type="button" class="remove-item" data-type="category" data-value="<?php echo esc_attr($category); ?>">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <div class="add-new-item">
+                    <input type="text" id="new-category-input" placeholder="<?php echo esc_attr__('Neue Kategorie...', 'abschussplan-hgmh'); ?>">
+                    <button type="button" class="button button-primary" id="add-category">
+                        <span class="dashicons dashicons-plus-alt"></span>
+                        <?php echo esc_html__('Kategorie hinzufügen', 'abschussplan-hgmh'); ?>
+                    </button>
+                </div>
+                <button type="button" class="button button-primary save-categories" data-wildart="<?php echo esc_attr($wildart); ?>">
+                    <?php echo esc_html__('Kategorien speichern', 'abschussplan-hgmh'); ?>
+                </button>
+            </div>
+
+            <!-- Meldegruppen Box -->
+            <div class="config-box meldegruppen-box">
+                <h3>👥 <?php echo esc_html(sprintf(__('Meldegruppen für %s', 'abschussplan-hgmh'), $wildart)); ?></h3>
+                <div class="config-items" id="meldegruppen-list">
+                    <?php foreach ($meldegruppen as $meldegruppe): ?>
+                    <div class="config-item">
+                        <input type="text" value="<?php echo esc_attr($meldegruppe); ?>" class="meldegruppe-input" data-original="<?php echo esc_attr($meldegruppe); ?>">
+                        <button type="button" class="remove-item" data-type="meldegruppe" data-value="<?php echo esc_attr($meldegruppe); ?>">
+                            <span class="dashicons dashicons-trash"></span>
+                        </button>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <div class="add-new-item">
+                    <input type="text" id="new-meldegruppe-input" placeholder="<?php echo esc_attr__('Neue Meldegruppe...', 'abschussplan-hgmh'); ?>">
+                    <button type="button" class="button button-primary" id="add-meldegruppe">
+                        <span class="dashicons dashicons-plus-alt"></span>
+                        <?php echo esc_html__('Meldegruppe hinzufügen', 'abschussplan-hgmh'); ?>
+                    </button>
+                </div>
+                <button type="button" class="button button-primary save-meldegruppen" data-wildart="<?php echo esc_attr($wildart); ?>">
+                    <?php echo esc_html__('Meldegruppen speichern', 'abschussplan-hgmh'); ?>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Limits Configuration Section -->
+        <?php $this->limits_view->render($wildart, $categories, $meldegruppen); ?>
+        
+        <?php
+    }
+
+    /**
+     * Get default categories for a species
+     */
+    private function get_default_categories($species) {
+        $defaults = array(
+            'Rotwild' => array(
+                'Wildkalb (AK0)',
+                'Schmaltier (AK 1)', 
+                'Alttier (AK 2)',
+                'Hirschkalb (AK 0)',
+                'Schmalspießer (AK1)',
+                'Junger Hirsch (AK 2)',
+                'Mittelalter Hirsch (AK 3)',
+                'Alter Hirsch (AK 4)'
+            ),
+            'Damwild' => array(
+                'Wildkalb (AK0)',
+                'Schmaltier (AK 1)', 
+                'Alttier (AK 2)',
+                'Hirschkalb (AK 0)',
+                'Schmalspießer (AK1)',
+                'Junger Hirsch (AK 2)',
+                'Mittelalter Hirsch (AK 3)',
+                'Alter Hirsch (AK 4)'
+            )
+        );
+        
+        return isset($defaults[$species]) ? $defaults[$species] : array();
+    }
+
+    /**
+     * Get overview statistics for wildart
+     */
+    private function get_wildart_overview_stats($wildart) {
+        $database = abschussplan_hgmh()->database;
+        $categories = get_option('ahgmh_categories_' . sanitize_key($wildart), array());
+        
+        $total_limit = 0;
+        $total_current = 0;
+        
+        foreach ($categories as $category) {
+            // Get default limits for this species
+            $limits = $database->get_meldegruppen_limits($wildart, null);
+            $limit = isset($limits[$category]) ? intval($limits[$category]) : 0;
+            
+            $current = $database->count_submissions_by_species_category($wildart, $category);
+            
+            $total_limit += $limit;
+            $total_current += $current;
+        }
+        
+        $percentage = $total_limit > 0 ? round(($total_current / $total_limit) * 100, 1) : 0;
+        
+        $status = 'low';
+        if ($percentage >= 90) {
+            $status = 'high';
+        } elseif ($percentage >= 70) {
+            $status = 'medium';
+        }
+        
+        return array(
+            'current' => $total_current,
+            'limit' => $total_limit,
+            'percentage' => $percentage,
+            'status' => $status
+        );
+    }
+
+
     /**
      * Render Master-Detail UI for wildart configuration
      *
