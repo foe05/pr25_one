@@ -36,8 +36,9 @@ Beispieldaten: `bin/dev-seed.sh` (Zugangsdaten landen in `.dev-credentials`, git
 Zugriff vom Laptop: `ssh -L 18425:127.0.0.1:18425 dockeradmin@<host>` dann http://127.0.0.1:18425.
 
 ## ZIP
-`bin/build-zip.sh` (Task 27, folgt) baut `dist/abschussplan-hgmh-<version>.zip` nur mit Laufzeitdateien; `dist/` ist
-gitignored. Plugin-ZIPs gehören nicht in den Baum.
+`bin/build-zip.sh` (ohne Argumente) baut `dist/abschussplan-hgmh-<version aus dem Plugin-Header>.zip` (Wurzelordner
+`abschussplan-hgmh/`) nur mit Laufzeitdateien, prüft Hauptdatei, keine `/tests/`-Pfade und `php -l` unter PHP 7.4
+(Container pr25-test) und gibt den ZIP-Pfad aus; `dist/` ist gitignored. Plugin-ZIPs gehören nicht in den Baum.
 
 ## Host-Regeln
 - Docker nur in den Projekten `pr25-test` und `pr25-dev`; fremde Container/Volumes nicht anfassen.

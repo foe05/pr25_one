@@ -1,6 +1,13 @@
 # Changelog - Abschussplan HGMH
 
-## [Unveröffentlicht]
+## [26.12.0] - 2026-12-02
+
+Aufräumen ohne neue Funktionen: eine einheitliche Zählregel für die IST-Werte, Wegfall wirkungsloser Teile, interne Umstrukturierung. Das Datenbankschema bleibt unverändert (Schemaversion 12), es gibt keine Migration.
+
+### Geändert
+
+- **IST-Zählung einheitlich**: IST-Werte (Abschuss-Limits in Admin, Dashboard, REST-API und Formularsperre) zählten bisher uneinheitlich – teils nur Meldungen mit Status `approved`, teils jeden Status, auch abgelehnte. Jetzt zählen überall freigegebene (`approved`) und verifizierte, noch nicht moderierte Meldungen (`pending`, `pending_approval`, `email_verified`, `verified`). Nicht verifizierte öffentliche Meldungen (`pending_email`) und abgelehnte (`rejected`) zählen nicht mit. Die Regel steht an einer Stelle (`AHGMH_Database_Handler::COUNTED_STATUSES`).
+- Plugin-Beschreibung im Kopf der Hauptdatei sachlich gekürzt (ohne „Version 3.0“-Werbetext); „Getestet bis“ ist WordPress 7.1.
 
 ### Entfernt
 
@@ -44,6 +51,14 @@ Diese Aktionen ruft kein Skript und keine Vorlage des Plugins mehr auf (fast all
 - Nie angezeigte, versteckte Oberflächenteile ohne Skript: das Fenster „Limits für Meldegruppe konfigurieren“ auf der Einstellungsseite und das Eingabefeld „Neue Wildart“ samt „Speichern“/„Abbrechen“ in der Wildarten-Konfiguration (eine neue Wildart wird weiter über den Knopf „Neue Wildart“ angelegt).
 - Nicht mehr benutzte Stilregeln für die entfernten Teile in `admin/assets/admin-modern.css`.
 - Die Optionen `abschuss_db_config`, `abschuss_export_filename` (das entfernte Feld „Export-Dateiname“; die Deinstallation räumt stattdessen den nie vorhandenen Namen `ahgmh_export_filename` auf), `ahgmh_export_settings`, `ahgmh_export_filename_pattern` und `ahgmh_export_include_time` bleiben in bestehenden Datenbanken unverändert stehen; es gibt keine Migration. Gelesen werden weiterhin nur `ahgmh_export_filename_pattern` und `ahgmh_export_include_time` (CSV-Export); `abschuss_db_config`, `abschuss_export_filename` und `ahgmh_export_settings` liest kein Code mehr.
+
+### Intern
+
+- Automatische Tests (PHPUnit mit Referenzdateien, Upgrade-Test von 2.5.1 über den Ausgangsstand) sichern das bisherige Verhalten; `bin/test.sh`, `bin/test-upgrade.sh`.
+- Admin-Seite aufgeteilt: `class-admin-page-modern.php` enthält nur noch Menü und Assets; Seiten und AJAX-Aktionen liegen in `admin/controllers/` und `admin/views/`.
+- Datenbank-Handler aufgeteilt: `AHGMH_Database_Handler` enthält nur noch Schema-Methoden und kurze, als veraltet markierte Weiterleitungen.
+- Dokumentation auf den echten Stand gebracht (README, REST-API, bekannte Lücken); Altlasten ins Archiv, Plugin-ZIPs und Debug-Skripte aus dem Repository entfernt.
+- `bin/build-zip.sh` baut die Installations-ZIP (nur Laufzeitdateien).
 
 ---
 

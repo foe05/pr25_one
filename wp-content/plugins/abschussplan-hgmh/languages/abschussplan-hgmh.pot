@@ -1,288 +1,2133 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2024 THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the Abschussplan HGMH package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2024.
-#
-#, fuzzy
+# Copyright (C) 2026 foe05
+# This file is distributed under the GPL v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Abschussplan HGMH 2.2.0\n"
-"Report-Msgid-Bugs-To: https://github.com/foe05/pr25_one\n"
-"POT-Creation-Date: 2024-08-19 12:00+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-02T05:59:17+00:00\n"
+"Project-Id-Version: Abschussplan HGMH 26.12.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/abschussplan-hgmh\n"
+"X-Domain: abschussplan-hgmh\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
-#: admin/class-admin-page-modern.php:2283
-#: admin/class-admin-page-modern.php:2327
-#: admin/class-admin-page-modern.php:2352
-msgid "Insufficient permissions"
+#. Plugin Name of the plugin
+#: abschussplan-hgmh.php:3
+#: admin/class-admin-page-modern.php:49
+msgid "Abschussplan HGMH"
 msgstr ""
 
-#: admin/class-admin-page-modern.php:2293
-msgid "Keine Daten zum Exportieren gefunden"
+#. Plugin URI of the plugin
+#: abschussplan-hgmh.php:4
+msgid "https://github.com/foe05/pr25_one"
 msgstr ""
 
-#: admin/class-admin-page-modern.php:2309
-msgid "Fehler beim Erstellen der Export-Datei"
+#. Description of the plugin
+#: abschussplan-hgmh.php:5
+msgid "Collect and view game shoots for registration with local hunting authorities in Germany."
 msgstr ""
 
-#: admin/class-admin-page-modern.php:2333
-msgid "Ungültige Meldungs-ID"
+#. Author of the plugin
+#: abschussplan-hgmh.php:7
+msgid "foe05"
 msgstr ""
 
-#: admin/class-admin-page-modern.php:2341
-msgid "Fehler beim Löschen der Meldung"
+#. Author URI of the plugin
+#: abschussplan-hgmh.php:8
+msgid "https://github.com/foe05"
 msgstr ""
 
-#: admin/class-admin-page-modern.php:2363
-msgid "Fehler beim Löschen aller Meldungen"
+#: admin/class-admin-page-modern.php:50
+msgid "Abschussplan"
 msgstr ""
 
-#: admin/class-admin-page-modern.php:2370
-msgid "Keine Wildart ausgewählt"
-msgstr ""
-
-#: admin/class-admin-page-modern.php:2376
-msgid "Fehler beim Löschen der Wildart-Meldungen"
-msgstr ""
-
-#: admin/class-admin-page-modern.php:2385
-msgid "Beide Datumsfelder sind erforderlich"
-msgstr ""
-
-#: admin/class-admin-page-modern.php:2393
-msgid "Ungültige Datumsformate"
-msgstr ""
-
-#: admin/class-admin-page-modern.php:2397
-msgid "Das \"Von\"-Datum darf nicht nach dem \"Bis\"-Datum liegen"
-msgstr ""
-
-#: admin/class-admin-page-modern.php:2403
-msgid "Fehler beim Löschen der Meldungen im Datumsbereich"
-msgstr ""
-
-#: admin/services/class-validation-service.php:23
-msgid "Sicherheitsprüfung fehlgeschlagen."
-msgstr ""
-
-#: admin/services/class-validation-service.php:29
-msgid "Unzureichende Berechtigungen."
-msgstr ""
-
-#: admin/controllers/class-dashboard-controller.php:67
-msgid "Fehler beim Laden der Statistiken. Bitte versuchen Sie es erneut."
-msgstr ""
-
-#: admin/class-admin-page-modern.php:1158
-msgid "Fehler beim Export. Bitte versuchen Sie es erneut."
-msgstr ""
-
-#: includes/class-permissions-service.php:45
-msgid "Zugriff verweigert. Anmeldung erforderlich."
-msgstr ""
-
-#: includes/class-permissions-service.php:52
-msgid "Zugriff verweigert. Nur für Vorstände."
-msgstr ""
-
-#: includes/class-permissions-service.php:85
-msgid "Sie sind als Obmann für %s in %s zugewiesen"
-msgstr ""
-
-#: templates/form-template.php:25
-msgid "Wildart"
-msgstr ""
-
-#: templates/form-template.php:45
-msgid "Kategorie"
-msgstr ""
-
-#: templates/form-template.php:65
-msgid "Jagdbezirk"
-msgstr ""
-
-#: templates/form-template.php:96
-msgid "Meldegruppe"
-msgstr ""
-
-#: includes/class-form-handler.php:416
-msgid "Bitte wählen Sie eine gültige Meldegruppe aus."
-msgstr ""
-
-#: templates/form-template.php:85
-msgid "Datum"
-msgstr ""
-
-#: templates/form-template.php:95
-msgid "Meldung abgeben"
-msgstr ""
-
-#: templates/table-template.php:15
-msgid "ID"
-msgstr ""
-
-#: templates/table-template.php:16
-msgid "Erlegung"
-msgstr ""
-
-#: templates/table-template.php:17
-msgid "Fallwild"
-msgstr ""
-
-#: templates/table-template.php:18
-msgid "Erstellt am"
-msgstr ""
-
-#: templates/summary-template.php:25
-msgid "Gesamtstatistik"
-msgstr ""
-
-#: templates/summary-template.php:35
-msgid "Keine Daten verfügbar"
-msgstr ""
-
-# Master-Detail Backend Interface
-msgid "Wildart konfigurieren"
-msgstr ""
-
-msgid "Wildart auswählen"
-msgstr ""
-
-msgid "Neue Wildart hinzufügen"
-msgstr ""
-
-msgid "Wildart löschen"
-msgstr ""
-
-msgid "Standard-Wildarten können nicht gelöscht werden"
-msgstr ""
-
-msgid "Meldegruppen für %s"
-msgstr ""
-
-msgid "Neue Meldegruppe hinzufügen"
-msgstr ""
-
-msgid "Meldegruppe bearbeiten"
-msgstr ""
-
-msgid "Meldegruppe löschen"
-msgstr ""
-
-msgid "Meldegruppe umbenennen"
-msgstr ""
-
-msgid "Kategorien verwalten"
-msgstr ""
-
-msgid "Neue Kategorie hinzufügen"
-msgstr ""
-
-msgid "Kategorie bearbeiten"
-msgstr ""
-
-msgid "Standard-Kategorien"
-msgstr ""
-
-# Limits System
-msgid "Limits-Modus"
-msgstr ""
-
-msgid "Meldegruppen-spezifische Limits"
-msgstr ""
-
-msgid "Hegegemeinschaft Total-Limits"
-msgstr ""
-
-msgid "SOLL-Werte"
-msgstr ""
-
-msgid "IST-Werte"
-msgstr ""
-
-msgid "Limit-Status"
-msgstr ""
-
-# User Roles
-msgid "Besucher"
-msgstr ""
-
-msgid "Obmann"
-msgstr ""
-
-msgid "Vorstand"
-msgstr ""
-
-# Permission Messages
-msgid "Obmann-Verwaltung"
-msgstr ""
-
-msgid "Obmann zuweisen"
-msgstr ""
-
-msgid "Zuweisung entfernen"
-msgstr ""
-
-msgid "Benutzer auswählen"
-msgstr ""
-
-msgid "Meldegruppe auswählen"
-msgstr ""
-
-# Admin Interface
+#: admin/class-admin-page-modern.php:61
+#: admin/class-admin-page-modern.php:62
 msgid "Dashboard"
 msgstr ""
 
-msgid "Daten-Verwaltung"
+#: admin/class-admin-page-modern.php:71
+#: admin/controllers/class-submissions-controller.php:35
+msgid "Meldungen verwalten"
 msgstr ""
 
-msgid "Obleute"
+#: admin/class-admin-page-modern.php:72
+#: admin/views/class-settings-view.php:36
+msgid "Meldungen"
 msgstr ""
 
-msgid "Kategorien"
+#: admin/class-admin-page-modern.php:81
+#: admin/class-admin-page-modern.php:82
+msgid "Einrichtung"
 msgstr ""
 
-msgid "Datenbank"
+#: admin/class-admin-page-modern.php:91
+#: admin/class-admin-page-modern.php:92
+#: admin/controllers/class-export-controller.php:47
+msgid "Export"
 msgstr ""
 
-msgid "Wildarten-Konfiguration"
+#: admin/class-admin-page-modern.php:101
+#: admin/class-admin-page-modern.php:102
+#: admin/controllers/class-settings-controller.php:38
+#: admin/views/class-dashboard-view.php:147
+msgid "Einstellungen"
 msgstr ""
 
-msgid "CSV Export"
+#: admin/controllers/class-dashboard-controller.php:50
+msgid "🦌 Abschussplan HGMH - Übersicht"
 msgstr ""
 
-# Status Messages
-msgid "Erfolgreich gespeichert"
+#: admin/controllers/class-export-controller.php:69
+#: admin/controllers/class-export-controller.php:110
+#: admin/controllers/class-settings-controller.php:153
+msgid "Sicherheitsprüfung fehlgeschlagen"
 msgstr ""
 
-msgid "Konfiguration aktualisiert"
+#: admin/controllers/class-export-controller.php:75
+#: admin/controllers/class-export-controller.php:115
+msgid "Keine Berechtigung für diese Aktion"
 msgstr ""
 
-msgid "Obmann erfolgreich zugewiesen"
+#: admin/controllers/class-export-controller.php:95
+msgid "Fehler beim Export: "
 msgstr ""
 
-msgid "Zuweisung erfolgreich entfernt"
+#: admin/controllers/class-export-controller.php:139
+msgid "Export fehlgeschlagen: "
 msgstr ""
 
+#: admin/controllers/class-jagdbezirk-controller.php:48
+msgid "Sicherheitspruefung fehlgeschlagen."
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:54
+#: admin/services/class-validation-service.php:79
+msgid "Unzureichende Berechtigungen."
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:70
+#: admin/controllers/class-jagdbezirk-controller.php:134
+#: admin/controllers/class-jagdbezirk-controller.php:171
+#: admin/controllers/class-jagdbezirk-controller.php:204
+#: admin/services/class-jagdbezirk-service.php:122
+#: admin/services/class-jagdbezirk-service.php:199
+#: admin/services/class-jagdbezirk-service.php:275
+msgid "Ungueltige Jagdbezirk-ID."
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:79
+#: admin/services/class-jagdbezirk-service.php:130
+#: admin/services/class-jagdbezirk-service.php:207
+#: admin/services/class-jagdbezirk-service.php:283
+msgid "Jagdbezirk nicht gefunden."
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:90
+msgid "Fehler beim Laden des Jagdbezirks: "
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:118
+#: admin/controllers/class-wildart-controller.php:103
+msgid "Fehler beim Erstellen: "
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:155
+msgid "Fehler beim Aktualisieren: "
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:188
+msgid "Fehler beim Loeschen: "
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:219
+msgid "Fehler beim Wiederherstellen: "
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:245
+msgid "Jagdbezirke verwalten"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:247
+msgid "Hier koennen Sie Eigenjagdbezirke erstellen, bearbeiten und Meldegruppen zuweisen."
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:257
+#: admin/views/class-dashboard-view.php:123
+#: admin/views/class-dashboard-view.php:286
+#: admin/views/class-dashboard-view.php:483
+#: admin/views/class-wildart-view.php:560
+msgid "Gesamt"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:264
+#: admin/controllers/class-jagdbezirk-controller.php:332
+#: admin/views/class-wildart-view.php:622
+msgid "Aktiv"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:271
+msgid "Mit Meldegruppen"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:280
+msgid "Neuen Jagdbezirk anlegen"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:284
+msgid "Inaktive anzeigen"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:293
+#: admin/controllers/class-jagdbezirk-controller.php:380
+#: admin/views/class-obmann-view.php:30
+#: admin/views/class-settings-view.php:188
+msgid "Name"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:294
+#: admin/controllers/class-jagdbezirk-controller.php:389
+msgid "Beschreibung"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:295
+#: admin/views/class-wildart-view.php:345
+msgid "Meldegruppen"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:296
+#: admin/views/class-limits-view.php:183
+#: admin/views/class-settings-view.php:189
+#: admin/views/class-submissions-view.php:102
+#: admin/views/class-wildart-view.php:602
+#: templates/admin-template-modern.php:54
+#: templates/summary-template.php:32
+msgid "Status"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:297
+#: admin/views/class-obmann-view.php:34
+#: admin/views/class-settings-view.php:190
+#: admin/views/class-submissions-view.php:103
+msgid "Aktionen"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:304
+msgid "Keine Jagdbezirke vorhanden. Erstellen Sie einen neuen Jagdbezirk."
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:325
+msgid "Keine"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:337
+msgid "Inaktiv"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:344
+#: admin/views/class-submissions-view.php:170
+#: frontend/templates/table.php:168
+msgid "Bearbeiten"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:350
+#: admin/controllers/class-jagdbezirk-controller.php:450
+#: admin/controllers/class-jagdbezirk-controller.php:820
+#: admin/controllers/class-jagdbezirk-controller.php:825
+msgid "Deaktivieren"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:356
+msgid "Wiederherstellen"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:372
+#: admin/controllers/class-jagdbezirk-controller.php:686
+msgid "Jagdbezirk anlegen"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:385
+msgid "Name des Jagdbezirks"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:393
+msgid "Optionale Beschreibung"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:397
+msgid "Meldegruppen zuweisen"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:402
+msgid "Keine Meldegruppen verfuegbar. Bitte erstellen Sie zuerst Meldegruppen in der Wildarten-Konfiguration."
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:418
+#: admin/controllers/class-jagdbezirk-controller.php:447
+#: frontend/templates/table.php:278
+msgid "Abbrechen"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:421
+#: admin/controllers/class-jagdbezirk-controller.php:775
+#: admin/controllers/class-jagdbezirk-controller.php:784
+#: admin/views/class-settings-view.php:90
+#: admin/views/class-wildart-view.php:425
+#: templates/form-template.php:176
+#: templates/public-form-template.php:121
+msgid "Speichern"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:432
+msgid "Jagdbezirk deaktivieren"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:437
+msgid "Moechten Sie diesen Jagdbezirk wirklich deaktivieren?"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:441
+msgid "Der Jagdbezirk wird nicht geloescht, sondern nur deaktiviert und kann spaeter wiederhergestellt werden."
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:711
+msgid "Laden..."
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:716
+msgid "Jagdbezirk bearbeiten"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:729
+msgid "Fehler beim Laden"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:734
+#: admin/controllers/class-jagdbezirk-controller.php:785
+#: admin/controllers/class-jagdbezirk-controller.php:824
+#: admin/controllers/class-jagdbezirk-controller.php:854
+msgid "Serverfehler"
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:754
+msgid "Bitte geben Sie einen Namen ein."
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:772
+#: templates/admin-template-modern.php:125
+msgid "Speichern..."
+msgstr ""
+
+#: admin/controllers/class-jagdbezirk-controller.php:780
 msgid "Fehler beim Speichern"
 msgstr ""
 
-# CSV Export Admin
-msgid "Export URL generieren"
+#: admin/controllers/class-jagdbezirk-controller.php:813
+msgid "Deaktivieren..."
 msgstr ""
 
-msgid "Direkter Download"
+#: admin/controllers/class-jagdbezirk-controller.php:819
+msgid "Fehler beim Deaktivieren"
 msgstr ""
 
-msgid "URL kopieren"
+#: admin/controllers/class-jagdbezirk-controller.php:834
+msgid "Moechten Sie diesen Jagdbezirk wiederherstellen?"
 msgstr ""
 
-msgid "Diese URLs sind öffentlich zugänglich ohne Anmeldung"
+#: admin/controllers/class-jagdbezirk-controller.php:850
+msgid "Fehler beim Wiederherstellen"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:33
+msgid "Wildart ist erforderlich"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:54
+msgid "Alle Felder sind erforderlich"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:60
+#: admin/controllers/class-wildart-controller.php:298
+msgid "Benutzer nicht gefunden"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:65
+msgid "Meldegruppe existiert nicht für diese Wildart"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:86
+#, php-format
+msgid "Obmann %s ist bereits der Meldegruppe %s (%s) zugewiesen"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:99
+#, php-format
+msgid "Obmann %s erfolgreich der Meldegruppe %s (%s) zugewiesen"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:109
+#: admin/controllers/class-wildart-controller.php:313
+msgid "Fehler beim Zuweisen des Obmanns"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:113
+#, php-format
+msgid "Fehler beim Zuweisen: %s"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:129
+msgid "User ID und Wildart sind erforderlich"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:141
+#, php-format
+msgid "Zuweisung für %s (%s) erfolgreich entfernt"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:149
+msgid "Fehler beim Entfernen der Zuweisung"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:153
+#, php-format
+msgid "Fehler beim Entfernen: %s"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:178
+msgid "Keine Obmann-Zuweisungen zum Entfernen gefunden"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:194
+#, php-format
+msgid "Alle Obmann-Zuweisungen erfolgreich entfernt (%d Einträge)"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:200
+msgid "Fehler beim Entfernen der Zuweisungen"
+msgstr ""
+
+#: admin/controllers/class-obmann-controller.php:204
+#, php-format
+msgid "Fehler beim Zurücksetzen: %s"
+msgstr ""
+
+#: admin/controllers/class-settings-controller.php:44
+msgid "Datenbank"
+msgstr ""
+
+#: admin/controllers/class-settings-controller.php:48
+msgid "Logging"
+msgstr ""
+
+#: admin/controllers/class-settings-controller.php:52
+msgid "Migrationen"
+msgstr ""
+
+#: admin/controllers/class-settings-controller.php:85
+#: admin/controllers/class-settings-controller.php:118
+#: admin/controllers/class-submissions-controller.php:74
+#: admin/controllers/class-submissions-controller.php:255
+msgid "Insufficient permissions"
+msgstr ""
+
+#: admin/controllers/class-settings-controller.php:98
+msgid "Migration erfolgreich durchgeführt"
+msgstr ""
+
+#: admin/controllers/class-settings-controller.php:104
+#: admin/views/class-settings-view.php:280
+#: admin/views/class-settings-view.php:310
+msgid "Migration fehlgeschlagen"
+msgstr ""
+
+#: admin/controllers/class-settings-controller.php:124
+msgid "Ungültige Zielversion"
+msgstr ""
+
+#: admin/controllers/class-settings-controller.php:135
+msgid "Rollback erfolgreich durchgeführt"
+msgstr ""
+
+#: admin/controllers/class-settings-controller.php:141
+#: admin/views/class-settings-view.php:340
+msgid "Rollback fehlgeschlagen"
+msgstr ""
+
+#: admin/controllers/class-settings-controller.php:158
+msgid "Keine Berechtigung"
+msgstr ""
+
+#: admin/controllers/class-settings-controller.php:165
+msgid "Gespeichert"
+msgstr ""
+
+#: admin/controllers/class-submissions-controller.php:55
+#: admin/controllers/class-submissions-controller.php:277
+#: admin/controllers/class-submissions-controller.php:298
+msgid "Ungültige Meldungs-ID"
+msgstr ""
+
+#: admin/controllers/class-submissions-controller.php:61
+msgid "Meldung erfolgreich gelöscht"
+msgstr ""
+
+#: admin/controllers/class-submissions-controller.php:63
+msgid "Fehler beim Löschen der Meldung"
+msgstr ""
+
+#: admin/controllers/class-submissions-controller.php:80
+#: admin/controllers/class-submissions-controller.php:183
+msgid "Ungueltige Meldungs-ID"
+msgstr ""
+
+#: admin/controllers/class-submissions-controller.php:86
+msgid "Meldung nicht gefunden"
+msgstr ""
+
+#: admin/controllers/class-submissions-controller.php:238
+msgid "Kategorie ist ein Pflichtfeld"
+msgstr ""
+
+#: admin/controllers/class-submissions-controller.php:242
+msgid "Meldung erfolgreich aktualisiert"
+msgstr ""
+
+#: admin/controllers/class-submissions-controller.php:244
+msgid "Fehler beim Aktualisieren der Meldung"
+msgstr ""
+
+#: admin/controllers/class-submissions-controller.php:261
+msgid "Meldegruppe ist erforderlich"
+msgstr ""
+
+#: admin/controllers/class-submissions-controller.php:284
+msgid "Meldung erfolgreich freigegeben"
+msgstr ""
+
+#: admin/controllers/class-submissions-controller.php:286
+msgid "Fehler beim Freigeben der Meldung"
+msgstr ""
+
+#: admin/controllers/class-submissions-controller.php:306
+#: admin/services/class-moderation-service.php:192
+msgid "Meldung abgelehnt"
+msgstr ""
+
+#: admin/controllers/class-submissions-controller.php:308
+msgid "Fehler beim Ablehnen der Meldung"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:95
+msgid "Ungültiger Wildart-Name"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:120
+#: admin/controllers/class-wildart-controller.php:145
+#: admin/controllers/class-wildart-controller.php:174
+#: admin/controllers/class-wildart-controller.php:203
+#: admin/controllers/class-wildart-controller.php:261
+msgid "Wildart nicht angegeben"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:128
+msgid "Fehler beim Löschen: "
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:155
+msgid "Fehler beim Laden: "
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:180
+msgid "Kategorien erfolgreich gespeichert"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:184
+#: admin/controllers/class-wildart-controller.php:213
+#: admin/controllers/class-wildart-controller.php:418
+msgid "Fehler beim Speichern: "
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:209
+msgid "Meldegruppen erfolgreich gespeichert"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:232
+#: admin/controllers/class-wildart-controller.php:292
+#: admin/controllers/class-wildart-controller.php:330
+msgid "Ungültige Parameter"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:238
+msgid "Limit-Modus erfolgreich geändert"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:242
+msgid "Fehler beim Ändern des Modus: "
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:269
+msgid "Limits erfolgreich gespeichert"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:273
+msgid "Fehler beim Speichern der Limits: "
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:305
+#, php-format
+msgid "%s erfolgreich als Obmann für %s (%s) zugewiesen"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:336
+msgid "Obmann-Zuweisung erfolgreich entfernt"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:340
+msgid "Fehler beim Entfernen der Obmann-Zuweisung"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:356
+msgid "Ungültige Meldegruppe-ID"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:365
+msgid "Jagdbezirke erfolgreich gespeichert"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:370
+msgid "Fehler beim Speichern der Jagdbezirke"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:389
+msgid "Fehler beim Laden der Zuweisungen: "
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:406
+msgid "Ungültige Reihenfolge-Daten"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:414
+msgid "Reihenfolge erfolgreich gespeichert"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:434
+msgid "Wildart erforderlich"
+msgstr ""
+
+#: admin/controllers/class-wildart-controller.php:456
+msgid "Alle Zuweisungen zurückgesetzt"
+msgstr ""
+
+#: admin/services/class-export-service.php:87
+msgid "Nicht unterstütztes Format"
+msgstr ""
+
+#: admin/services/class-export-service.php:233
+#: admin/services/class-export-service.php:462
+#: admin/views/class-dashboard-view.php:108
+#: admin/views/class-dashboard-view.php:283
+#: admin/views/class-settings-view.php:207
+msgid "Ausstehend"
+msgstr ""
+
+#: admin/services/class-export-service.php:234
+#: admin/services/class-export-service.php:463
+msgid "E-Mail-Bestätigung ausstehend"
+msgstr ""
+
+#: admin/services/class-export-service.php:235
+#: admin/services/class-export-service.php:464
+msgid "Genehmigung ausstehend"
+msgstr ""
+
+#: admin/services/class-export-service.php:236
+#: admin/services/class-export-service.php:465
+#: admin/views/class-dashboard-view.php:113
+#: admin/views/class-dashboard-view.php:284
+msgid "Genehmigt"
+msgstr ""
+
+#: admin/services/class-export-service.php:237
+#: admin/services/class-export-service.php:466
+#: admin/views/class-dashboard-view.php:118
+#: admin/views/class-dashboard-view.php:285
+msgid "Abgelehnt"
+msgstr ""
+
+#: admin/services/class-export-service.php:238
+msgid "Verifiziert"
+msgstr ""
+
+#: admin/services/class-export-service.php:255
+msgid "Export-Datei konnte nicht erstellt werden"
+msgstr ""
+
+#: admin/services/class-jagdbezirk-service.php:61
+#: admin/services/class-jagdbezirk-service.php:141
+msgid "Der Name des Jagdbezirks darf nicht leer sein."
+msgstr ""
+
+#: admin/services/class-jagdbezirk-service.php:68
+#: admin/services/class-jagdbezirk-service.php:148
+msgid "Der Name des Jagdbezirks ist zu lang (max. 255 Zeichen)."
+msgstr ""
+
+#: admin/services/class-jagdbezirk-service.php:77
+#: admin/services/class-jagdbezirk-service.php:157
+msgid "Ein Jagdbezirk mit diesem Namen existiert bereits."
+msgstr ""
+
+#: admin/services/class-jagdbezirk-service.php:90
+msgid "Fehler beim Erstellen des Jagdbezirks."
+msgstr ""
+
+#: admin/services/class-jagdbezirk-service.php:104
+msgid "Jagdbezirk erfolgreich erstellt."
+msgstr ""
+
+#: admin/services/class-jagdbezirk-service.php:167
+msgid "Fehler beim Aktualisieren des Jagdbezirks."
+msgstr ""
+
+#: admin/services/class-jagdbezirk-service.php:182
+msgid "Jagdbezirk erfolgreich aktualisiert."
+msgstr ""
+
+#: admin/services/class-jagdbezirk-service.php:215
+msgid "Dieser Jagdbezirk kann nicht geloescht werden, da bereits Meldungen existieren. Bitte deaktivieren Sie den Jagdbezirk stattdessen."
+msgstr ""
+
+#: admin/services/class-jagdbezirk-service.php:225
+msgid "Fehler beim Loeschen des Jagdbezirks."
+msgstr ""
+
+#: admin/services/class-jagdbezirk-service.php:234
+msgid "Jagdbezirk erfolgreich geloescht."
+msgstr ""
+
+#: admin/services/class-jagdbezirk-service.php:252
+msgid "Fehler beim Wiederherstellen des Jagdbezirks."
+msgstr ""
+
+#: admin/services/class-jagdbezirk-service.php:258
+msgid "Jagdbezirk erfolgreich wiederhergestellt."
+msgstr ""
+
+#: admin/services/class-jagdbezirk-service.php:294
+msgid "Fehler beim Zuweisen der Meldegruppen."
+msgstr ""
+
+#: admin/services/class-jagdbezirk-service.php:303
+msgid "Meldegruppen erfolgreich zugewiesen."
+msgstr ""
+
+#: admin/services/class-moderation-service.php:168
+msgid "Meldung genehmigt"
+msgstr ""
+
+#: admin/services/class-moderation-service.php:170
+#, php-format
+msgid ""
+"Guten Tag,\n"
+"\n"
+"Ihre Abschussmeldung (ID: %d) wurde genehmigt.\n"
+"\n"
+"Wildart: %s\n"
+"Kategorie: %s\n"
+"Abschussdatum: %s\n"
+"\n"
+"Mit freundlichen Grüßen\n"
+"Hegegemeinschaft HGMH"
+msgstr ""
+
+#: admin/services/class-moderation-service.php:194
+#, php-format
+msgid ""
+"Guten Tag,\n"
+"\n"
+"Ihre Abschussmeldung (ID: %d) wurde abgelehnt.\n"
+"\n"
+"Wildart: %s\n"
+"Kategorie: %s\n"
+"Abschussdatum: %s\n"
+"\n"
+"Grund der Ablehnung:\n"
+"%s\n"
+"\n"
+"Bitte korrigieren Sie die Meldung und reichen Sie sie erneut ein.\n"
+"\n"
+"Mit freundlichen Grüßen\n"
+"Hegegemeinschaft HGMH"
+msgstr ""
+
+#: admin/services/class-validation-service.php:72
+msgid "Sicherheitsprüfung fehlgeschlagen."
+msgstr ""
+
+#: admin/services/class-validation-service.php:134
+msgid "Wildart-Name darf nicht leer sein"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:35
+msgid "Abschussplan HGMH - Dashboard"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:45
+msgid "Gesamte Meldungen"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:53
+#: admin/views/class-dashboard-view.php:491
+msgid "Dieser Monat"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:58
+msgid "ggü. Vormonat"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:72
+msgid "Letzte WUS-Nummer"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:83
+msgid "Noch keine Meldungen"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:92
+#: admin/views/class-dashboard-view.php:507
+#: admin/views/class-wildart-view.php:90
+msgid "Wildarten"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:102
+msgid "Dieser Monat - Status-Übersicht"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:134
+msgid "Schnellaktionen"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:139
+#: admin/views/class-dashboard-view.php:590
+msgid "Alle Meldungen"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:143
+#: admin/views/class-dashboard-view.php:596
+#: frontend/templates/table.php:28
+#: templates/table-template.php:24
+msgid "CSV Export"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:156
+msgid "Status nach Wildart"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:167
+msgid "Erfüllungsstand Abschussplan"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:178
+#: admin/views/class-dashboard-view.php:558
+msgid "Letzte Aktivitäten"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:189
+msgid "Shortcode Referenz"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:200
+msgid "Plugin-Informationen"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:245
+msgid "Keine aktuellen Aktivitäten"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:251
+#: frontend/templates/table.php:119
+#: includes/class-activity-logger.php:190
+#: templates/table-template.php:115
+msgid "Unbekannter Benutzer"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:260
+msgid "hat eine Meldung hinzugefügt:"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:262
+#: admin/views/class-dashboard-view.php:572
+#, php-format
+msgid "vor %s"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:274
+msgid "Keine Daten vorhanden."
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:282
+#: admin/views/class-obmann-view.php:32
+#: admin/views/class-submissions-view.php:94
+#: frontend/templates/table.php:48
+#: frontend/templates/table.php:95
+#: templates/summary-table-template.php:52
+#: templates/summary-table-template.php:77
+msgid "Wildart"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:311
+msgid "Versionen"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:314
+msgid "Plugin-Version:"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:318
+msgid "Datenbank-Version:"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:322
+msgid "WordPress:"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:326
+msgid "PHP:"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:333
+msgid "Anforderungen"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:336
+msgid "WordPress mind.:"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:340
+msgid "Getestet bis:"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:344
+msgid "PHP mind.:"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:351
+msgid "Links"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:355
+msgid "GitHub Repository"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:359
+msgid "Fehler melden"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:363
+msgid "Dokumentation"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:379
+msgid "Erfassungsformular - Zeigt das Abschussformular für eine bestimmte Wildart an (nur für angemeldete Benutzer)"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:380
+msgid "species (Pflicht): Wildart (z.B. Rotwild, Damwild)"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:386
+msgid "Meldungstabelle mit Moderation - Zeigt alle Abschussmeldungen in einer Tabelle mit Bearbeitungsmöglichkeiten"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:387
+msgid "species: Wildart filtern | limit: Einträge pro Seite (Standard: 10) | page: Seitennummer"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:392
+msgid "Zusammenfassungstabelle - Zeigt eine öffentliche Tabelle mit genehmigten Meldungen"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:393
+msgid "species: Wildart filtern | meldegruppe: Jagdbezirk filtern"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:398
+msgid "Alternative Meldungstabelle - Legacy-Shortcode für Abschussmeldungen"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:399
+msgid "Keine Parameter erforderlich"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:405
+msgid "Wildart-Zusammenfassung - Zeigt Statistiken und Ist/Soll-Vergleich für eine Wildart"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:406
+msgid "species (Pflicht): Wildart für die Zusammenfassung"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:411
+msgid "Jagdbezirk-Zusammenfassung - Zeigt Statistiken für einen bestimmten Jagdbezirk"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:412
+msgid "meldegruppe: Name des Jagdbezirks (intern als Jagdbezirk behandelt)"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:417
+msgid "Kombinierte Zusammenfassung - Zeigt Daten für Wildart + Jagdbezirk"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:418
+msgid "Beide Filter kombinierbar für detaillierte Auswertung"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:424
+msgid "Limits-Verwaltung - Zeigt und bearbeitet Abschusskontingente (nur für Administratoren)"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:425
+msgid "species (Pflicht): Wildart für die Limits-Konfiguration"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:430
+msgid "Admin-Bereich - Zeigt die vollständige Admin-Konfiguration auf einer Frontend-Seite"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:431
+msgid "Keine Parameter - nur für Administratoren sichtbar"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:438
+msgid "Formulare"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:439
+msgid "Tabellen"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:440
+msgid "Zusammenfassungen"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:441
+msgid "Administration"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:499
+msgid "Aktive Jäger"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:516
+msgid "Wildarten Status"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:524
+msgid "Gut"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:528
+msgid "Hoch"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:531
+msgid "Mittel"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:566
+msgid "Unbekannt"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:585
+msgid "Zum Dashboard"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:829
+msgid "Wildarten-Fortschritt anzeigen"
+msgstr ""
+
+#: admin/views/class-dashboard-view.php:835
+msgid "Letzte Aktivitäten anzeigen"
+msgstr ""
+
+#: admin/views/class-limits-view.php:74
+#, php-format
+msgid "Limits-Konfiguration für %s"
+msgstr ""
+
+#: admin/views/class-limits-view.php:78
+msgid "Limit-Modus:"
+msgstr ""
+
+#: admin/views/class-limits-view.php:83
+#: admin/views/class-wildart-view.php:488
+msgid "Meldegruppen-spezifische Limits"
+msgstr ""
+
+#: admin/views/class-limits-view.php:89
+msgid "Gesamt-Hegegemeinschaft Limits"
+msgstr ""
+
+#: admin/views/class-limits-view.php:96
+#, php-format
+msgid "Abschuss-Limits für %s (Meldegruppen-spezifisch)"
+msgstr ""
+
+#: admin/views/class-limits-view.php:101
+msgid "SOLL-WERTE"
+msgstr ""
+
+#: admin/views/class-limits-view.php:105
+msgid "GESAMT-SOLL"
+msgstr ""
+
+#: admin/views/class-limits-view.php:137
+msgid "IST-WERTE & STATUS:"
+msgstr ""
+
+#: admin/views/class-limits-view.php:141
+msgid "IST-WERTE"
+msgstr ""
+
+#: admin/views/class-limits-view.php:145
+msgid "GESAMT-IST"
+msgstr ""
+
+#: admin/views/class-limits-view.php:146
+msgid "STATUS"
+msgstr ""
+
+#: admin/views/class-limits-view.php:175
+#, php-format
+msgid "Abschuss-Limits für %s (Gesamt-Hegegemeinschaft)"
+msgstr ""
+
+#: admin/views/class-limits-view.php:180
+#: admin/views/class-submissions-view.php:95
+#: admin/views/class-wildart-view.php:556
+#: admin/views/class-wildart-view.php:600
+#: templates/admin-template-modern.php:51
+#: templates/summary-template.php:28
+msgid "Kategorie"
+msgstr ""
+
+#: admin/views/class-limits-view.php:181
+msgid "Gesamt-Limit (SOLL)"
+msgstr ""
+
+#: admin/views/class-limits-view.php:182
+msgid "Aktuell (IST)"
+msgstr ""
+
+#: admin/views/class-limits-view.php:217
+#: admin/views/class-wildart-view.php:509
+msgid "Limits speichern"
+msgstr ""
+
+#: admin/views/class-obmann-view.php:20
+msgid "Noch keine Obmann-Zuweisungen vorhanden."
+msgstr ""
+
+#: admin/views/class-obmann-view.php:29
+msgid "Benutzername"
+msgstr ""
+
+#: admin/views/class-obmann-view.php:31
+msgid "E-Mail"
+msgstr ""
+
+#: admin/views/class-obmann-view.php:33
+#: admin/views/class-submissions-view.php:99
+#: frontend/templates/table.php:51
+#: frontend/templates/table.php:98
+#: templates/form-template.php:100
+#: templates/public-form-template.php:89
+#: templates/summary-table-template.php:55
+#: templates/summary-table-template.php:80
+#: templates/table-template.php:55
+#: templates/table-template.php:81
+msgid "Meldegruppe"
+msgstr ""
+
+#: admin/views/class-obmann-view.php:68
+msgid "Zuweisung bearbeiten"
+msgstr ""
+
+#: admin/views/class-obmann-view.php:74
+msgid "Zuweisung entfernen"
+msgstr ""
+
+#: admin/views/class-settings-view.php:21
+msgid "Datenbank-Verwaltung"
+msgstr ""
+
+#: admin/views/class-settings-view.php:25
+msgid "Datenbank-Status"
+msgstr ""
+
+#: admin/views/class-settings-view.php:28
+msgid "Tabellen-Status"
+msgstr ""
+
+#: admin/views/class-settings-view.php:31
+msgid "Datenbanktabellen sind aktiv"
+msgstr ""
+
+#: admin/views/class-settings-view.php:35
+msgid "Gesamte Datensätze"
+msgstr ""
+
+#: admin/views/class-settings-view.php:39
+msgid "Aktive Benutzer"
+msgstr ""
+
+#: admin/views/class-settings-view.php:40
+msgid "Benutzer"
+msgstr ""
+
+#: admin/views/class-settings-view.php:47
+msgid "Backup & Export"
+msgstr ""
+
+#: admin/views/class-settings-view.php:48
+msgid "Erstellen Sie regelmäßig Backups Ihrer Daten:"
+msgstr ""
+
+#: admin/views/class-settings-view.php:52
+msgid "Vollständiges Backup (CSV)"
+msgstr ""
+
+#: admin/views/class-settings-view.php:66
+msgid "Zentrales Logging"
+msgstr ""
+
+#: admin/views/class-settings-view.php:72
+msgid "Logging API-Key"
+msgstr ""
+
+#: admin/views/class-settings-view.php:82
+msgid "API-Key für das zentrale Nutzungs-Logging. Leer lassen um Logging zu deaktivieren."
+msgstr ""
+
+#: admin/views/class-settings-view.php:103
+msgid "Speichert..."
+msgstr ""
+
+#: admin/views/class-settings-view.php:137
+msgid "Datenbank-Migrationen"
+msgstr ""
+
+#: admin/views/class-settings-view.php:140
+msgid "Verwalten Sie die Datenbankschema-Versionen und Migrationen."
+msgstr ""
+
+#: admin/views/class-settings-view.php:150
+msgid "Aktuelle Schema-Version"
+msgstr ""
+
+#: admin/views/class-settings-view.php:153
+msgid "Ihre Datenbank ist auf dem neuesten Stand."
+msgstr ""
+
+#: admin/views/class-settings-view.php:156
+#, php-format
+msgid "Es sind %d ausstehende Migration(en) verfuegbar. Neueste Version: %d"
+msgstr ""
+
+#: admin/views/class-settings-view.php:170
+#: admin/views/class-settings-view.php:281
+#: admin/views/class-settings-view.php:286
+msgid "Alle Migrationen ausfuehren"
+msgstr ""
+
+#: admin/views/class-settings-view.php:174
+msgid "Status aktualisieren"
+msgstr ""
+
+#: admin/views/class-settings-view.php:180
+msgid "Verfuegbare Migrationen"
+msgstr ""
+
+#: admin/views/class-settings-view.php:182
+msgid "Keine Migrationen gefunden."
+msgstr ""
+
+#: admin/views/class-settings-view.php:187
+msgid "Version"
+msgstr ""
+
+#: admin/views/class-settings-view.php:202
+msgid "Angewendet"
+msgstr ""
+
+#: admin/views/class-settings-view.php:214
+msgid "Ausfuehren"
+msgstr ""
+
+#: admin/views/class-settings-view.php:218
+msgid "Zuruecksetzen"
+msgstr ""
+
+#: admin/views/class-settings-view.php:231
+msgid "Migrationsprotokoll"
+msgstr ""
+
+#: admin/views/class-settings-view.php:266
+msgid "Migrationen werden ausgefuehrt..."
+msgstr ""
+
+#: admin/views/class-settings-view.php:285
+msgid "Fehler bei der Kommunikation mit dem Server"
+msgstr ""
+
+#: admin/views/class-settings-view.php:319
+msgid "Sind Sie sicher, dass Sie diese Migration zuruecksetzen moechten? Dies kann Datenverlust verursachen!"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:43
+msgid "Alle Wildarten"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:54
+msgid "Aktuelle Auswahl exportieren"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:66
+#, php-format
+msgid "%s Einträge"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:90
+msgid "Alle auswählen"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:93
+msgid "ID"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:96
+msgid "WUS-Nummer"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:97
+#: frontend/templates/table.php:54
+#: frontend/templates/table.php:101
+#: templates/form-template.php:170
+#: templates/public-form-template.php:115
+#: templates/table-template.php:59
+#: templates/table-template.php:89
+msgid "Interne Notiz"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:98
+#: frontend/templates/table.php:53
+#: frontend/templates/table.php:100
+#: templates/form-template.php:164
+#: templates/public-form-template.php:109
+#: templates/summary-table-template.php:56
+#: templates/summary-table-template.php:81
+#: templates/table-template.php:60
+#: templates/table-template.php:90
+msgid "Bemerkung"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:100
+#: frontend/templates/table.php:52
+#: frontend/templates/table.php:99
+#: templates/form-template.php:151
+#: templates/table-template.php:56
+#: templates/table-template.php:84
+msgid "Jagdbezirk"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:101
+msgid "Datum"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:110
+msgid "Keine Meldungen gefunden."
+msgstr ""
+
+#: admin/views/class-submissions-view.php:133
+#, php-format
+msgid "Meldung %s auswählen"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:160
+#: frontend/templates/table.php:150
+msgid "Freigeben"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:165
+#: frontend/templates/table.php:157
+msgid "Ablehnen"
+msgstr ""
+
+#: admin/views/class-submissions-view.php:175
+msgid "Löschen"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:30
+msgid "Wildarten konfigurieren"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:36
+#: admin/views/class-wildart-view.php:311
+msgid "Konfiguration"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:40
+msgid "Jagdbezirke"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:80
+msgid "Wildarten-Konfiguration"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:83
+msgid "Konfigurieren Sie wildartspezifische Kategorien und Meldegruppen. Wählen Sie eine Wildart aus der linken Sidebar um deren Einstellungen zu bearbeiten."
+msgstr ""
+
+#: admin/views/class-wildart-view.php:93
+msgid "Neue Wildart"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:148
+#, php-format
+msgid "Konfiguration für %s"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:153
+#, php-format
+msgid "%s - Übersicht"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:156
+msgid "Gesamt-Ist:"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:161
+msgid "Aktive Meldegruppen:"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:165
+msgid "Kategorien:"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:174
+#, php-format
+msgid "Kategorien für %s"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:186
+#: admin/views/class-wildart-view.php:333
+msgid "Neue Kategorie..."
+msgstr ""
+
+#: admin/views/class-wildart-view.php:189
+msgid "Kategorie hinzufügen"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:193
+#: admin/views/class-wildart-view.php:338
+msgid "Kategorien speichern"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:199
+#, php-format
+msgid "Meldegruppen für %s"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:211
+#: admin/views/class-wildart-view.php:362
+msgid "Neue Meldegruppe..."
+msgstr ""
+
+#: admin/views/class-wildart-view.php:214
+msgid "Meldegruppe hinzufügen"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:218
+#: admin/views/class-wildart-view.php:367
+msgid "Meldegruppen speichern"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:316
+msgid "Kategorien"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:318
+msgid "Definieren Sie die Unterkategorien fuer diese Wildart (z.B. Geschlecht, Altersklasse)."
+msgstr ""
+
+#: admin/views/class-wildart-view.php:334
+#: admin/views/class-wildart-view.php:363
+msgid "Hinzufuegen"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:347
+msgid "Definieren Sie die Meldegruppen (Reviere/Bereiche) fuer diese Wildart."
+msgstr ""
+
+#: admin/views/class-wildart-view.php:375
+msgid "Meldegruppen-Konfiguration"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:377
+msgid "Weisen Sie jeder Meldegruppe einen Obmann und Jagdbezirke zu."
+msgstr ""
+
+#: admin/views/class-wildart-view.php:400
+msgid "Meldegruppen zuerst speichern"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:408
+msgid "Obmann:"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:413
+msgid "— kein Obmann —"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:432
+msgid "Obmann entfernen"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:443
+msgid "Jagdbezirke:"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:463
+msgid "Jagdbezirke speichern"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:468
+msgid "Noch keine Jagdbezirke konfiguriert."
+msgstr ""
+
+#: admin/views/class-wildart-view.php:479
+msgid "Abschuss-Limits"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:481
+msgid "Legen Sie fest, wie die Soll-Werte (Kontingente) aufgeteilt werden."
+msgstr ""
+
+#: admin/views/class-wildart-view.php:490
+msgid "Jede Meldegruppe erhaelt ein eigenes Kontingent pro Kategorie."
+msgstr ""
+
+#: admin/views/class-wildart-view.php:495
+msgid "Hegegemeinschaft-Gesamt-Limits"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:497
+msgid "Ein gemeinsames Kontingent fuer die gesamte Hegegemeinschaft pro Kategorie."
+msgstr ""
+
+#: admin/views/class-wildart-view.php:534
+msgid "Bitte konfigurieren Sie zuerst Kategorien fuer diese Wildart."
+msgstr ""
+
+#: admin/views/class-wildart-view.php:543
+msgid "Bitte konfigurieren Sie zuerst Meldegruppen fuer diese Wildart."
+msgstr ""
+
+#: admin/views/class-wildart-view.php:576
+#: admin/views/class-wildart-view.php:617
+msgid "Nur positive Zahlen erlaubt"
+msgstr ""
+
+#: admin/views/class-wildart-view.php:601
+msgid "Gesamt-Limit"
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:70
+#: frontend/shortcodes/class-table-shortcode.php:139
+msgid "Möchten Sie diese Meldung wirklich freigeben?"
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:71
+#: frontend/shortcodes/class-table-shortcode.php:140
+msgid "Möchten Sie diese Meldung wirklich ablehnen?"
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:72
+#: frontend/shortcodes/class-table-shortcode.php:141
+msgid "Bitte geben Sie einen Kommentar ein."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:73
+#: frontend/shortcodes/class-table-shortcode.php:142
+#: frontend/shortcodes/class-table-shortcode.php:182
+msgid "Meldung erfolgreich freigegeben."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:74
+#: frontend/shortcodes/class-table-shortcode.php:143
+#: frontend/shortcodes/class-table-shortcode.php:230
+msgid "Meldung erfolgreich abgelehnt."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:75
+#: frontend/shortcodes/class-table-shortcode.php:144
+#: frontend/shortcodes/class-table-shortcode.php:340
+msgid "Meldung erfolgreich aktualisiert."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:76
+#: frontend/shortcodes/class-table-shortcode.php:145
+msgid "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:172
+#: frontend/shortcodes/class-table-shortcode.php:213
+#: frontend/shortcodes/class-table-shortcode.php:265
+#: frontend/shortcodes/class-table-shortcode.php:437
+msgid "Ungültige Meldungs-ID."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:187
+#: frontend/shortcodes/class-table-shortcode.php:194
+msgid "Fehler beim Freigeben der Meldung. Bitte versuchen Sie es erneut."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:220
+msgid "Bitte geben Sie einen Kommentar für die Ablehnung ein."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:235
+#: frontend/shortcodes/class-table-shortcode.php:242
+msgid "Fehler beim Ablehnen der Meldung. Bitte versuchen Sie es erneut."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:256
+#: frontend/shortcodes/class-table-shortcode.php:364
+#: frontend/shortcodes/class-table-shortcode.php:410
+#: frontend/shortcodes/class-table-shortcode.php:432
+msgid "Nicht autorisiert."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:273
+msgid "Keine Berechtigung zum Bearbeiten dieser Meldung."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:330
+msgid "Keine Änderungen zum Speichern vorhanden."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:345
+msgid "Fehler beim Aktualisieren der Meldung."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:352
+msgid "Fehler beim Aktualisieren der Meldung. Bitte versuchen Sie es erneut."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:416
+msgid "Meldegruppe fehlt."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:444
+msgid "Meldung nicht gefunden."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:453
+msgid "Keine Berechtigung zum Löschen dieser Meldung."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:459
+msgid "Meldung gelöscht."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:461
+msgid "Fehler beim Löschen der Meldung."
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:478
+msgid "Meldungen Navigation"
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:485
+#: frontend/shortcodes/class-table-shortcode.php:487
+#: frontend/templates/table.php:188
+#: frontend/templates/table.php:193
+#: templates/summary-table-template.php:94
+#: templates/summary-table-template.php:99
+#: templates/table-template.php:148
+#: templates/table-template.php:153
+msgid "Zurück"
+msgstr ""
+
+#: frontend/shortcodes/class-table-shortcode.php:532
+#: frontend/shortcodes/class-table-shortcode.php:534
+#: frontend/templates/table.php:242
+#: frontend/templates/table.php:247
+#: templates/summary-table-template.php:153
+#: templates/summary-table-template.php:158
+#: templates/table-template.php:207
+#: templates/table-template.php:212
+msgid "Weiter"
+msgstr ""
+
+#: frontend/templates/table.php:24
+#: templates/summary-table-template.php:24
+#: templates/table-template.php:20
+msgid "Abschussmeldungen"
+msgstr ""
+
+#: frontend/templates/table.php:27
+#: templates/table-template.php:23
+msgid "Daten als CSV exportieren"
+msgstr ""
+
+#: frontend/templates/table.php:39
+msgid "Keine Abschussmeldungen vorhanden."
+msgstr ""
+
+#: frontend/templates/table.php:44
+msgid "Abschussmeldungen mit Moderationsoptionen"
+msgstr ""
+
+#: frontend/templates/table.php:47
+#: frontend/templates/table.php:82
+#: templates/form-template.php:45
+#: templates/public-form-template.php:34
+#: templates/summary-table-template.php:51
+#: templates/summary-table-template.php:62
+#: templates/table-template.php:54
+#: templates/table-template.php:68
+msgid "Abschussdatum"
+msgstr ""
+
+#: frontend/templates/table.php:49
+#: frontend/templates/table.php:96
+#: templates/form-template.php:51
+#: templates/public-form-template.php:40
+#: templates/summary-table-template.php:53
+#: templates/summary-table-template.php:78
+#: templates/table-template.php:57
+#: templates/table-template.php:87
+msgid "Abschuss"
+msgstr ""
+
+#: frontend/templates/table.php:50
+#: frontend/templates/table.php:97
+#: templates/form-template.php:93
+#: templates/public-form-template.php:82
+#: templates/summary-table-template.php:54
+#: templates/summary-table-template.php:79
+#: templates/table-template.php:58
+#: templates/table-template.php:88
+msgid "WUS"
+msgstr ""
+
+#: frontend/templates/table.php:55
+#: frontend/templates/table.php:102
+#: templates/table-template.php:61
+#: templates/table-template.php:91
+msgid "Erstellt von"
+msgstr ""
+
+#: frontend/templates/table.php:56
+#: frontend/templates/table.php:126
+#: templates/table-template.php:62
+#: templates/table-template.php:122
+msgid "Erstellt am"
+msgstr ""
+
+#: frontend/templates/table.php:58
+#: frontend/templates/table.php:137
+msgid "Moderation"
+msgstr ""
+
+#: frontend/templates/table.php:122
+#: templates/table-template.php:118
+msgid "Kein Name verfügbar"
+msgstr ""
+
+#: frontend/templates/table.php:151
+#, php-format
+msgid "Meldung %d freigeben"
+msgstr ""
+
+#: frontend/templates/table.php:158
+#, php-format
+msgid "Meldung %d ablehnen"
+msgstr ""
+
+#: frontend/templates/table.php:169
+#, php-format
+msgid "Meldung %d bearbeiten"
+msgstr ""
+
+#: frontend/templates/table.php:183
+#: templates/summary-table-template.php:89
+#: templates/table-template.php:143
+msgid "Abschussmeldungen Navigation"
+msgstr ""
+
+#: frontend/templates/table.php:187
+#: templates/summary-table-template.php:93
+#: templates/table-template.php:147
+msgid "Vorherige Seite"
+msgstr ""
+
+#: frontend/templates/table.php:241
+#: templates/summary-table-template.php:152
+#: templates/table-template.php:206
+msgid "Nächste Seite"
+msgstr ""
+
+#: frontend/templates/table.php:261
+msgid "Abschussmeldung ablehnen"
+msgstr ""
+
+#: frontend/templates/table.php:262
+msgid "Schließen"
+msgstr ""
+
+#: frontend/templates/table.php:271
+msgid "Ablehnungsgrund (Pflichtfeld)"
+msgstr ""
+
+#: frontend/templates/table.php:272
+msgid "Bitte geben Sie einen Grund für die Ablehnung an..."
+msgstr ""
+
+#: frontend/templates/table.php:279
+msgid "Ablehnen bestätigen"
+msgstr ""
+
+#: includes/class-form-handler.php:353
+#, php-format
+msgid "Warnung: Unbekannte Wildart \"%s\". Zeige Gesamtstatistiken."
+msgstr ""
+
+#: includes/class-form-handler.php:385
+msgid "Sie müssen angemeldet sein, um eine Abschussmeldung zu erstellen."
+msgstr ""
+
+#: includes/class-form-handler.php:392
+msgid "Sicherheitscheck fehlgeschlagen. Bitte laden Sie die Seite neu und versuchen Sie es erneut."
+msgstr ""
+
+#: includes/class-form-handler.php:417
+#: includes/class-form-handler.php:432
+#: includes/class-form-handler.php:442
+#: includes/class-public-form-handler.php:142
+#: includes/class-public-form-handler.php:160
+#: includes/class-public-form-handler.php:173
+msgid "Dieses Feld ist erforderlich."
+msgstr ""
+
+#: includes/class-form-handler.php:424
+#: includes/class-public-form-handler.php:151
+msgid "Das Datum darf nicht in der Zukunft liegen."
+msgstr ""
+
+#: includes/class-form-handler.php:427
+#: includes/class-public-form-handler.php:154
+msgid "Ungültiges Datumsformat."
+msgstr ""
+
+#: includes/class-form-handler.php:437
+msgid "Bitte waehlen Sie einen gueltigen Wert aus."
+msgstr ""
+
+#: includes/class-form-handler.php:447
+msgid "Bitte waehlen Sie eine gueltige Meldegruppe aus."
+msgstr ""
+
+#: includes/class-form-handler.php:455
+msgid "Bitte waehlen Sie einen gueltigen Jagdbezirk aus."
+msgstr ""
+
+#: includes/class-form-handler.php:461
+#: includes/class-public-form-handler.php:187
+msgid "WUS muss eine ganze Zahl sein."
+msgstr ""
+
+#: includes/class-form-handler.php:463
+#: includes/class-public-form-handler.php:189
+msgid "WUS muss zwischen 1000000 und 9999999 liegen."
+msgstr ""
+
+#: includes/class-form-handler.php:466
+#: includes/class-public-form-handler.php:197
+msgid "Diese WUS-Nummer ist bereits vergeben. Bitte geben Sie eine andere WUS-Nummer an."
+msgstr ""
+
+#: includes/class-form-handler.php:473
+#: includes/class-public-form-handler.php:204
+msgid "Bitte beheben Sie die Fehler im Formular."
+msgstr ""
+
+#: includes/class-form-handler.php:496
+msgid "Abschussmeldung erfolgreich gespeichert!"
+msgstr ""
+
+#: includes/class-form-handler.php:501
+#: includes/class-public-form-handler.php:238
+msgid "Es gab einen Fehler beim Speichern der Meldung. Bitte versuchen Sie es erneut."
+msgstr ""
+
+#: includes/class-form-handler.php:515
+msgid "Sie haben keine Berechtigung für diese Aktion."
+msgstr ""
+
+#: includes/class-form-handler.php:522
+#: includes/class-form-handler.php:873
+msgid "Sicherheitscheck fehlgeschlagen."
+msgstr ""
+
+#: includes/class-form-handler.php:552
+msgid "Höchstgrenzen erfolgreich gespeichert."
+msgstr ""
+
+#: includes/class-form-handler.php:906
+msgid "Meldegruppe ist erforderlich."
+msgstr ""
+
+#: includes/class-public-form-handler.php:102
+msgid "Sicherheitsüberprüfung fehlgeschlagen. Bitte laden Sie die Seite neu."
+msgstr ""
+
+#: includes/class-public-form-handler.php:114
+#, php-format
+msgid "Sie haben das Limit von %d Meldungen pro Stunde erreicht. Bitte versuchen Sie es später erneut."
+msgstr ""
+
+#: includes/class-public-form-handler.php:135
+msgid "E-Mail-Adresse ist erforderlich."
+msgstr ""
+
+#: includes/class-public-form-handler.php:137
+msgid "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+msgstr ""
+
+#: includes/class-public-form-handler.php:167
+msgid "Bitte wählen Sie einen gültigen Wert aus."
+msgstr ""
+
+#: includes/class-public-form-handler.php:180
+msgid "Bitte wählen Sie eine gültige Meldegruppe aus."
+msgstr ""
+
+#: includes/class-public-form-handler.php:233
+msgid "Ihre Meldung wurde erfolgreich übermittelt! Bitte prüfen Sie Ihr E-Mail-Postfach und bestätigen Sie Ihre E-Mail-Adresse innerhalb von 48 Stunden."
+msgstr ""
+
+#: includes/class-verification-service.php:155
+msgid "Ungültiger oder abgelaufener Verifizierungslink."
+msgstr ""
+
+#: includes/class-verification-service.php:178
+msgid "Fehler bei der Verifizierung. Bitte versuchen Sie es später erneut."
+msgstr ""
+
+#: includes/class-verification-service.php:184
+msgid "Email erfolgreich verifiziert! Ihre Meldung wurde bestätigt."
+msgstr ""
+
+#: includes/class-verification-service.php:208
+msgid "Bitte bestätigen Sie Ihre Abschuss-Meldung"
+msgstr ""
+
+#: includes/class-verification-service.php:245
+msgid "Email-Verifizierung erforderlich"
+msgstr ""
+
+#: includes/class-verification-service.php:246
+msgid "Vielen Dank für Ihre Abschuss-Meldung."
+msgstr ""
+
+#: includes/class-verification-service.php:249
+msgid "Ihre Meldung:"
+msgstr ""
+
+#: includes/class-verification-service.php:252
+msgid "Wildart:"
+msgstr ""
+
+#: includes/class-verification-service.php:255
+msgid "Kategorie:"
+msgstr ""
+
+#: includes/class-verification-service.php:260
+msgid "Bitte bestätigen Sie Ihre Email-Adresse durch Klicken auf den folgenden Link:"
+msgstr ""
+
+#: includes/class-verification-service.php:263
+msgid "Email-Adresse bestätigen"
+msgstr ""
+
+#: includes/class-verification-service.php:266
+msgid "Dieser Link ist 48 Stunden gültig."
+msgstr ""
+
+#: includes/class-verification-service.php:267
+msgid "Falls Sie diese Meldung nicht erstellt haben, können Sie diese Email ignorieren."
+msgstr ""
+
+#: includes/repositories/class-wildart-repository.php:551
+#: includes/repositories/class-wildart-repository.php:577
+msgid "Wildart Name ist erforderlich."
+msgstr ""
+
+#: includes/repositories/class-wildart-repository.php:631
+#: includes/repositories/class-wildart-repository.php:661
+msgid "Wildart ist erforderlich."
+msgstr ""
+
+#: templates/admin-template-modern.php:20
+msgid "Abschussplan-Verwaltung"
+msgstr ""
+
+#: templates/admin-template-modern.php:33
+msgid "Abschuss-Kontingente (Soll) verwalten"
+msgstr ""
+
+#: templates/admin-template-modern.php:37
+msgid "Umschalten"
+msgstr ""
+
+#: templates/admin-template-modern.php:44
+msgid "Legen Sie die Soll-Werte (Kontingente) fuer jede Kategorie fest und vergleichen Sie sie mit den aktuellen Ist-Werten."
+msgstr ""
+
+#: templates/admin-template-modern.php:52
+msgid "Ist-Wert"
+msgstr ""
+
+#: templates/admin-template-modern.php:53
+msgid "Soll-Wert"
+msgstr ""
+
+#: templates/admin-template-modern.php:91
+#: templates/summary-template.php:51
+#: templates/summary-template.php:74
+msgid "Unbegrenzt"
+msgstr ""
+
+#: templates/admin-template-modern.php:102
+msgid "Kontingente speichern"
+msgstr ""
+
+#: templates/admin-template-modern.php:105
+msgid "Alle zuruecksetzen"
+msgstr ""
+
+#: templates/admin-template-modern.php:156
+msgid "Ein Fehler ist aufgetreten."
+msgstr ""
+
+#: templates/admin-template-modern.php:168
+msgid "Sind Sie sicher, dass Sie alle Kontingente auf 0 zuruecksetzen moechten?"
+msgstr ""
+
+#: templates/form-template.php:13
+#: templates/public-form-template.php:13
+msgid "Abschussmeldung"
+msgstr ""
+
+#: templates/form-template.php:28
+msgid "Meldung wird erstellt für:"
+msgstr ""
+
+#: templates/form-template.php:31
+msgid "Sie sind angemeldet als"
+msgstr ""
+
+#: templates/form-template.php:42
+#: templates/public-form-template.php:24
+msgid "Abschussdaten"
+msgstr ""
+
+#: templates/form-template.php:53
+#: templates/form-template.php:132
+#: templates/public-form-template.php:42
+#: templates/public-form-template.php:91
+msgid "Bitte wählen..."
+msgstr ""
+
+#: templates/form-template.php:77
+#: templates/public-form-template.php:66
+msgid "Limit erreicht - Überschreitung erlaubt"
+msgstr ""
+
+#: templates/form-template.php:79
+#: templates/public-form-template.php:68
+msgid "Limit erreicht"
+msgstr ""
+
+#: templates/form-template.php:95
+#: templates/public-form-template.php:84
+msgid "7-stellige WUS-Nummer (1000000-9999999)"
+msgstr ""
+
+#: templates/form-template.php:153
+msgid "Bitte zuerst Meldegruppe wählen..."
+msgstr ""
+
+#: templates/form-template.php:158
+msgid "Lade Jagdbezirke..."
+msgstr ""
+
+#: templates/public-form-template.php:27
+msgid "E-Mail-Adresse"
+msgstr ""
+
+#: templates/public-form-template.php:29
+msgid "Sie erhalten eine Bestätigungs-E-Mail zur Verifizierung Ihrer Meldung."
+msgstr ""
+
+#: templates/summary-table-template.php:33
+#: templates/table-template.php:36
+msgid "Keine Abschussmeldungen vorhanden"
+msgstr ""
+
+#: templates/summary-table-template.php:36
+#: templates/table-template.php:39
+msgid "Es wurden noch keine Meldungen für diese Wildart erfasst. Melden Sie Ihren ersten Abschuss, um die Übersicht zu starten."
+msgstr ""
+
+#: templates/summary-table-template.php:41
+#: templates/table-template.php:44
+msgid "Erste Meldung erfassen"
+msgstr ""
+
+#: templates/summary-table-template.php:48
+msgid "Zusammenfassung der Abschussmeldungen"
+msgstr ""
+
+#: templates/summary-template.php:21
+msgid "Aktuelle Abschusszahlen"
+msgstr ""
+
+#: templates/summary-template.php:29
+msgid "Abschuss (Ist)"
+msgstr ""
+
+#: templates/summary-template.php:30
+msgid "Abschuss (Plan)"
+msgstr ""
+
+#: templates/summary-template.php:31
+msgid "Frei"
+msgstr ""
+
+#: templates/summary-template.php:55
+#: templates/summary-template.php:59
+#: templates/summary-template.php:63
+#, php-format
+msgid "%.1f%%"
+msgstr ""
+
+#: templates/table-template.php:51
+msgid "Liste der Abschussmeldungen"
 msgstr ""

@@ -3,6 +3,7 @@
 WordPress-Plugin für Hegegemeinschaften: Abschussmeldungen erfassen, moderieren, auswerten und exportieren – mit
 Kontingenten (Limits) je Wildart, Kategorie und Meldegruppe.
 
+- **Version:** 26.12.0 (Änderungen siehe `wp-content/plugins/abschussplan-hgmh/CHANGELOG.md`).
 - **Anforderungen:** PHP 7.4 oder neuer, WordPress 5.0 oder neuer. Getestet mit PHP 8.4 und WordPress 7.1.5
   (sowie PHP 7.4).
 - **Datenbank:** ausschließlich die WordPress-Datenbank (MySQL/MariaDB). Tabellen `wp_hgmh_*`.
@@ -10,7 +11,7 @@ Kontingenten (Limits) je Wildart, Kategorie und Meldegruppe.
 
 ## Installation
 
-1. ZIP-Datei des Plugins in WordPress unter *Plugins → Installieren → Plugin hochladen* hochladen und aktivieren.
+1. ZIP-Datei des Plugins (`bin/build-zip.sh` erzeugt `dist/abschussplan-hgmh-26.12.0.zip`) in WordPress unter *Plugins → Installieren → Plugin hochladen* hochladen und aktivieren.
 2. Beim Aktivieren und bei Updates legt das Plugin Tabellen an bzw. migriert sie automatisch (Schemaversion 12).
 3. Unter *Abschussplan → Einrichtung* Wildarten, Kategorien, Meldegruppen und Jagdbezirke anlegen, unter
    *Abschussplan → Meldungen/Einstellungen* Limits und Obleute pflegen.

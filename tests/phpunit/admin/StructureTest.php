@@ -10,6 +10,11 @@ class StructureTest extends AHGMH_TestCase {
 		return WP_PLUGIN_DIR . '/abschussplan-hgmh/admin/class-admin-page-modern.php';
 	}
 
+	/** Kein Schema-Wechsel durch das Aufraeumen (Release 26.12.0). */
+	public function test_db_version_unchanged() {
+		$this->assertSame( '12', AHGMH_DB_VERSION );
+	}
+
 	public function test_admin_page_is_slim() {
 		$src = file_get_contents( $this->admin_page_file() );
 		$this->assertLessThan( 500, count( explode( "\n", $src ) ), 'Admin-Seite zu lang' );

@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Abschussplan HGMH
  * Plugin URI: https://github.com/foe05/pr25_one
- * Description: Collect and view game shoots for registration with local hunting authorities in Germany. Version 3.0: Complete architectural refactoring with enterprise features including moderation workflow, email verification, activity logging, and migration manager.
- * Version: 26.4.1
+ * Description: Collect and view game shoots for registration with local hunting authorities in Germany.
+ * Version: 26.12.0
  * Author: foe05
  * Author URI: https://github.com/foe05
  * License: GPL v3 or later
@@ -11,7 +11,7 @@
  * Text Domain: abschussplan-hgmh
  * Domain Path: /languages
  * Requires at least: 5.0
- * Tested up to: 6.5
+ * Tested up to: 7.1
  * Requires PHP: 7.4
  * Network: false
  * Update URI: https://github.com/foe05/pr25_one
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'AHGMH_PLUGIN_FILE', __FILE__ );
 define( 'AHGMH_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AHGMH_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'AHGMH_PLUGIN_VERSION', '26.4.1' );
+define( 'AHGMH_PLUGIN_VERSION', '26.12.0' );
 define( 'AHGMH_DB_VERSION', '12' );
 
 /*
