@@ -772,73 +772,8 @@ class AHGMH_Form_Handler {
         }
     }
 
-    /**
-     * Get category allow exceeding settings for a specific species
-     * 
-     * @param string $species Game species
-     */
-    private function get_category_allow_exceeding($species = 'Rotwild') {
-        // Get dynamic categories for the specified species
-        $categories_key = 'ahgmh_categories_' . sanitize_key($species);
-        $categories = get_option($categories_key, array());
-        
-        $default = array();
-        foreach ($categories as $category) {
-            $default[$category] = false;
-        }
-        
-        // Get species-specific allow exceeding settings
-        $option_key = 'abschuss_category_allow_exceeding_' . sanitize_key($species);
-        $allow_exceeding = get_option($option_key, $default);
-        
-        return $allow_exceeding;
-    }
 
-    /**
-     * Get meldegruppen-specific category limits with fallback to species defaults
-     * 
-     * @param string $species Game species
-     * @param string $meldegruppe Meldegruppe name
-     * @return array Array of category => limit
-     */
-    private function get_meldegruppen_category_limits($species, $meldegruppe) {
-        $database = abschussplan_hgmh()->database;
-        
-        // Get dynamic categories for the specified species
-        $categories_key = 'ahgmh_categories_' . sanitize_key($species);
-        $categories = get_option($categories_key, array());
-        
-        $limits = array();
-        foreach ($categories as $category) {
-            $applicable_limits = $database->get_applicable_limits($species, $meldegruppe, $category);
-            $limits[$category] = $applicable_limits['limit'];
-        }
-        
-        return $limits;
-    }
 
-    /**
-     * Get meldegruppen-specific allow exceeding settings with fallback to species defaults
-     * 
-     * @param string $species Game species
-     * @param string $meldegruppe Meldegruppe name
-     * @return array Array of category => allow_exceeding
-     */
-    private function get_meldegruppen_category_allow_exceeding($species, $meldegruppe) {
-        $database = abschussplan_hgmh()->database;
-        
-        // Get dynamic categories for the specified species
-        $categories_key = 'ahgmh_categories_' . sanitize_key($species);
-        $categories = get_option($categories_key, array());
-        
-        $allow_exceeding = array();
-        foreach ($categories as $category) {
-            $applicable_limits = $database->get_applicable_limits($species, $meldegruppe, $category);
-            $allow_exceeding[$category] = $applicable_limits['allow_exceeding'];
-        }
-        
-        return $allow_exceeding;
-    }
 
     /**
      * Render limits configuration for specific species

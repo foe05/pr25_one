@@ -1474,15 +1474,6 @@ class AHGMH_Database_Handler {
         return $summary_data;
     }
     
-    /**
-     * Check if value is an associative array (not indexed)
-     *
-     * @param mixed $value Value to check
-     * @return bool True if associative array
-     */
-    private function is_assoc_array($value) {
-        return is_array($value) && array_keys($value) !== range(0, count($value) - 1);
-    }
 
     /**
      * Get the limit mode for a specific species

@@ -81,9 +81,6 @@ if ( is_admin() ) {
     require_once AHGMH_PLUGIN_DIR . 'admin/views/class-wildart-view.php';
 
     // Admin controllers.
-    require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-dashboard-controller.php';
-    require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-data-controller.php';
-    require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-settings-controller.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-wildart-controller.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-jagdbezirk-controller.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-export-controller.php';
