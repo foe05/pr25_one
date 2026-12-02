@@ -22,7 +22,10 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
 function ahgmh_uninstall_cleanup() {
     global $wpdb;
     
-    // Include the database handler class for cleanup
+    // Include the database handler class for cleanup. Its COUNTED_STATUSES constant refers to
+    // HGMH_Submission_Repository::COUNTED_STATUSES, so the repository is loaded first (the plugin
+    // itself is not loaded during uninstall).
+    require_once plugin_dir_path(__FILE__) . 'includes/repositories/class-submission-repository.php';
     require_once plugin_dir_path(__FILE__) . 'includes/class-database-handler.php';
     
     // Remove the main submissions table using the database handler
