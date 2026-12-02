@@ -42,10 +42,6 @@ require_once AHGMH_PLUGIN_DIR . 'includes/class-rest-api.php';
 // Core repositories (used by services below).
 require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-submission-repository.php';
 
-// Moderation services.
-require_once AHGMH_PLUGIN_DIR . 'includes/services/class-email-service.php';
-require_once AHGMH_PLUGIN_DIR . 'includes/services/class-moderation-service.php';
-
 // Frontend shortcodes.
 require_once AHGMH_PLUGIN_DIR . 'frontend/shortcodes/class-table-shortcode.php';
 
