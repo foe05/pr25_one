@@ -1,7 +1,8 @@
 <?php
 /**
  * Zielstruktur der Admin-Seite (Phase C, Task 20): class-admin-page-modern.php enthaelt nur noch Menue und Assets;
- * Seiten und AJAX liegen in admin/controllers/ und admin/views/. Golden-frei.
+ * Seiten und AJAX liegen in admin/controllers/ und admin/views/. Zielstruktur des Datenbank-Handlers (Phase D,
+ * Task 24): nur Schema-Methoden und Weiterleitungen. Golden-frei.
  */
 class StructureTest extends AHGMH_TestCase {
 
@@ -29,5 +30,41 @@ class StructureTest extends AHGMH_TestCase {
 		}
 		sort( $methods );
 		$this->assertSame( array( '__construct', 'add_admin_menu', 'enqueue_admin_scripts' ), $methods );
+	}
+
+	/**
+	 * Zielstruktur des Datenbank-Handlers (Phase D, Task 24): nur noch Schema-Methoden und kurze
+	 * @deprecated-Weiterleitungen (erreichbar ueber abschussplan_hgmh()->database).
+	 */
+	public function test_database_handler_is_facade() {
+		$schema = array(
+			'__construct',
+			'create_table',
+			'create_v2_schema_tables',
+			'create_meldegruppen_config_table',
+			'create_meldegruppen_limits_table',
+			'get_table_name',
+			'cleanup_database',
+		);
+		$rc     = new ReflectionClass( 'AHGMH_Database_Handler' );
+		$errors = array();
+		foreach ( $rc->getMethods() as $m ) {
+			if ( in_array( $m->getName(), $schema, true ) ) {
+				continue;
+			}
+			if ( ! $m->isPublic() ) {
+				$errors[] = $m->getName() . ': nicht oeffentlich, keine Schema-Methode';
+				continue;
+			}
+			// Rumpf = Zeilen zwischen Signatur-Zeile und schliessender Klammer.
+			$body_lines = $m->getEndLine() - $m->getStartLine() - 1;
+			if ( $body_lines > 3 ) {
+				$errors[] = $m->getName() . ': Rumpf ' . $body_lines . ' Zeilen';
+			}
+			if ( false === strpos( (string) $m->getDocComment(), '@deprecated' ) ) {
+				$errors[] = $m->getName() . ': ohne @deprecated';
+			}
+		}
+		$this->assertSame( array(), $errors, 'AHGMH_Database_Handler ist keine reine Fassade' );
 	}
 }
