@@ -76,6 +76,8 @@ if ( is_admin() ) {
     require_once AHGMH_PLUGIN_DIR . 'admin/views/class-wildart-view.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/views/class-submissions-view.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/views/class-settings-view.php';
+    require_once AHGMH_PLUGIN_DIR . 'admin/views/class-limits-view.php';
+    require_once AHGMH_PLUGIN_DIR . 'admin/views/class-export-view.php';
 
     // Admin controllers.
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-wildart-controller.php';
@@ -224,17 +226,21 @@ class Abschussplan_HGMH {
      *       wp_ajax_* hooks. Verify with has_action().
      */
     private function init_admin() {
+        // Controllers that also register hooks: one instance each, shared with the menu.
+        $export_controller  = new AHGMH_Export_Controller();
+        $wildart_controller = new AHGMH_Wildart_Controller();
+
         // Legacy admin page (menus + page renders).
         $this->admin = new AHGMH_Admin_Page_Modern(array(
             'abschussplan-hgmh'          => new AHGMH_Dashboard_Controller(),
             'abschussplan-hgmh-data'     => new AHGMH_Submissions_Controller(),
+            'abschussplan-hgmh-wildarten' => $wildart_controller,
+            'abschussplan-hgmh-import'   => $export_controller,
             'abschussplan-hgmh-settings' => new AHGMH_Settings_Controller(),
         ));
 
         // Modular controllers -- each registers its own AJAX handlers.
         new AHGMH_Jagdbezirk_Controller();
-        new AHGMH_Export_Controller();
-        new AHGMH_Wildart_Controller();
     }
 
     /**

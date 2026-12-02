@@ -23,11 +23,34 @@ class AHGMH_Export_Controller {
     private $export_service;
 
     /**
+     * @var AHGMH_Export_View
+     */
+    private $export_view;
+
+    /**
      * Constructor
      */
     public function __construct() {
         $this->export_service = new AHGMH_Export_Service();
+        $this->export_view = new AHGMH_Export_View();
         $this->register_ajax_handlers();
+    }
+
+    /**
+     * Render Export page
+     */
+    public function render_page() {
+        ?>
+        <div class="wrap ahgmh-admin-modern">
+            <h1 class="ahgmh-page-title">
+                <span class="dashicons dashicons-download"></span>
+                <?php echo esc_html__('Export', 'abschussplan-hgmh'); ?>
+            </h1>
+            <div class="ahgmh-tab-content">
+                <?php $this->export_view->render(); ?>
+            </div>
+        </div>
+        <?php
     }
 
     /**
