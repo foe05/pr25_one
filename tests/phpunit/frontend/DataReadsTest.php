@@ -41,6 +41,31 @@ class DataReadsTest extends AHGMH_TestCase {
 	}
 
 	/**
+	 * Ordnet assoziative Arrays nach Schluessel (Listen bleiben). Mehrere Plugin-Abfragen haben kein ORDER BY
+	 * (GROUP BY in get_category_counts() / count-Abfragen, get_meldegruppen_limits(), get_meldegruppen_allow_exceeding()
+	 * und darauf aufbauende get_public_summary_data()): die Schluesselreihenfolge haengt von der physischen Zeilenfolge
+	 * und damit von den vorher gelaufenen Tests ab. Die Goldens sind deshalb reihenfolgeunabhaengig serialisiert.
+	 *
+	 * @param mixed $v
+	 * @return mixed
+	 */
+	private static function canonical( $v ) {
+		if ( is_object( $v ) ) {
+			$v = (array) $v;
+		}
+		if ( ! is_array( $v ) ) {
+			return $v;
+		}
+		foreach ( $v as $k => $item ) {
+			$v[ $k ] = self::canonical( $item );
+		}
+		if ( array_keys( $v ) !== range( 0, count( $v ) - 1 ) ) {
+			ksort( $v, SORT_STRING );
+		}
+		return $v;
+	}
+
+	/**
 	 * Fuehrt $fn aus, sammelt Meldungen unter $label und liefert den Wert als JSON-Zeile.
 	 */
 	private function rec( string $label, callable $fn ): string {
@@ -94,7 +119,7 @@ class DataReadsTest extends AHGMH_TestCase {
 		foreach ( $notices as $n ) {
 			self::$notices[] = $label . ' :: ' . $n;
 		}
-		return $label . ' => ' . json_encode( $value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION ) . "\n";
+		return $label . ' => ' . json_encode( self::canonical( $value ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION ) . "\n";
 	}
 
 	/** Wert-Golden und (eigenes) Notices-Golden zu einem Test; leert die gesammelten Meldungen. */
@@ -332,19 +357,26 @@ class DataReadsTest extends AHGMH_TestCase {
 		// AUTO_INCREMENT-Zaehler auch nach dem Rollback und wuerden die Meldungs-IDs der spaeteren Test-Goldens
 		// (z. B. REST-POST) verschieben. Fuer die Zaehlung ist beides gleichwertig.
 		$now = current_time( 'mysql' );
-		foreach ( array( 1, 2, 3 ) as $id ) {
+		$ids = array_map( 'intval', $wpdb->get_col( "SELECT id FROM $table ORDER BY id LIMIT 4" ) );
+		$this->assertCount( 4, $ids, 'Mindestens vier Fixture-Meldungen erwartet' );
+		foreach ( array_slice( $ids, 0, 3 ) as $id ) {
 			$wpdb->update( $table, array( 'submitted_at' => $now ), array( 'id' => $id ) );
 		}
-		$wpdb->update( $table, array( 'submitted_at' => '2026-11-15 12:00:00' ), array( 'id' => 4 ) );
+		$wpdb->update( $table, array( 'submitted_at' => '2026-11-15 12:00:00' ), array( 'id' => $ids[3] ) );
 
 		$this->assertSame( 3 + $fixtures_this, $this->db()->count_submissions_this_month() );
 
 		// Befund: count_submissions_last_month() liest die nicht vorhandene Spalte created_at: wpdb-Fehler, Ergebnis 0
 		// (obwohl im November Meldungen liegen). Aktuelles Verhalten festgehalten.
-		$wpdb->suppress_errors( true );
-		$last = $this->db()->count_submissions_last_month();
+		$old_sup = $wpdb->suppress_errors( true );
+		try {
+			$last       = $this->db()->count_submissions_last_month();
+			$last_error = (string) $wpdb->last_error;
+		} finally {
+			$wpdb->suppress_errors( $old_sup );
+		}
 		$this->assertSame( 0, $last );
-		$this->assertStringContainsString( 'created_at', (string) $wpdb->last_error );
+		$this->assertStringContainsString( 'created_at', $last_error );
 		$november = (int) $wpdb->get_var( "SELECT COUNT(*) FROM $table WHERE DATE_FORMAT(submitted_at, '%Y-%m') = '2026-11'" );
 		$this->assertGreaterThan( 0, $november );
 	}

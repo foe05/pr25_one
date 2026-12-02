@@ -1,5 +1,5 @@
 get_status_counts_by_species() => []
-count_submissions_this_month_by_status() => {"pending":0,"approved":0,"rejected":0,"total":0}
+count_submissions_this_month_by_status() => {"approved":0,"pending":0,"rejected":0,"total":0}
 count_submissions_this_month() => 0
 count_submissions_last_month() => 0
 count_submissions() => 26
