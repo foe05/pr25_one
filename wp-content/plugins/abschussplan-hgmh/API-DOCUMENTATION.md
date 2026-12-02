@@ -26,6 +26,13 @@ oder Anwendungspasswörter (HTTP Basic). Nicht angemeldet: Fehler `rest_forbidde
 | `/user/profile` | GET | angemeldet | Rolle (`obmann`/`vorstand`), Rechte |
 | `/export` | GET | angemeldet | alle Meldungen als JSON; `species`, `from_date`, `to_date`, `format` (nur `json`) |
 
+### GET /submissions
+
+Liefert nur **freigegebene** Meldungen (`approved_only`). Felder je Eintrag: `id`, `species`, `date`, `category`,
+`wus` (WUS-Nummer), `jagdbezirk`, `meldegruppe`, `created_at`; die interne Notiz wird nicht ausgegeben. Dazu
+`pagination` (`current_page`, `per_page`, `total_items`, `total_pages`). Die Route ist anonym lesbar, Jagdbezirk und
+WUS-Nummer sind also öffentlich (siehe `docs/bekannte-luecken.md`, Sicherheit).
+
 ### POST /submissions
 
 Pflicht: `species`, `date` (nicht in der Zukunft), `category` (muss zur Wildart gehören), `jagdbezirk`.

@@ -22,7 +22,7 @@ Kontingenten (Limits) je Wildart, Kategorie und Meldegruppe.
 | Besucher | nicht angemeldet | Zusammenfassung ansehen, öffentliches Formular mit E-Mail-Bestätigung |
 | Obmann | angemeldeter Benutzer mit Meldegruppen-Zuweisung je Wildart | Meldungen für die zugewiesene Wildart erfassen und die Tabelle sehen |
 | Vorstand | Benutzer mit `manage_options` (Administrator) | alles, inkl. Admin-Seiten, Einstellungen, Export |
-| Moderator | Benutzer mit der Capability `moderate_submissions` | Meldungen freigeben/ablehnen (siehe `docs/bekannte-luecken.md`, Einschränkungen) |
+| Moderator | Benutzer mit der Capability `moderate_submissions` | sieht die Moderations-Bedienelemente, Freigeben/Ablehnen wird aber vom Handler verweigert (siehe `docs/bekannte-luecken.md`, Fachlich) |
 
 ## Shortcodes
 
@@ -41,7 +41,7 @@ Hinweis: `[abschuss_limits]` liest das Attribut `wildart` (nicht `species`).
 
 ## Export
 
-CSV-Export über *Abschussplan → Export*; der Export-Link ist per Nonce geschützt. Die REST-Schnittstelle ist in
+CSV-Export über *Abschussplan → Export*; der Export-Link (`admin-ajax.php?action=export_abschuss_csv`) ist **öffentlich erreichbar**, er prüft weder Anmeldung noch Nonce noch Rechte (siehe `docs/bekannte-luecken.md`, Sicherheit). Die REST-Schnittstelle ist in
 `wp-content/plugins/abschussplan-hgmh/API-DOCUMENTATION.md` beschrieben.
 
 ## Bekannte Lücken
