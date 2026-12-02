@@ -10,6 +10,8 @@
  */
 class RestTest extends AHGMH_TestCase {
 
+	use AHGMH_New_Row_Masks;
+
 	const ROLES = array( 'anonym', 'besucher', 'obmann_rot', 'admin' );
 
 	/** Fall => [Methode, Route, Query-/Body-Parameter]. */
@@ -53,6 +55,13 @@ class RestTest extends AHGMH_TestCase {
 		);
 	}
 
+	/** Neue IDs (R13): AUTO_INCREMENT ueberlebt Rollbacks, daher <NEU>. */
+	protected function new_id_columns(): array {
+		return array(
+			'submission_id' => 'hgmh_submissions_v2',
+		);
+	}
+
 	public function provide_cases(): array {
 		$out = array();
 		foreach ( array_keys( self::cases() ) as $case ) {
@@ -72,7 +81,8 @@ class RestTest extends AHGMH_TestCase {
 		$_GET = $_POST = $_REQUEST = array();
 		$GLOBALS['wp_rest_server'] = null;
 		wp_set_current_user( AHGMH_Test_Fixtures::user_id( $role ) );
-		$before = AHGMH_Test_Fixtures::dump_state();
+		$before     = AHGMH_Test_Fixtures::dump_state();
+		$before_ids = $this->plugin_row_ids();
 
 		$notices   = array();
 		$log_file  = (string) tempnam( sys_get_temp_dir(), 'ahgmh-rest-log' );
@@ -132,22 +142,24 @@ class RestTest extends AHGMH_TestCase {
 		foreach ( $headers as $k => $v ) {
 			$text .= 'Header ' . $k . ': ' . $v . "\n";
 		}
-		$text .= "== Antwort\n" . AHGMH_Test_Normalizer::json( (string) wp_json_encode( $data ) ) . "\n";
+		$new_ids = $this->new_row_ids( $before_ids );
+		$text   .= "== Antwort\n" . $this->mask_json( AHGMH_Test_Normalizer::json( (string) wp_json_encode( $data ) ), $new_ids ) . "\n";
 
 		if ( 'POST' === $method ) {
-			$after   = AHGMH_Test_Fixtures::dump_state();
+			$after   = $this->mask_dump( AHGMH_Test_Fixtures::dump_state(), $new_ids );
 			$added   = array_diff( explode( "\n", $after ), explode( "\n", $before ) );
 			$removed = array_diff( explode( "\n", $before ), explode( "\n", $after ) );
-			$text   .= "== Aenderungen dump_state()\n";
+			$diff    = '';
 			foreach ( $removed as $line ) {
-				$text .= '- ' . $line . "\n";
+				$diff .= '- ' . $line . "\n";
 			}
 			foreach ( $added as $line ) {
-				$text .= '+ ' . $line . "\n";
+				$diff .= '+ ' . $line . "\n";
 			}
 			if ( ! $added && ! $removed ) {
-				$text .= "(keine)\n";
+				$diff .= "(keine)\n";
 			}
+			$text .= "== Aenderungen dump_state()\n" . $diff;
 		}
 		$GLOBALS['wp_rest_server'] = null;
 		return array( $text, $notices );

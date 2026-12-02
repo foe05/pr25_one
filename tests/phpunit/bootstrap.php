@@ -93,5 +93,6 @@ require $ahgmh_tests_dir . '/includes/bootstrap.php';
 
 require_once __DIR__ . '/includes/trait-golden.php';
 require_once __DIR__ . '/includes/trait-real-tables.php';
+require_once __DIR__ . '/includes/trait-new-row-masks.php';
 require_once __DIR__ . '/includes/class-testcase.php';
 require_once __DIR__ . '/includes/class-ajax-testcase.php';
