@@ -1,0 +1,6 @@
+falscher Nonce (admin): 500  title=WordPress &rsaquo; Error
+besucher (Nonce des Administrators passt nicht zur Sitzung): 500  title=WordPress &rsaquo; Error
+anonym: 302 /wp-login.php?redirect_to=http%3A%2F%2Flocalhost%3A18425%2Fwp-admin%2Fadmin.php%3Fahgmh_export%3D1%26nonce%3D0000000000%26wildart%3DRotwild%26format%3Dcsv&reauth=1
+Erfolg (admin, Rotwild, csv): 302 /wp-content/uploads/<JAHR>/<MONAT>/abschuss_export_<HEUTE>_<ZEIT>_<ZUFALL>.csv
+Download: 200 text/csv
+Erfolg (admin, Rotwild) mit format=xlsx (liefert trotzdem csv): 302 /wp-content/uploads/<JAHR>/<MONAT>/abschuss_export_<HEUTE>_<ZEIT>_<ZUFALL>.csv title=

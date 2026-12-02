@@ -1,0 +1,13 @@
+alle (anon, ohne Parameter): 200 | content-type: text/csv; charset=utf-8 | content-disposition: attachment; filename="abschussplan_alle_<HEUTE>.csv"
+alle-admin (admin, ohne Parameter): 200 | content-type: text/csv; charset=utf-8 | content-disposition: attachment; filename="abschussplan_alle_<HEUTE>.csv"
+rotwild (anon, &species=Rotwild): 200 | content-type: text/csv; charset=utf-8 | content-disposition: attachment; filename="abschussplan_rotwild_<HEUTE>.csv"
+rehwild-sued (anon, &species=Rehwild%20S%C3%BCd): 200 | content-type: text/csv; charset=utf-8 | content-disposition: attachment; filename="abschussplan_rehwild-sud_<HEUTE>.csv"
+zeitraum (anon, &species=Rotwild&from=2026-06-01&to=2026-08-31): 200 | content-type: text/csv; charset=utf-8 | content-disposition: attachment; filename="abschussplan_rotwild_<HEUTE>_2026-06-01_to_2026-08-31.csv"
+nur-von (anon, &from=2026-10-01): 200 | content-type: text/csv; charset=utf-8 | content-disposition: attachment; filename="abschussplan_alle_<HEUTE>_from_2026-10-01.csv"
+dateiname (anon, &filename=Mein%20Test%3A%20Export%2F1): 200 | content-type: text/csv; charset=utf-8 | content-disposition: attachment; filename="Mein-Test-Export1.csv"
+dateiname-species (anon, &species=Damwild&filename=herbst): 200 | content-type: text/csv; charset=utf-8 | content-disposition: attachment; filename="herbst.csv"
+unbekannte-art (anon, &species=Gamswild): 200 | content-type: text/csv; charset=utf-8 | content-disposition: attachment; filename="abschussplan_gamswild_<HEUTE>.csv"
+  Koerper alle-admin: 38 Zeilen, sha256 f3dd36cab02c
+  Koerper dateiname: 38 Zeilen, sha256 f3dd36cab02c
+  Koerper dateiname-species: 11 Zeilen, sha256 bc3c20299627
+  Koerper unbekannte-art: 1 Zeilen, sha256 86a33e939340

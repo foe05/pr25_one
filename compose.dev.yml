@@ -1,0 +1,73 @@
+# Dev-Instanz fuer Klicktests und bin/http-check.sh. Nur Compose-Projekt pr25-dev, nur 127.0.0.1:18425.
+# Start:  docker compose -f compose.dev.yml up -d && bin/dev-seed.sh
+# Stopp:  docker compose -f compose.dev.yml stop      (Daten bleiben; nie "down -v")
+# Zugriff von aussen per SSH-Tunnel: ssh -L 18425:127.0.0.1:18425 <host>, dann http://localhost:18425
+# Die Datenbank ist nur im Compose-Netz erreichbar (kein Port) und hat deshalb kein Passwort.
+# Hinweis: wp-config.php entsteht beim ersten Start im Volume wp_data; Aenderungen an WORDPRESS_CONFIG_EXTRA
+# greifen erst, wenn die Datei im Volume geloescht und der Dienst neu gestartet wird.
+name: pr25-dev
+
+x-wp-env: &wp-env
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_USER: root
+  WORDPRESS_DB_PASSWORD: ""
+  WORDPRESS_DB_NAME: wordpress
+  WORDPRESS_DEBUG: "1"
+  WORDPRESS_CONFIG_EXTRA: |
+    define('WP_DEBUG_LOG', '/var/www/html/wp-content/debug.log');
+    define('WP_DEBUG_DISPLAY', false);
+    define('WP_HTTP_BLOCK_EXTERNAL', true);
+    define('DISABLE_WP_CRON', true);
+    define('AUTOMATIC_UPDATER_DISABLED', true);
+    define('WP_AUTO_UPDATE_CORE', false);
+
+x-wp-volumes: &wp-volumes
+  - wp_data:/var/www/html
+  - ./wp-content/plugins/abschussplan-hgmh:/var/www/html/wp-content/plugins/abschussplan-hgmh:ro
+  - ./dev/mu-ahgmh-dev.php:/var/www/html/wp-content/mu-plugins/ahgmh-dev.php:ro
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: wordpress
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  wordpress:
+    image: wordpress:7.1.5-php8.4-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18425:80"
+    environment: *wp-env
+    volumes: *wp-volumes
+
+  # Nur per `docker compose -f compose.dev.yml run --rm cli ...` (startet nicht mit `up`).
+  cli:
+    image: wordpress:cli-php8.4
+    profiles: ["cli"]
+    depends_on:
+      db:
+        condition: service_healthy
+    user: "33:33"
+    environment:
+      <<: *wp-env
+      HOME: /tmp
+    volumes:
+      - wp_data:/var/www/html
+      - ./wp-content/plugins/abschussplan-hgmh:/var/www/html/wp-content/plugins/abschussplan-hgmh:ro
+      - ./dev/mu-ahgmh-dev.php:/var/www/html/wp-content/mu-plugins/ahgmh-dev.php:ro
+      - .:/repo:ro
+    working_dir: /var/www/html
+
+volumes:
+  db_data:
+  wp_data:

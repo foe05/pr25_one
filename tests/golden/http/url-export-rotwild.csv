@@ -1,0 +1,23 @@
+﻿ID;Wildart;Kategorie;Datum;WUS-Nummer;Jagdbezirk;Meldegruppe;Erfasser;Erfassungsdatum;Status;Bemerkungen;Interne Notiz;Genehmigt von;Genehmigt am;Ablehnungsgrund
+15;Rotwild;Schmalspießer (AK1);2026-11-28 00:00:00;1000115;Bärental;Süd;Vera Vorstand;28.11.2026 17:25;Genehmigt;;;;;
+14;Rotwild;Wildkalb (AK0);2026-10-03 00:00:00;;Eichenhain;Nord;k.wagner@example.org;03.10.2026 20:45;expired;;;;;
+14;Rotwild;Wildkalb (AK0);2026-10-03 00:00:00;;Eichenhain;Ost;k.wagner@example.org;03.10.2026 20:45;expired;;;;;
+13;Rotwild;Alttier (AK 2);2026-09-05 00:00:00;1000113;Bärental;Süd;Alt Eins;05.09.2026 18:00;Genehmigt;;;;;
+12;Rotwild;Hirschkalb (AK 0);2026-08-15 00:00:00;1000112;Eichenhain;Nord;Otto Rot;15.08.2026 19:15;Genehmigt;Stück im Bärengrund geborgen, Gewicht 38 kg;Rücksprache mit Jagdpächter Jürgen Müller wegen Wildschäden nötig;;;
+12;Rotwild;Hirschkalb (AK 0);2026-08-15 00:00:00;1000112;Eichenhain;Ost;Otto Rot;15.08.2026 19:15;Genehmigt;Stück im Bärengrund geborgen, Gewicht 38 kg;Rücksprache mit Jagdpächter Jürgen Müller wegen Wildschäden nötig;;;
+11;Rotwild;Schmaltier (AK 1);2026-08-01 00:00:00;;Bärental;Süd;k.wagner@example.org;01.08.2026 21:30;Verifiziert;;;;;
+10;Rotwild;Schmaltier (AK 1);2026-07-18 00:00:00;;Eichenhain;Nord;jaeger.becker@example.org;18.07.2026 18:55;Genehmigung ausstehend;;;;;
+10;Rotwild;Schmaltier (AK 1);2026-07-18 00:00:00;;Eichenhain;Ost;jaeger.becker@example.org;18.07.2026 18:55;Genehmigung ausstehend;;;;;
+9;Rotwild;Wildkalb (AK0);2026-07-11 00:00:00;;Bärental;Süd;w.schulz@example.org;11.07.2026 19:05;email_verified;;;;;
+8;Rotwild;Alter Hirsch (AK 4);2026-07-04 00:00:00;;Eichenhain;Nord;k.wagner@example.org;04.07.2026 20:20;E-Mail-Bestätigung ausstehend;;;;;
+8;Rotwild;Alter Hirsch (AK 4);2026-07-04 00:00:00;;Eichenhain;Ost;k.wagner@example.org;04.07.2026 20:20;E-Mail-Bestätigung ausstehend;;;;;
+7;Rotwild;Mittelalter Hirsch (AK 3);2026-06-20 00:00:00;;Bärental;Süd;w.schulz@example.org;20.06.2026 17:40;Abgelehnt;;;Vera Vorstand;22.06.2026 10:00;Doppelte Meldung (siehe WUS 1000103)
+6;Rotwild;Junger Hirsch (AK 2);2026-06-13 00:00:00;;Eichenhain;Nord;jaeger.becker@example.org;13.06.2026 22:01;Ausstehend;;;;;
+6;Rotwild;Junger Hirsch (AK 2);2026-06-13 00:00:00;;Eichenhain;Ost;jaeger.becker@example.org;13.06.2026 22:01;Ausstehend;;;;;
+5;Rotwild;Schmalspießer (AK1);2026-06-06 00:00:00;1000105;Alte Mühle;Nord (alt);Alt Vier;06.06.2026 21:10;Genehmigt;;;;;
+4;Rotwild;Alttier (AK 2);2026-05-23 00:00:00;;Bärental;Süd;jaeger.becker@example.org;23.05.2026 19:45;Genehmigt;;;Mia Moderatorin;25.05.2026 08:15;
+3;Rotwild;Hirschkalb (AK 0);2026-05-16 00:00:00;1000103;Bärental;Süd;Vera Vorstand;17.05.2026 09:30;Genehmigt;;;;;
+2;Rotwild;Wildkalb (AK0);2026-05-09 00:00:00;1000102;Eichenhain;Nord;Otto Rot;09.05.2026 20:03;Genehmigt;Nachsuche mit Hund;;;;
+2;Rotwild;Wildkalb (AK0);2026-05-09 00:00:00;1000102;Eichenhain;Ost;Otto Rot;09.05.2026 20:03;Genehmigt;Nachsuche mit Hund;;;;
+1;Rotwild;Schmaltier (AK 1);2026-05-02 00:00:00;1000101;Eichenhain;Nord;Otto Rot;02.05.2026 18:12;Genehmigt;;;;;
+1;Rotwild;Schmaltier (AK 1);2026-05-02 00:00:00;1000101;Eichenhain;Ost;Otto Rot;02.05.2026 18:12;Genehmigt;;;;;

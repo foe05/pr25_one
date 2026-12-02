@@ -1,0 +1,11 @@
+Fixture-Token (Meldung 8, abgelaufen): 302 -> /
+   Meldung auf der Zielseite: alert alert-danger alert-dismissible fade show | Ungültiger oder abgelaufener Verifizierungslink.
+unbekanntes Token: 302 -> /
+   Meldung auf der Zielseite: alert alert-danger alert-dismissible fade show | Ungültiger oder abgelaufener Verifizierungslink.
+leeres Token: 302 -> /
+   Meldung auf der Zielseite: alert alert-danger alert-dismissible fade show | Ungültiger oder abgelaufener Verifizierungslink.
+frisches Token (noch gueltig): 302 -> /
+   Meldung auf der Zielseite: alert alert-success alert-dismissible fade show | Email erfolgreich verifiziert! Ihre Meldung wurde bestätigt.
+dasselbe Token nochmals (bereits verifiziert): 302 -> /
+   Meldung auf der Zielseite: alert alert-danger alert-dismissible fade show | Ungültiger oder abgelaufener Verifizierungslink.
+Status danach: pending
