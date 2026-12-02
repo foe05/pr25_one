@@ -459,14 +459,4 @@ class AHGMH_Wildart_Controller {
             wp_send_json_error( esc_html( $e->getMessage() ) );
         }
     }
-
-    /**
-     * Render wildart configuration section.
-     *
-     * @return string Rendered HTML.
-     */
-    public function render_config_section() {
-        $wildarten = $this->wildart_service->get_all_wildarten();
-        return $this->wildart_view->render_master_detail_ui( $wildarten );
-    }
 }
