@@ -83,6 +83,7 @@ if ( is_admin() ) {
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-export-controller.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-submissions-controller.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-settings-controller.php';
+    require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-dashboard-controller.php';
 
     // Legacy admin page (monolith -- provides menus and page rendering).
     require_once AHGMH_PLUGIN_DIR . 'admin/class-admin-page-modern.php';
@@ -225,6 +226,7 @@ class Abschussplan_HGMH {
     private function init_admin() {
         // Legacy admin page (menus + page renders).
         $this->admin = new AHGMH_Admin_Page_Modern(array(
+            'abschussplan-hgmh'          => new AHGMH_Dashboard_Controller(),
             'abschussplan-hgmh-data'     => new AHGMH_Submissions_Controller(),
             'abschussplan-hgmh-settings' => new AHGMH_Settings_Controller(),
         ));

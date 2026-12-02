@@ -15,7 +15,7 @@ class AHGMH_Settings_View {
      * Render database settings tab
      */
     public function render_database_settings() {
-        $stats = abschussplan_hgmh()->admin->get_dashboard_stats();
+        $stats = ( new AHGMH_Dashboard_Service() )->get_dashboard_stats();
         ?>
         <div class="ahgmh-panel">
             <h2><?php echo esc_html__('Datenbank-Verwaltung', 'abschussplan-hgmh'); ?></h2>

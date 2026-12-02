@@ -25,7 +25,7 @@ class AHGMH_Settings_Controller {
     /**
      * Render settings page with tabs
      *
-     * Settings tabs: Datenbank, Export-Konfiguration, Logging, Migrationen
+     * Settings tabs: Datenbank, Logging, Migrationen
      * (Wildarten-Konfiguration and Jagdbezirke moved to dedicated Wildarten page)
      */
     public function render_page() {
