@@ -1187,212 +1187,80 @@ class AHGMH_Database_Handler {
     }
     
     /**
-     * Get all Eigenjagdbezirke
-     *
-     * @return array
+     * @deprecated Use AHGMH_Jagdbezirk_Repository::get_all_flat() (kept for access via abschussplan_hgmh()->database).
      */
     public function get_jagdbezirke() {
-        global $wpdb;
-
-        $e  = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
-        $jm = $wpdb->prefix . 'hgmh_jagdbezirk_meldegruppen';
-        $m  = $wpdb->prefix . 'hgmh_meldegruppen';
-
-        return $wpdb->get_results(
-            "SELECT e.id, e.name AS jagdbezirk, m.name AS meldegruppe, e.description AS bemerkung, e.is_active AS active
-             FROM $e e
-             LEFT JOIN $jm jm ON e.id = jm.jagdbezirk_id
-             LEFT JOIN $m m ON jm.meldegruppe_id = m.id
-             ORDER BY e.name ASC",
-            ARRAY_A
-        ) ?: array();
+        return (new AHGMH_Jagdbezirk_Repository())->get_all_flat();
     }
 
     /**
-     * Get active Eigenjagdbezirke
-     *
-     * @return array
+     * @deprecated Use AHGMH_Jagdbezirk_Repository::get_active_flat() (kept for access via abschussplan_hgmh()->database).
      */
     public function get_active_jagdbezirke() {
-        global $wpdb;
-
-        $e  = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
-        $jm = $wpdb->prefix . 'hgmh_jagdbezirk_meldegruppen';
-        $m  = $wpdb->prefix . 'hgmh_meldegruppen';
-
-        return $wpdb->get_results(
-            "SELECT e.id, e.name AS jagdbezirk, m.name AS meldegruppe, e.description AS bemerkung
-             FROM $e e
-             LEFT JOIN $jm jm ON e.id = jm.jagdbezirk_id
-             LEFT JOIN $m m ON jm.meldegruppe_id = m.id
-             WHERE e.is_active = 1
-             ORDER BY e.name ASC",
-            ARRAY_A
-        ) ?: array();
+        return (new AHGMH_Jagdbezirk_Repository())->get_active_flat();
     }
 
     /**
-     * Insert new Eigenjagdbezirk
-     *
-     * @param array $data Keys: jagdbezirk (name), meldegruppe_id or meldegruppe (name), bemerkung
-     * @return int|false Insert ID or false
+     * @deprecated Use AHGMH_Jagdbezirk_Repository::insert_legacy() (kept for access via abschussplan_hgmh()->database).
      */
     public function insert_jagdbezirk($data) {
-        global $wpdb;
-
-        $e = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
-        $m = $wpdb->prefix . 'hgmh_meldegruppen';
-
-        // Resolve meldegruppe_id
-        if (!empty($data['meldegruppe_id'])) {
-            $meldegruppe_id = absint($data['meldegruppe_id']);
-        } elseif (!empty($data['meldegruppe'])) {
-            $meldegruppe_id = (int) $wpdb->get_var($wpdb->prepare(
-                "SELECT id FROM $m WHERE name = %s",
-                sanitize_text_field($data['meldegruppe'])
-            ));
-        } else {
-            $meldegruppe_id = 0;
-        }
-
-        $result = $wpdb->insert(
-            $e,
-            array(
-                'name'          => sanitize_text_field($data['jagdbezirk']),
-                'meldegruppe_id' => $meldegruppe_id,
-                'description'   => isset($data['bemerkung']) ? sanitize_textarea_field($data['bemerkung']) : '',
-                'is_active'     => isset($data['ungueltig']) && $data['ungueltig'] ? 0 : 1,
-            ),
-            array('%s', '%d', '%s', '%d')
-        );
-
-        return $result ? $wpdb->insert_id : false;
+        return (new AHGMH_Jagdbezirk_Repository())->insert_legacy($data);
     }
 
     /**
-     * Update Eigenjagdbezirk
-     *
-     * @param int   $id   Record ID
-     * @param array $data Keys: jagdbezirk, meldegruppe_id or meldegruppe, bemerkung, ungueltig
-     * @return int|false
+     * @deprecated Use AHGMH_Jagdbezirk_Repository::update_legacy() (kept for access via abschussplan_hgmh()->database).
      */
     public function update_jagdbezirk($id, $data) {
-        global $wpdb;
-
-        $e = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
-        $m = $wpdb->prefix . 'hgmh_meldegruppen';
-
-        $update = array('name' => sanitize_text_field($data['jagdbezirk']));
-
-        if (!empty($data['meldegruppe_id'])) {
-            $update['meldegruppe_id'] = absint($data['meldegruppe_id']);
-        } elseif (!empty($data['meldegruppe'])) {
-            $update['meldegruppe_id'] = (int) $wpdb->get_var($wpdb->prepare(
-                "SELECT id FROM $m WHERE name = %s",
-                sanitize_text_field($data['meldegruppe'])
-            ));
-        }
-
-        if (isset($data['bemerkung'])) {
-            $update['description'] = sanitize_textarea_field($data['bemerkung']);
-        }
-
-        if (isset($data['ungueltig'])) {
-            $update['is_active'] = $data['ungueltig'] ? 0 : 1;
-        }
-
-        return $wpdb->update($e, $update, array('id' => $id), null, array('%d'));
+        return (new AHGMH_Jagdbezirk_Repository())->update_legacy($id, $data);
     }
 
     /**
-     * Delete Eigenjagdbezirk
-     *
-     * @param int $id
-     * @return int|false
+     * @deprecated Use AHGMH_Jagdbezirk_Repository::delete_row() (kept for access via abschussplan_hgmh()->database).
      */
     public function delete_jagdbezirk($id) {
-        global $wpdb;
-        return $wpdb->delete($wpdb->prefix . 'hgmh_eigenjagdbezirke', array('id' => $id), array('%d'));
+        return (new AHGMH_Jagdbezirk_Repository())->delete_row($id);
     }
 
     /**
-     * Delete all Eigenjagdbezirke
-     *
-     * @return int|false
+     * @deprecated Use AHGMH_Jagdbezirk_Repository::delete_all() (kept for access via abschussplan_hgmh()->database).
      */
     public function delete_all_jagdbezirke() {
-        global $wpdb;
-        return $wpdb->query("DELETE FROM {$wpdb->prefix}hgmh_eigenjagdbezirke");
+        return (new AHGMH_Jagdbezirk_Repository())->delete_all();
     }
 
     /**
-     * Get eigenjagdbezirke for a specific wildart (via meldegruppe relationship)
-     *
-     * @param string $wildart Wildart name
-     * @return array
+     * @deprecated Use AHGMH_Jagdbezirk_Repository::get_by_wildart() (kept for access via abschussplan_hgmh()->database).
      */
     public function get_wildart_jagdbezirke($wildart) {
-        global $wpdb;
-
-        $e = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
-        $m = $wpdb->prefix . 'hgmh_meldegruppen';
-        $w = $wpdb->prefix . 'hgmh_wildarten';
-
-        return $wpdb->get_results($wpdb->prepare(
-            "SELECT e.id, e.name AS jagdbezirk, m.name AS meldegruppe, e.description AS bemerkung
-             FROM $e e
-             INNER JOIN $m m ON e.meldegruppe_id = m.id
-             INNER JOIN $w w ON m.wildart_id = w.id
-             WHERE w.name = %s AND e.is_active = 1
-             ORDER BY e.name ASC",
-            sanitize_text_field($wildart)
-        ), ARRAY_A) ?: array();
+        return (new AHGMH_Jagdbezirk_Repository())->get_by_wildart($wildart);
     }
 
     /**
-     * Save an eigenjagdbezirk for a specific wildart
-     *
-     * @param string $wildart         Wildart name
-     * @param array  $jagdbezirk_data Keys: jagdbezirk, meldegruppe, bemerkung
-     * @return int|false
+     * @deprecated Use AHGMH_Jagdbezirk_Repository::save_for_wildart() (kept for access via abschussplan_hgmh()->database).
      */
     public function save_wildart_jagdbezirk($wildart, $jagdbezirk_data) {
-        $data = array_merge($jagdbezirk_data, array('wildart' => $wildart));
-        return $this->insert_jagdbezirk($data);
+        return (new AHGMH_Jagdbezirk_Repository())->save_for_wildart($wildart, $jagdbezirk_data);
     }
 
     /**
-     * Save a global eigenjagdbezirk (no specific wildart)
-     *
-     * @param array $jagdbezirk_data Keys: jagdbezirk, meldegruppe, bemerkung
-     * @return int|false
+     * @deprecated Use AHGMH_Jagdbezirk_Repository::save_global() (kept for access via abschussplan_hgmh()->database).
      */
     public function save_global_jagdbezirk($jagdbezirk_data) {
-        return $this->insert_jagdbezirk($jagdbezirk_data);
+        return (new AHGMH_Jagdbezirk_Repository())->save_global($jagdbezirk_data);
     }
 
     /**
-     * Deactivate all eigenjagdbezirke not assigned to a specific wildart
-     *
-     * @return int|false
+     * @deprecated Use AHGMH_Jagdbezirk_Repository::clear_global() (kept for access via abschussplan_hgmh()->database).
      */
     public function clear_global_jagdbezirke() {
-        global $wpdb;
-        return $wpdb->query("DELETE FROM {$wpdb->prefix}hgmh_eigenjagdbezirke WHERE meldegruppe_id = 0 OR meldegruppe_id IS NULL");
+        return (new AHGMH_Jagdbezirk_Repository())->clear_global();
     }
 
     /**
-     * Deactivate all wildart-specific eigenjagdbezirke
-     *
-     * @return int|false
+     * @deprecated Use AHGMH_Jagdbezirk_Repository::clear_wildart_specific() (kept for access via abschussplan_hgmh()->database).
      */
     public function clear_wildart_jagdbezirke() {
-        global $wpdb;
-        $e = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
-        $m = $wpdb->prefix . 'hgmh_meldegruppen';
-        return $wpdb->query(
-            "DELETE e FROM $e e INNER JOIN $m m ON e.meldegruppe_id = m.id WHERE m.wildart_id > 0"
-        );
+        return (new AHGMH_Jagdbezirk_Repository())->clear_wildart_specific();
     }
 
     /**
@@ -1411,29 +1279,10 @@ class AHGMH_Database_Handler {
     }
 
     /**
-     * Get Eigenjagdbezirke by Meldegruppe name.
-     *
-     * @param string $meldegruppe Meldegruppe name
-     * @return array
+     * @deprecated Use AHGMH_Jagdbezirk_Repository::get_by_meldegruppe_name() (kept for access via abschussplan_hgmh()->database).
      */
     public function get_jagdbezirke_by_meldegruppe($meldegruppe) {
-        global $wpdb;
-
-        $meldegruppe = sanitize_text_field($meldegruppe);
-
-        $e  = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
-        $m  = $wpdb->prefix . 'hgmh_meldegruppen';
-        $jm = $wpdb->prefix . 'hgmh_jagdbezirk_meldegruppen';
-
-        return $wpdb->get_results($wpdb->prepare(
-            "SELECT e.id, e.name AS jagdbezirk, m.name AS meldegruppe, e.description AS bemerkung
-             FROM $e e
-             INNER JOIN $jm jm ON e.id = jm.jagdbezirk_id
-             INNER JOIN $m m ON jm.meldegruppe_id = m.id
-             WHERE m.name = %s AND e.is_active = 1
-             ORDER BY e.name ASC",
-            $meldegruppe
-        ), ARRAY_A) ?: array();
+        return (new AHGMH_Jagdbezirk_Repository())->get_by_meldegruppe_name($meldegruppe);
     }
 
     /**

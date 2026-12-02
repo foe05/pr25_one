@@ -107,7 +107,7 @@ class AHGMH_Submissions_Controller {
         }
 
         // Get all jagdbezirke
-        $jagdbezirke = $database->get_jagdbezirke();
+        $jagdbezirke = (new AHGMH_Jagdbezirk_Repository())->get_all_flat();
 
         // Get meldegruppen from normalized table, filtered by wildart (same source as jagdbezirke lookup)
         global $wpdb;
@@ -262,8 +262,7 @@ class AHGMH_Submissions_Controller {
             wp_send_json_error(__('Meldegruppe ist erforderlich', 'abschussplan-hgmh'));
         }
 
-        $database = abschussplan_hgmh()->database;
-        $jagdbezirke = $database->get_jagdbezirke_by_meldegruppe($meldegruppe);
+        $jagdbezirke = (new AHGMH_Jagdbezirk_Repository())->get_by_meldegruppe_name($meldegruppe);
 
         wp_send_json_success($jagdbezirke);
     }

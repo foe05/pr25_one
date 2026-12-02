@@ -449,8 +449,7 @@ class AHGMH_Form_Handler {
         }
 
         if (!empty($eigenjagdbezirk)) {
-            $database = abschussplan_hgmh()->database;
-            $valid_jagdbezirke = $database->get_jagdbezirke_by_meldegruppe($meldegruppe);
+            $valid_jagdbezirke = (new AHGMH_Jagdbezirk_Repository())->get_by_meldegruppe_name($meldegruppe);
             $valid_jagdbezirk_names = array_column($valid_jagdbezirke, 'jagdbezirk');
             if (!in_array($eigenjagdbezirk, $valid_jagdbezirk_names)) {
                 $errors['field7'] = __('Bitte waehlen Sie einen gueltigen Jagdbezirk aus.', 'abschussplan-hgmh');
@@ -911,11 +910,8 @@ class AHGMH_Form_Handler {
             ));
         }
 
-        // Get database instance
-        $database = abschussplan_hgmh()->database;
-
         // Get Jagdbezirke filtered by Meldegruppe
-        $jagdbezirke = $database->get_jagdbezirke_by_meldegruppe($meldegruppe);
+        $jagdbezirke = (new AHGMH_Jagdbezirk_Repository())->get_by_meldegruppe_name($meldegruppe);
 
         // Format the response
         $options = array();

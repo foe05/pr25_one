@@ -418,8 +418,7 @@ class AHGMH_Table_Shortcode {
             return;
         }
 
-        $database    = abschussplan_hgmh()->database;
-        $jagdbezirke = $database->get_jagdbezirke_by_meldegruppe($meldegruppe);
+        $jagdbezirke = (new AHGMH_Jagdbezirk_Repository())->get_by_meldegruppe_name($meldegruppe);
 
         wp_send_json_success($jagdbezirke);
     }

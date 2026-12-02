@@ -30,7 +30,7 @@ class AHGMH_Submissions_View {
         $total_pages = ceil($total_submissions / $per_page);
 
         // Get jagdbezirke for bulk assign dropdown
-        $jagdbezirke = $database->get_jagdbezirke();
+        $jagdbezirke = (new AHGMH_Jagdbezirk_Repository())->get_all_flat();
 
         ?>
         <div class="ahgmh-panel">

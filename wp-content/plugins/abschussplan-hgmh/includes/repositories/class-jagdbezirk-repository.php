@@ -690,4 +690,263 @@ class AHGMH_Jagdbezirk_Repository {
 
         return $this->wpdb->get_results($query, ARRAY_A) ?: [];
     }
+
+    /**
+     * Handler-Variante (Phase D, vorher AHGMH_Database_Handler::get_jagdbezirke()); Ergebnisform/Verhalten unveraendert.
+     *
+     * Get all Eigenjagdbezirke
+     *
+     * @return array
+     */
+    public function get_all_flat() {
+        $wpdb = $this->wpdb;
+
+        $e  = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
+        $jm = $wpdb->prefix . 'hgmh_jagdbezirk_meldegruppen';
+        $m  = $wpdb->prefix . 'hgmh_meldegruppen';
+
+        return $wpdb->get_results(
+            "SELECT e.id, e.name AS jagdbezirk, m.name AS meldegruppe, e.description AS bemerkung, e.is_active AS active
+             FROM $e e
+             LEFT JOIN $jm jm ON e.id = jm.jagdbezirk_id
+             LEFT JOIN $m m ON jm.meldegruppe_id = m.id
+             ORDER BY e.name ASC",
+            ARRAY_A
+        ) ?: array();
+    }
+
+    /**
+     * Handler-Variante (Phase D, vorher AHGMH_Database_Handler::get_active_jagdbezirke()); Ergebnisform/Verhalten unveraendert.
+     *
+     * Get active Eigenjagdbezirke
+     *
+     * @return array
+     */
+    public function get_active_flat() {
+        $wpdb = $this->wpdb;
+
+        $e  = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
+        $jm = $wpdb->prefix . 'hgmh_jagdbezirk_meldegruppen';
+        $m  = $wpdb->prefix . 'hgmh_meldegruppen';
+
+        return $wpdb->get_results(
+            "SELECT e.id, e.name AS jagdbezirk, m.name AS meldegruppe, e.description AS bemerkung
+             FROM $e e
+             LEFT JOIN $jm jm ON e.id = jm.jagdbezirk_id
+             LEFT JOIN $m m ON jm.meldegruppe_id = m.id
+             WHERE e.is_active = 1
+             ORDER BY e.name ASC",
+            ARRAY_A
+        ) ?: array();
+    }
+
+    /**
+     * Handler-Variante (Phase D, vorher AHGMH_Database_Handler::insert_jagdbezirk()); Ergebnisform/Verhalten unveraendert.
+     *
+     * Insert new Eigenjagdbezirk
+     *
+     * @param array $data Keys: jagdbezirk (name), meldegruppe_id or meldegruppe (name), bemerkung
+     * @return int|false Insert ID or false
+     */
+    public function insert_legacy($data) {
+        $wpdb = $this->wpdb;
+
+        $e = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
+        $m = $wpdb->prefix . 'hgmh_meldegruppen';
+
+        // Resolve meldegruppe_id
+        if (!empty($data['meldegruppe_id'])) {
+            $meldegruppe_id = absint($data['meldegruppe_id']);
+        } elseif (!empty($data['meldegruppe'])) {
+            $meldegruppe_id = (int) $wpdb->get_var($wpdb->prepare(
+                "SELECT id FROM $m WHERE name = %s",
+                sanitize_text_field($data['meldegruppe'])
+            ));
+        } else {
+            $meldegruppe_id = 0;
+        }
+
+        $result = $wpdb->insert(
+            $e,
+            array(
+                'name'          => sanitize_text_field($data['jagdbezirk']),
+                'meldegruppe_id' => $meldegruppe_id,
+                'description'   => isset($data['bemerkung']) ? sanitize_textarea_field($data['bemerkung']) : '',
+                'is_active'     => isset($data['ungueltig']) && $data['ungueltig'] ? 0 : 1,
+            ),
+            array('%s', '%d', '%s', '%d')
+        );
+
+        return $result ? $wpdb->insert_id : false;
+    }
+
+    /**
+     * Handler-Variante (Phase D, vorher AHGMH_Database_Handler::update_jagdbezirk()); Ergebnisform/Verhalten unveraendert.
+     *
+     * Update Eigenjagdbezirk
+     *
+     * @param int   $id   Record ID
+     * @param array $data Keys: jagdbezirk, meldegruppe_id or meldegruppe, bemerkung, ungueltig
+     * @return int|false
+     */
+    public function update_legacy($id, $data) {
+        $wpdb = $this->wpdb;
+
+        $e = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
+        $m = $wpdb->prefix . 'hgmh_meldegruppen';
+
+        $update = array('name' => sanitize_text_field($data['jagdbezirk']));
+
+        if (!empty($data['meldegruppe_id'])) {
+            $update['meldegruppe_id'] = absint($data['meldegruppe_id']);
+        } elseif (!empty($data['meldegruppe'])) {
+            $update['meldegruppe_id'] = (int) $wpdb->get_var($wpdb->prepare(
+                "SELECT id FROM $m WHERE name = %s",
+                sanitize_text_field($data['meldegruppe'])
+            ));
+        }
+
+        if (isset($data['bemerkung'])) {
+            $update['description'] = sanitize_textarea_field($data['bemerkung']);
+        }
+
+        if (isset($data['ungueltig'])) {
+            $update['is_active'] = $data['ungueltig'] ? 0 : 1;
+        }
+
+        return $wpdb->update($e, $update, array('id' => $id), null, array('%d'));
+    }
+
+    /**
+     * Handler-Variante (Phase D, vorher AHGMH_Database_Handler::delete_jagdbezirk()); Ergebnisform/Verhalten unveraendert.
+     *
+     * Delete Eigenjagdbezirk
+     *
+     * @param int $id
+     * @return int|false
+     */
+    public function delete_row($id) {
+        $wpdb = $this->wpdb;
+        return $wpdb->delete($wpdb->prefix . 'hgmh_eigenjagdbezirke', array('id' => $id), array('%d'));
+    }
+
+    /**
+     * Handler-Variante (Phase D, vorher AHGMH_Database_Handler::delete_all_jagdbezirke()); Ergebnisform/Verhalten unveraendert.
+     *
+     * Delete all Eigenjagdbezirke
+     *
+     * @return int|false
+     */
+    public function delete_all() {
+        $wpdb = $this->wpdb;
+        return $wpdb->query("DELETE FROM {$wpdb->prefix}hgmh_eigenjagdbezirke");
+    }
+
+    /**
+     * Handler-Variante (Phase D, vorher AHGMH_Database_Handler::get_wildart_jagdbezirke()); Ergebnisform/Verhalten unveraendert.
+     *
+     * Get eigenjagdbezirke for a specific wildart (via meldegruppe relationship)
+     *
+     * @param string $wildart Wildart name
+     * @return array
+     */
+    public function get_by_wildart($wildart) {
+        $wpdb = $this->wpdb;
+
+        $e = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
+        $m = $wpdb->prefix . 'hgmh_meldegruppen';
+        $w = $wpdb->prefix . 'hgmh_wildarten';
+
+        return $wpdb->get_results($wpdb->prepare(
+            "SELECT e.id, e.name AS jagdbezirk, m.name AS meldegruppe, e.description AS bemerkung
+             FROM $e e
+             INNER JOIN $m m ON e.meldegruppe_id = m.id
+             INNER JOIN $w w ON m.wildart_id = w.id
+             WHERE w.name = %s AND e.is_active = 1
+             ORDER BY e.name ASC",
+            sanitize_text_field($wildart)
+        ), ARRAY_A) ?: array();
+    }
+
+    /**
+     * Handler-Variante (Phase D, vorher AHGMH_Database_Handler::save_wildart_jagdbezirk()); Ergebnisform/Verhalten unveraendert.
+     *
+     * Save an eigenjagdbezirk for a specific wildart
+     *
+     * @param string $wildart         Wildart name
+     * @param array  $jagdbezirk_data Keys: jagdbezirk, meldegruppe, bemerkung
+     * @return int|false
+     */
+    public function save_for_wildart($wildart, $jagdbezirk_data) {
+        $data = array_merge($jagdbezirk_data, array('wildart' => $wildart));
+        return $this->insert_legacy($data);
+    }
+
+    /**
+     * Handler-Variante (Phase D, vorher AHGMH_Database_Handler::save_global_jagdbezirk()); Ergebnisform/Verhalten unveraendert.
+     *
+     * Save a global eigenjagdbezirk (no specific wildart)
+     *
+     * @param array $jagdbezirk_data Keys: jagdbezirk, meldegruppe, bemerkung
+     * @return int|false
+     */
+    public function save_global($jagdbezirk_data) {
+        return $this->insert_legacy($jagdbezirk_data);
+    }
+
+    /**
+     * Handler-Variante (Phase D, vorher AHGMH_Database_Handler::clear_global_jagdbezirke()); Ergebnisform/Verhalten unveraendert.
+     *
+     * Deactivate all eigenjagdbezirke not assigned to a specific wildart
+     *
+     * @return int|false
+     */
+    public function clear_global() {
+        $wpdb = $this->wpdb;
+        return $wpdb->query("DELETE FROM {$wpdb->prefix}hgmh_eigenjagdbezirke WHERE meldegruppe_id = 0 OR meldegruppe_id IS NULL");
+    }
+
+    /**
+     * Handler-Variante (Phase D, vorher AHGMH_Database_Handler::clear_wildart_jagdbezirke()); Ergebnisform/Verhalten unveraendert.
+     *
+     * Deactivate all wildart-specific eigenjagdbezirke
+     *
+     * @return int|false
+     */
+    public function clear_wildart_specific() {
+        $wpdb = $this->wpdb;
+        $e = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
+        $m = $wpdb->prefix . 'hgmh_meldegruppen';
+        return $wpdb->query(
+            "DELETE e FROM $e e INNER JOIN $m m ON e.meldegruppe_id = m.id WHERE m.wildart_id > 0"
+        );
+    }
+
+    /**
+     * Handler-Variante (Phase D, vorher AHGMH_Database_Handler::get_jagdbezirke_by_meldegruppe()); Ergebnisform/Verhalten unveraendert.
+     *
+     * Get Eigenjagdbezirke by Meldegruppe name.
+     *
+     * @param string $meldegruppe Meldegruppe name
+     * @return array
+     */
+    public function get_by_meldegruppe_name($meldegruppe) {
+        $wpdb = $this->wpdb;
+
+        $meldegruppe = sanitize_text_field($meldegruppe);
+
+        $e  = $wpdb->prefix . 'hgmh_eigenjagdbezirke';
+        $m  = $wpdb->prefix . 'hgmh_meldegruppen';
+        $jm = $wpdb->prefix . 'hgmh_jagdbezirk_meldegruppen';
+
+        return $wpdb->get_results($wpdb->prepare(
+            "SELECT e.id, e.name AS jagdbezirk, m.name AS meldegruppe, e.description AS bemerkung
+             FROM $e e
+             INNER JOIN $jm jm ON e.id = jm.jagdbezirk_id
+             INNER JOIN $m m ON jm.meldegruppe_id = m.id
+             WHERE m.name = %s AND e.is_active = 1
+             ORDER BY e.name ASC",
+            $meldegruppe
+        ), ARRAY_A) ?: array();
+    }
 }

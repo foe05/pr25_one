@@ -144,7 +144,7 @@ if (!defined('ABSPATH')) {
 
             <?php
             // Only render the Jagdbezirk dropdown if any active Jagdbezirke are configured globally
-            $jagdbezirke_configured = !empty($database->get_active_jagdbezirke());
+            $jagdbezirke_configured = !empty((new AHGMH_Jagdbezirk_Repository())->get_active_flat());
             if ($jagdbezirke_configured) : ?>
             <!-- Jagdbezirk Dropdown - dynamically populated based on Meldegruppe selection -->
             <div class="mb-3" id="jagdbezirk-container" style="display: none;">
