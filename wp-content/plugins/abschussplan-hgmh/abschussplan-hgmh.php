@@ -46,6 +46,8 @@ require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-jagdbezirk-reposito
 // Likewise for the Wildart and Meldegruppe methods (also used by services in the admin block).
 require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-wildart-repository.php';
 require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-meldegruppe-repository.php';
+// And the limits methods.
+require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-limits-repository.php';
 
 // Frontend shortcodes.
 require_once AHGMH_PLUGIN_DIR . 'frontend/shortcodes/class-table-shortcode.php';

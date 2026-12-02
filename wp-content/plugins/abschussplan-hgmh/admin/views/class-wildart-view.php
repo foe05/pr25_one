@@ -261,6 +261,7 @@ class AHGMH_Wildart_View {
      */
     private function get_wildart_overview_stats($wildart) {
         $database = abschussplan_hgmh()->database;
+        $limits_repo = new AHGMH_Limits_Repository();
         $categories = get_option('ahgmh_categories_' . sanitize_key($wildart), array());
         
         $total_limit = 0;
@@ -268,7 +269,7 @@ class AHGMH_Wildart_View {
         
         foreach ($categories as $category) {
             // Get default limits for this species
-            $limits = $database->get_meldegruppen_limits($wildart, null);
+            $limits = $limits_repo->get_meldegruppen_limits($wildart, null);
             $limit = isset($limits[$category]) ? intval($limits[$category]) : 0;
             
             $current = $database->count_submissions_by_species_category($wildart, $category);

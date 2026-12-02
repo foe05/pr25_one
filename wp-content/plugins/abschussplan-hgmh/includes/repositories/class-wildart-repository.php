@@ -705,12 +705,13 @@ class AHGMH_Wildart_Repository {
         $wildart = sanitize_text_field($wildart);
         $categories = get_option('ahgmh_categories_' . sanitize_key($wildart), array());
         
+        $limits_repo = new AHGMH_Limits_Repository();
         $total_limit = 0;
         $total_current = 0;
         
         foreach ($categories as $category) {
             // Get default limits for this species
-            $limits = (new AHGMH_Database_Handler())->get_meldegruppen_limits($wildart, null);
+            $limits = $limits_repo->get_meldegruppen_limits($wildart, null);
             $limit = isset($limits[$category]) ? intval($limits[$category]) : 0;
             
             // Count submissions for this species and category
