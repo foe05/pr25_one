@@ -1,14 +1,15 @@
 17x PHP Deprecated: fputcsv(): the $escape parameter must be provided as its default value will change in P/includes/class-form-handler.php
-8x PHP Deprecated: strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in P/admin/class-admin-page-modern.php
-8x PHP Warning: Undefined array key "created_at" in P/admin/class-admin-page-modern.php
-1x PHP Warning: Undefined array key "field1" in P/admin/class-admin-page-modern.php
-8x PHP Warning: Undefined array key "field2" in P/admin/class-admin-page-modern.php
+8x PHP Deprecated: strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in P/admin/views/class-dashboard-view.php
+8x PHP Warning: Undefined array key "created_at" in P/admin/views/class-dashboard-view.php
+1x PHP Warning: Undefined array key "field1" in P/admin/services/class-dashboard-service.php
+8x PHP Warning: Undefined array key "field2" in P/admin/views/class-dashboard-view.php
 40x PHP Warning: Undefined array key "field2" in P/templates/table-template.php
-1x PHP Warning: Undefined array key "field3" in P/admin/class-admin-page-modern.php
+1x PHP Warning: Undefined array key "field3" in P/admin/services/class-dashboard-service.php
 40x PHP Warning: Undefined array key "field3" in P/templates/table-template.php
 40x PHP Warning: Undefined array key "field4" in P/templates/table-template.php
-9x PHP Warning: Undefined array key "game_species" in P/admin/class-admin-page-modern.php
-8x PHP Warning: Undefined array key "user_id" in P/admin/class-admin-page-modern.php
+1x PHP Warning: Undefined array key "game_species" in P/admin/services/class-dashboard-service.php
+8x PHP Warning: Undefined array key "game_species" in P/admin/views/class-dashboard-view.php
+8x PHP Warning: Undefined array key "user_id" in P/admin/views/class-dashboard-view.php
 5x WordPress database error Unknown column 'created_at' in 'where clause' for query SELECT COUNT(*) FROM wp_hgmh_submissions_v2 WHERE MONTH(created_at) = '<VORMONAT>' AND YEAR(created_at) = '<JAHR>'
 5x WordPress database error Unknown column 'created_at' in 'where clause' for query SELECT status, COUNT(*) as count FROM wp_hgmh_submissions_v2 WHERE MONTH(created_at) = '<MONAT>' AND YEAR(created_at) = '<JAHR>' GROUP BY status
 5x WordPress database error Unknown column 'game_species' in 'field list' for query SELECT game_species, status, COUNT(*) as count FROM wp_hgmh_submissions_v2 GROUP BY game_species, status ORDER BY game_species, status
