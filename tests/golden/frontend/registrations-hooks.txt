@@ -1,0 +1,27 @@
+26 Hook-Prioritaeten (hook prioritaet anzahl_callbacks)
+activate_abschussplan-hgmh/abschussplan-hgmh.php 10 1
+ahgmh_activity_log_cleanup_hook 10 1
+deactivate_abschussplan-hgmh/abschussplan-hgmh.php 10 2
+init 10 1
+plugins_loaded 10 1
+rest_api_init 10 1
+wp 10 1
+wp_ajax_ahgmh_get_jagdbezirke_by_meldegruppe 10 1
+wp_ajax_ahgmh_refresh_table 10 1
+wp_ajax_ahgmh_table_approve 10 1
+wp_ajax_ahgmh_table_delete 10 1
+wp_ajax_ahgmh_table_get_jagdbezirke 10 1
+wp_ajax_ahgmh_table_get_options 10 1
+wp_ajax_ahgmh_table_reject 10 1
+wp_ajax_ahgmh_table_update 10 1
+wp_ajax_export_abschuss_csv 10 1
+wp_ajax_nopriv_ahgmh_get_jagdbezirke_by_meldegruppe 10 1
+wp_ajax_nopriv_ahgmh_refresh_table 10 1
+wp_ajax_nopriv_export_abschuss_csv 10 1
+wp_ajax_nopriv_submit_abschuss_form 10 1
+wp_ajax_nopriv_submit_abschuss_form_public 10 1
+wp_ajax_save_limits 10 1
+wp_ajax_submit_abschuss_form 10 1
+wp_ajax_submit_abschuss_form_public 10 1
+wp_enqueue_scripts 10 2
+wp_footer 10 1

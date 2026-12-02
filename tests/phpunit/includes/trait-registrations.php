@@ -36,11 +36,15 @@ trait AHGMH_Registrations {
 		return true === $this->plugin_callback_state( $callback );
 	}
 
-	/** Zeilen "hook prioritaet anzahl" fuer alle Hooks mit Praefix, gezaehlt werden nur Plugin-Callbacks. */
+	/**
+	 * Zeilen "hook prioritaet anzahl" fuer alle Hooks mit Praefix ('' = alle Hooks), gezaehlt werden nur
+	 * Plugin-Callbacks.
+	 */
 	protected function hook_lines( string $prefix ): array {
 		$lines = array();
 		foreach ( $GLOBALS['wp_filter'] as $hook => $obj ) {
-			if ( 0 !== strpos( $hook, $prefix ) ) {
+			// strpos() mit leerem Suchtext warnt unter PHP 7.4, daher '' gesondert.
+			if ( '' !== $prefix && 0 !== strpos( (string) $hook, $prefix ) ) {
 				continue;
 			}
 			foreach ( $obj->callbacks as $priority => $cbs ) {
@@ -64,6 +68,15 @@ trait AHGMH_Registrations {
 		}
 		sort( $lines, SORT_STRING );
 		return $lines;
+	}
+
+	/**
+	 * Referenztext aller Hooks mit Plugin-Callbacks (nicht nur wp_ajax_*): schuetzt auch Cron-, init-, admin_init-,
+	 * rest_api_init-, Shortcode-Asset- und Aktivierungs-Hooks. Nennt nie Klasse/Methode.
+	 */
+	protected function all_hooks_text(): string {
+		$lines = $this->hook_lines( '' );
+		return count( $lines ) . " Hook-Prioritaeten (hook prioritaet anzahl_callbacks)\n" . implode( "\n", $lines ) . "\n";
 	}
 
 	/** Eingereihte Skript-/Style-Handles (ohne Basis-Handles) mit src und localize-Objektnamen. */

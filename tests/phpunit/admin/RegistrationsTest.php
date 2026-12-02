@@ -14,6 +14,11 @@ class RegistrationsTest extends AHGMH_TestCase {
 		$this->assertGolden( 'registrations-ajax', count( $lines ) . " Hook-Prioritaeten (hook prioritaet anzahl_callbacks)\n" . implode( "\n", $lines ) . "\n" );
 	}
 
+	/** Alle Hooks mit Plugin-Callbacks im Admin-Kontext (WP_ADMIN). */
+	public function test_all_hooks() {
+		$this->assertGolden( 'registrations-hooks', $this->all_hooks_text() );
+	}
+
 	public function test_shortcodes() {
 		global $shortcode_tags;
 		$names = array();

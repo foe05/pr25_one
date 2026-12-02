@@ -2,11 +2,16 @@
 require_once dirname( __DIR__ ) . '/includes/trait-registrations.php';
 
 /**
- * Referenz der Frontend-Registrierungen (ohne WP_ADMIN): Assets nach wp_enqueue_scripts.
+ * Referenz der Frontend-Registrierungen (ohne WP_ADMIN): alle Plugin-Hooks, Assets nach wp_enqueue_scripts.
  */
 class FrontendRegistrationsTest extends AHGMH_TestCase {
 
 	use AHGMH_Registrations;
+
+	/** Alle Hooks mit Plugin-Callbacks im Frontend-Kontext (ohne WP_ADMIN). */
+	public function test_all_hooks() {
+		$this->assertGolden( 'registrations-hooks', $this->all_hooks_text() );
+	}
 
 	public function test_frontend_assets() {
 		wp_set_current_user( 0 );
