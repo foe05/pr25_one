@@ -7,11 +7,8 @@
  *   kommen per $_GET (species, from, to, filename). Antwort ist der CSV-Text (BOM + Kopfzeile + Zeilen), das Ende
  *   ein wp_die() ohne Argument. Die Header (Content-Type/-Disposition) sind in PHPUnit nicht beobachtbar
  *   (Ausgabe hat schon begonnen) und stehen deshalb nicht im Golden.
- * - ahgmh_export_settings, save_export_config: AHGMH_Validation_Service::verify_ajax_request() (nonce /
- *   'ahgmh_admin_nonce', manage_options).
  * - ahgmh_save_log_api_key, ahgmh_quick_export: check_ajax_referer(..., false) mit 'ahgmh_admin_nonce' -> JSON-Fehler,
  *   dann manage_options. Der Schluessel (Option hege_log_api_key) steht nie im Golden, nur <GESETZT>/<LEER>.
- * - save_db_config (AHGMH_Form_Handler): zuerst manage_options, dann nonce / 'db_config_nonce'.
  * - ahgmh_run_migration, ahgmh_rollback_migration: check_ajax_referer('ahgmh_admin_nonce', 'nonce') mit Standard-die
  *   (-1/403), dann manage_options.
  *
@@ -45,7 +42,6 @@ class ExportSettingsAjaxTest extends AHGMH_Ajax_TestCase {
 	private function cases(): array {
 		$w   = self::WRONG_NONCE;
 		$n   = $this->nonce( 'ahgmh_admin_nonce' );
-		$dbn = $this->nonce( 'db_config_nonce' );
 		$mod = 'moderator';
 
 		$c     = array();
@@ -66,24 +62,6 @@ class ExportSettingsAjaxTest extends AHGMH_Ajax_TestCase {
 		$c[ "$a-ohne_treffer" ]     = array( 'action' => $a, 'post' => array(), 'prepare' => 'prepare_get_ohne_treffer' );
 		$c[ "$a-nopriv_filter" ]    = array( 'action' => $a, 'post' => array(), 'user' => 'anonym', 'nopriv' => true, 'prepare' => 'prepare_get_wildart' );
 
-		// --- Export-Einstellungen --------------------------------------------------------------------
-		$settings = array(
-			'filename_pattern'     => 'abschuss_export_%Y%m%d',
-			'base_url'             => 'https://jagd.example.org',
-			'api_endpoint'         => '/wp-json/ahgmh/v1/export',
-			'download_url_pattern' => '/wp-admin/admin-ajax.php?action=ahgmh_download_export&file=%s&nonce=%s',
-		);
-		$three( 'ahgmh_export_settings', $settings );
-		$c['ahgmh_export_settings-unveraendert'] = array( 'action' => 'ahgmh_export_settings', 'post' => array( 'nonce' => $n ) + $settings, 'prepare' => 'prepare_export_settings' );
-		$c['ahgmh_export_settings-ohne_felder']  = array( 'action' => 'ahgmh_export_settings', 'post' => array( 'nonce' => $n ) );
-
-		$config = array( 'filename_pattern' => 'abschussplan_{species}_{datetime}', 'include_time' => 'true' );
-		$three( 'save_export_config', $config );
-		$c['save_export_config-include_time_false'] = array( 'action' => 'save_export_config', 'post' => array( 'nonce' => $n, 'filename_pattern' => 'abschussplan_{species}_{date}', 'include_time' => 'false' ) );
-		$c['save_export_config-leeres_muster']      = array( 'action' => 'save_export_config', 'post' => array( 'nonce' => $n, 'filename_pattern' => '', 'include_time' => 'true' ) );
-		$c['save_export_config-ohne_include_time']  = array( 'action' => 'save_export_config', 'post' => array( 'nonce' => $n, 'filename_pattern' => 'abschussplan_{species}_{date}' ) );
-		$c['save_export_config-unveraendert']       = array( 'action' => 'save_export_config', 'post' => array( 'nonce' => $n ) + $config, 'prepare' => 'prepare_export_config' );
-
 		// --- Logging-API-Key (nur gesetzt/leer im Golden) -------------------------------------------
 		$three( 'ahgmh_save_log_api_key', array( 'api_key' => self::FAKE_KEY ), null, array( 'mask' => 'log_api_key' ) );
 		$c['ahgmh_save_log_api_key-leer']        = array( 'action' => 'ahgmh_save_log_api_key', 'post' => array( 'nonce' => $n, 'api_key' => '' ), 'mask' => 'log_api_key', 'prepare' => 'prepare_log_api_key' );
@@ -93,16 +71,6 @@ class ExportSettingsAjaxTest extends AHGMH_Ajax_TestCase {
 		$a = 'ahgmh_quick_export';
 		$c[ "$a-falscher_nonce" ] = array( 'action' => $a, 'post' => array( 'nonce' => $w, 'species' => 'Rotwild', 'format' => 'csv' ) );
 		$c[ "$a-ohne_recht" ]     = array( 'action' => $a, 'post' => array( 'nonce' => $n, 'species' => 'Rotwild', 'format' => 'csv' ), 'user' => $mod );
-
-		// --- Datenbank-Konfiguration (save_db_config; Zugangsdaten sind offensichtlich erfunden) -----
-		$sqlite = array( 'db_type' => 'sqlite', 'sqlite_file' => 'abschuss_db.sqlite', 'export_filename' => 'abschuss_export' );
-		$a      = 'save_db_config';
-		$c[ "$a-falscher_nonce" ] = array( 'action' => $a, 'post' => array( 'nonce' => $w ) + $sqlite );
-		$c[ "$a-ohne_recht" ]     = array( 'action' => $a, 'post' => array( 'nonce' => $dbn ) + $sqlite, 'user' => $mod );
-		$c[ "$a-erfolg" ]         = array( 'action' => $a, 'post' => array( 'nonce' => $dbn ) + $sqlite );
-		$c[ "$a-erfolg_postgresql" ] = array( 'action' => $a, 'post' => array( 'nonce' => $dbn, 'db_type' => 'postgresql', 'pg_host' => 'db.example.invalid', 'pg_port' => '5433', 'pg_dbname' => 'testdb', 'pg_user' => 'testuser', 'pg_password' => 'nicht-echt-<pw>' ) );
-		$c[ "$a-erfolg_mysql" ]      = array( 'action' => $a, 'post' => array( 'nonce' => $dbn, 'db_type' => 'mysql', 'mysql_host' => 'db.example.invalid', 'mysql_port' => '3307', 'mysql_dbname' => 'testdb', 'mysql_user' => 'testuser', 'mysql_password' => 'nicht-echt-pw', 'export_filename' => 'mein_export' ) );
-		$c[ "$a-erfolg_ohne_felder" ] = array( 'action' => $a, 'post' => array( 'nonce' => $dbn ) );
 
 		// --- Migrationen (DDL: siehe Klassenkommentar und Bericht) ------------------------------------
 		$a = 'ahgmh_run_migration';
@@ -161,20 +129,6 @@ class ExportSettingsAjaxTest extends AHGMH_Ajax_TestCase {
 
 	protected function prepare_get_ohne_treffer(): void {
 		$_GET = array( 'species' => 'Gamswild' );
-	}
-
-	protected function prepare_export_settings(): void {
-		update_option( 'ahgmh_export_settings', array(
-			'filename_pattern'     => 'abschuss_export_%Y%m%d',
-			'base_url'             => 'https://jagd.example.org',
-			'api_endpoint'         => '/wp-json/ahgmh/v1/export',
-			'download_url_pattern' => '/wp-admin/admin-ajax.php?action=ahgmh_download_export&file=%s&nonce=%s',
-		) );
-	}
-
-	protected function prepare_export_config(): void {
-		update_option( 'ahgmh_export_filename_pattern', 'abschussplan_{species}_{datetime}' );
-		update_option( 'ahgmh_export_include_time', true );
 	}
 
 	protected function prepare_log_api_key(): void {

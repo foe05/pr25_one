@@ -756,62 +756,11 @@
     border-radius: 8px;
 }
 
-.ahgmh-danger-zone {
-    background: #fff2f2;
-    border: 1px solid #dba617;
-    border-radius: 8px;
-    padding: 20px;
-    margin-top: 20px;
-}
-
-.danger-action {
-    margin-bottom: 25px;
-    padding-bottom: 25px;
-    border-bottom: 1px solid #dcdcde;
-}
-
-.danger-action:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-}
-
-.danger-action h5 {
-    margin: 0 0 8px 0;
-    color: #d63638;
-    font-weight: 600;
-}
-
-.danger-action p {
-    margin: 0 0 15px 0;
-    color: #646970;
-    font-size: 14px;
-}
-
-.ahgmh-form .form-table th {
-    width: 200px;
-    padding: 15px 10px 15px 0;
-}
-
-.ahgmh-form .form-table td {
-    padding: 15px 0;
-}
-
 /* === Button Styling === */
 .ahgmh-export-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-}
-
-.ahgmh-danger-btn {
-    color: #d63638 !important;
-    border-color: #d63638 !important;
-}
-
-.ahgmh-danger-btn:hover {
-    background: #d63638 !important;
-    color: #fff !important;
 }
 
 .ahgmh-delete-submission,
@@ -1239,32 +1188,6 @@
 /* Sortable disabled state (for no-wildarten message) */
 #sortable-wildart-list.ui-sortable-disabled .wildart-drag-handle {
     display: none;
-}
-
-/* New wildart form */
-.new-wildart-form {
-    padding: 20px;
-    border-top: 1px solid #e0e0e0;
-    background: #fff;
-}
-
-.new-wildart-form input {
-    width: 100%;
-    margin-bottom: 15px;
-    padding: 10px 12px;
-    border: 1px solid #dcdcde;
-    border-radius: 4px;
-    font-size: 14px;
-}
-
-.new-wildart-form .form-buttons {
-    display: flex;
-    gap: 10px;
-}
-
-.new-wildart-form .form-buttons .button {
-    flex: 1;
-    justify-content: center;
 }
 
 /* === Detail Panel === */
@@ -1836,23 +1759,6 @@
 .error-field:focus {
     border-color: #dc3232 !important;
     box-shadow: 0 0 0 2px rgba(220, 50, 50, 0.2) !important;
-}
-
-/* Danger button styling */
-.ahgmh-danger-btn {
-    background-color: #dc3545 !important;
-    border-color: #dc3545 !important;
-    color: #fff !important;
-}
-
-.ahgmh-danger-btn:hover {
-    background-color: #c82333 !important;
-    border-color: #bd2130 !important;
-    color: #fff !important;
-}
-
-.ahgmh-danger-btn:focus {
-    box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.25) !important;
 }
 
 /* Gesamt Cells */
@@ -2498,27 +2404,6 @@
     gap: 8px;
 }
 
-.copy-shortcode {
-    background: none;
-    border: none;
-    padding: 4px;
-    cursor: pointer;
-    color: #646970;
-    border-radius: 4px;
-    transition: all 0.2s ease;
-}
-
-.copy-shortcode:hover {
-    background: #2271b1;
-    color: white;
-}
-
-.copy-shortcode .dashicons {
-    font-size: 16px;
-    width: 16px;
-    height: 16px;
-}
-
 .shortcode-attributes {
     display: block;
     margin-top: 5px;
@@ -2597,61 +2482,8 @@
     margin: 0;
 }
 
-.bulkactions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.bulkactions select {
-    float: none;
-    margin: 0;
-}
-
-.bulkactions .button {
-    float: none;
-    margin: 0;
-}
-
-.bulk-select-info {
-    color: #646970;
-    font-size: 13px;
-    padding: 4px 8px;
-    background: #f0f6fc;
-    border-radius: 4px;
-    border: 1px solid #72aee6;
-}
-
-.bulk-select-info strong {
-    color: #2271b1;
-    font-weight: 600;
-}
-
-/* Bulk assign dialog improvements */
-.ahgmh-bulk-assign-dialog select {
-    font-size: 14px;
-    border: 1px solid #dcdcde;
-    border-radius: 4px;
-}
-
-.ahgmh-bulk-assign-dialog select:focus {
-    border-color: #2271b1;
-    outline: none;
-    box-shadow: 0 0 0 1px #2271b1;
-}
-
 /* Responsive bulk actions */
 @media (max-width: 782px) {
-    .bulkactions {
-        flex-wrap: wrap;
-    }
-
-    .bulk-select-info {
-        width: 100%;
-        margin-top: 8px;
-        text-align: center;
-    }
-
     .check-column {
         width: 3em;
     }

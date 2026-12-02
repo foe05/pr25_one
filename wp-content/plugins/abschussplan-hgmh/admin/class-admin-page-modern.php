@@ -20,18 +20,12 @@ class AHGMH_Admin_Page_Modern {
     public function __construct() {
         add_action('admin_menu', array($this, 'add_admin_menu'));
         add_action('admin_enqueue_scripts', array($this, 'enqueue_admin_scripts'));
-        // Export handlers now use central AHGMH_Export_Controller (Bug #2 Fix)
-        // Removed: add_action('wp_ajax_ahgmh_quick_export', array($this, 'ajax_quick_export'));
-        // Removed: add_action('wp_ajax_ahgmh_export_data', array($this, 'ajax_export_data'));
         add_action('wp_ajax_ahgmh_delete_submission', array($this, 'ajax_delete_submission'));
         add_action('wp_ajax_ahgmh_edit_submission', array($this, 'ajax_edit_submission'));
         add_action('wp_ajax_ahgmh_get_submission_data', array($this, 'ajax_get_submission_data'));
         add_action('wp_ajax_ahgmh_admin_get_jagdbezirke_by_meldegruppe', array($this, 'ajax_admin_get_jagdbezirke_by_meldegruppe'));
         add_action('wp_ajax_ahgmh_admin_approve_submission', array($this, 'ajax_admin_approve_submission'));
         add_action('wp_ajax_ahgmh_admin_reject_submission', array($this, 'ajax_admin_reject_submission'));
-        // Jagdbezirk handlers moved to emergency file
-        add_action('wp_ajax_ahgmh_export_settings', array($this, 'ajax_export_settings'));
-        add_action('wp_ajax_save_export_config', array($this, 'ajax_save_export_config'));
         
         // Obmann Management AJAX handlers
         add_action('wp_ajax_ahgmh_get_meldegruppen_for_wildart', array($this, 'ajax_get_meldegruppen_for_wildart'));
@@ -467,29 +461,6 @@ class AHGMH_Admin_Page_Modern {
                 }
                 ?>
             </div>
-            
-            <!-- Limits Configuration Modal (available on all tabs) -->
-            <div id="limits-config-modal" class="ahgmh-modal" style="display: none;">
-                <div class="ahgmh-modal-content">
-                    <div class="ahgmh-modal-header">
-                        <h3><?php echo esc_html__('Limits für Meldegruppe konfigurieren', 'abschussplan-hgmh'); ?></h3>
-                        <button type="button" class="ahgmh-modal-close">&times;</button>
-                    </div>
-                    <div class="ahgmh-modal-body">
-                        <div id="limits-config-content">
-                            <!-- Content will be loaded dynamically -->
-                        </div>
-                    </div>
-                    <div class="ahgmh-modal-footer">
-                        <button type="button" class="button button-secondary ahgmh-modal-close">
-                            <?php echo esc_html__('Abbrechen', 'abschussplan-hgmh'); ?>
-                        </button>
-                        <button type="button" class="button button-primary" id="save-limits-config">
-                            <?php echo esc_html__('Limits speichern', 'abschussplan-hgmh'); ?>
-                        </button>
-                    </div>
-                </div>
-            </div>
         </div>
         <?php
     }
@@ -900,9 +871,6 @@ class AHGMH_Admin_Page_Modern {
                     <div class="shortcode-item">
                         <div class="shortcode-code-wrapper">
                             <code class="shortcode-code"><?php echo esc_html($shortcode['code']); ?></code>
-                            <button class="copy-shortcode" title="<?php echo esc_attr__('Kopieren', 'abschussplan-hgmh'); ?>" data-shortcode="<?php echo esc_attr($shortcode['code']); ?>">
-                                <span class="dashicons dashicons-clipboard"></span>
-                            </button>
                         </div>
                         <div class="shortcode-info">
                             <span class="shortcode-description"><?php echo esc_html($shortcode['description']); ?></span>
@@ -940,22 +908,6 @@ class AHGMH_Admin_Page_Modern {
         ?>
         <div class="ahgmh-panel">
             <div class="tablenav top">
-                <div class="alignleft actions bulkactions">
-                    <label for="bulk-action-selector-top" class="screen-reader-text"><?php echo esc_html__('Massenaktion wählen', 'abschussplan-hgmh'); ?></label>
-                    <select name="action" id="bulk-action-selector-top">
-                        <option value="-1"><?php echo esc_html__('Massenaktionen', 'abschussplan-hgmh'); ?></option>
-                        <option value="bulk_delete"><?php echo esc_html__('Löschen', 'abschussplan-hgmh'); ?></option>
-                        <option value="bulk_assign"><?php echo esc_html__('Jagdbezirk zuweisen', 'abschussplan-hgmh'); ?></option>
-                    </select>
-                    <button type="button" id="doaction" class="button action" disabled>
-                        <?php echo esc_html__('Anwenden', 'abschussplan-hgmh'); ?>
-                    </button>
-
-                    <span class="bulk-select-info" style="margin-left: 10px; display: none;">
-                        <strong><span id="bulk-selected-count">0</span></strong> <?php echo esc_html__('ausgewählt', 'abschussplan-hgmh'); ?>
-                    </span>
-                </div>
-
                 <div class="alignleft actions" style="margin-left: 10px;">
                     <form method="get" style="display: inline-block;">
                         <input type="hidden" name="page" value="abschussplan-hgmh-data">
@@ -2125,66 +2077,6 @@ class AHGMH_Admin_Page_Modern {
     }
 
     /**
-     * AJAX: Save Export Settings
-     */
-    public function ajax_export_settings() {
-        AHGMH_Validation_Service::verify_ajax_request();
-
-        try {
-            $settings = array(
-                'filename_pattern' => sanitize_text_field($_POST['filename_pattern'] ?? 'abschuss_export_%Y%m%d'),
-                'base_url' => esc_url_raw($_POST['base_url'] ?? home_url()),
-                'api_endpoint' => sanitize_text_field($_POST['api_endpoint'] ?? '/wp-json/ahgmh/v1/export'),
-                'download_url_pattern' => sanitize_text_field($_POST['download_url_pattern'] ?? '/wp-admin/admin-ajax.php?action=ahgmh_download_export&file=%s&nonce=%s')
-            );
-
-            if (update_option('ahgmh_export_settings', $settings)) {
-                wp_send_json_success(__('Export-Einstellungen erfolgreich gespeichert', 'abschussplan-hgmh'));
-            } else {
-                wp_send_json_error(__('Fehler beim Speichern der Export-Einstellungen', 'abschussplan-hgmh'));
-            }
-        } catch (Exception $e) {
-            error_log('AHGMH Export Settings Error: ' . $e->getMessage());
-            wp_send_json_error(array(
-                'message' => __('Fehler beim Speichern der Export-Einstellungen', 'abschussplan-hgmh')
-            ));
-        }
-    }
-
-    /**
-     * AJAX handler for saving export configuration
-     */
-    public function ajax_save_export_config() {
-        AHGMH_Validation_Service::verify_ajax_request();
-
-        try {
-            $filename_pattern = sanitize_text_field($_POST['filename_pattern'] ?? 'abschussplan_{species}_{date}');
-            $include_time = $_POST['include_time'] === 'true';
-
-            // Validate filename pattern
-            if (empty($filename_pattern)) {
-                wp_send_json_error(__('Dateiname-Muster darf nicht leer sein', 'abschussplan-hgmh'));
-                return;
-            }
-
-            // Save configuration
-            $pattern_saved = update_option('ahgmh_export_filename_pattern', $filename_pattern);
-            $time_saved = update_option('ahgmh_export_include_time', $include_time);
-
-            if ($pattern_saved || $time_saved) {
-                wp_send_json_success(__('Export-Einstellungen erfolgreich gespeichert', 'abschussplan-hgmh'));
-            } else {
-                wp_send_json_error(__('Fehler beim Speichern der Export-Einstellungen', 'abschussplan-hgmh'));
-            }
-        } catch (Exception $e) {
-            error_log('AHGMH Save Export Config Error: ' . $e->getMessage());
-            wp_send_json_error(array(
-                'message' => __('Fehler beim Speichern der Export-Konfiguration', 'abschussplan-hgmh')
-            ));
-        }
-    }
-
-    /**
      * Render wildart configuration with master-detail interface
      */
     private function render_wildart_config() {
@@ -2220,19 +2112,6 @@ class AHGMH_Admin_Page_Modern {
                             </button>
                         </div>
                         <?php endforeach; ?>
-                    </div>
-                    
-                    <!-- New wildart inline form -->
-                    <div class="new-wildart-form" id="new-wildart-form" style="display: none;">
-                        <input type="text" id="new-wildart-name" placeholder="<?php echo esc_attr__('Wildart Name...', 'abschussplan-hgmh'); ?>">
-                        <div class="form-buttons">
-                            <button type="button" class="button button-primary" id="save-new-wildart">
-                                <?php echo esc_html__('Speichern', 'abschussplan-hgmh'); ?>
-                            </button>
-                            <button type="button" class="button" id="cancel-new-wildart">
-                                <?php echo esc_html__('Abbrechen', 'abschussplan-hgmh'); ?>
-                            </button>
-                        </div>
                     </div>
                 </div>
 
@@ -3061,41 +2940,6 @@ class AHGMH_Admin_Page_Modern {
                     </p>
                 </div>
                 
-            </div>
-        </div>
-        
-        <!-- Export Configuration -->
-        <div class="ahgmh-card" style="margin-top: 20px;">
-            <div class="ahgmh-card-header">
-                <h2><i class="dashicons dashicons-admin-settings"></i> <?php echo esc_html__('Export-Konfiguration', 'abschussplan-hgmh'); ?></h2>
-            </div>
-            <div class="ahgmh-card-content">
-                <div class="ahgmh-form-row">
-                    <label for="export_filename_pattern"><?php echo esc_html__('Dateiname-Muster:', 'abschussplan-hgmh'); ?></label>
-                    <input type="text"
-                           id="export_filename_pattern"
-                           name="export_filename_pattern"
-                           value="<?php echo esc_attr(get_option('ahgmh_export_filename_pattern', 'abschussplan_{species}_{date}')); ?>"
-                           placeholder="abschussplan_{species}_{date}"
-                           class="regular-text">
-                    <p class="description">
-                        <?php echo esc_html__('Verfügbare Platzhalter: {species} (Wildart), {date} (YYYY-MM-DD), {datetime} (YYYY-MM-DD_HH-MM)', 'abschussplan-hgmh'); ?>
-                    </p>
-                </div>
-
-                <div class="ahgmh-form-row">
-                    <label>
-                        <input type="checkbox"
-                               id="export_include_time"
-                               name="export_include_time"
-                               <?php checked(get_option('ahgmh_export_include_time', false)); ?>>
-                        <?php echo esc_html__('Uhrzeit in Dateinamen einschließen', 'abschussplan-hgmh'); ?>
-                    </label>
-                </div>
-
-                <button type="button" class="button" id="save_export_config">
-                    <?php echo esc_html__('Export-Einstellungen speichern', 'abschussplan-hgmh'); ?>
-                </button>
             </div>
         </div>
 

@@ -30,7 +30,6 @@ class AHGMH_Form_Handler {
         add_action('wp_ajax_nopriv_ahgmh_refresh_table', array($this, 'ajax_refresh_table'));
         
         // Handle admin settings via AJAX
-        add_action('wp_ajax_save_db_config', array($this, 'save_db_config'));
         add_action('wp_ajax_save_limits', array($this, 'save_limits'));
         
         // Handle CSV export
@@ -510,60 +509,6 @@ class AHGMH_Form_Handler {
 
     
     /**
-     * Handle database configuration
-     */
-    public function save_db_config() {
-        // Check if user has admin capabilities
-        if (!current_user_can('manage_options')) {
-            wp_send_json_error(array(
-                'message' => __('Sie haben keine Berechtigung für diese Aktion.', 'abschussplan-hgmh')
-            ));
-        }
-        
-        // Verify nonce
-        if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'db_config_nonce')) {
-            wp_send_json_error(array(
-                'message' => __('Sicherheitscheck fehlgeschlagen.', 'abschussplan-hgmh')
-            ));
-        }
-        
-        $db_type = isset($_POST['db_type']) ? sanitize_text_field($_POST['db_type']) : 'sqlite';
-        
-        // Build configuration based on database type
-        $db_config = array('type' => $db_type);
-        
-        if ($db_type === 'sqlite') {
-            $db_config['sqlite_file'] = isset($_POST['sqlite_file']) ? 
-                sanitize_text_field($_POST['sqlite_file']) : 'abschuss_db.sqlite';
-        } else if ($db_type === 'postgresql') {
-            $db_config['host'] = isset($_POST['pg_host']) ? sanitize_text_field($_POST['pg_host']) : 'localhost';
-            $db_config['port'] = isset($_POST['pg_port']) ? sanitize_text_field($_POST['pg_port']) : '5432';
-            $db_config['dbname'] = isset($_POST['pg_dbname']) ? sanitize_text_field($_POST['pg_dbname']) : '';
-            $db_config['user'] = isset($_POST['pg_user']) ? sanitize_text_field($_POST['pg_user']) : '';
-            $db_config['password'] = isset($_POST['pg_password']) ? $_POST['pg_password'] : '';
-        } else if ($db_type === 'mysql') {
-            $db_config['host'] = isset($_POST['mysql_host']) ? sanitize_text_field($_POST['mysql_host']) : 'localhost';
-            $db_config['port'] = isset($_POST['mysql_port']) ? sanitize_text_field($_POST['mysql_port']) : '3306';
-            $db_config['dbname'] = isset($_POST['mysql_dbname']) ? sanitize_text_field($_POST['mysql_dbname']) : '';
-            $db_config['user'] = isset($_POST['mysql_user']) ? sanitize_text_field($_POST['mysql_user']) : '';
-            $db_config['password'] = isset($_POST['mysql_password']) ? $_POST['mysql_password'] : '';
-        }
-        
-        // Save configuration to database
-        update_option('abschuss_db_config', $db_config);
-        
-        // Save export filename setting
-        if (isset($_POST['export_filename'])) {
-            $export_filename = sanitize_text_field($_POST['export_filename']);
-            update_option('abschuss_export_filename', $export_filename);
-        }
-        
-        wp_send_json_success(array(
-            'message' => __('Datenbank-Konfiguration erfolgreich gespeichert.', 'abschussplan-hgmh')
-        ));
-    }
-    
-    /**
      * Save category limits
      */
     public function save_limits() {
@@ -766,9 +711,6 @@ class AHGMH_Form_Handler {
             $species = isset($_GET['species']) ? sanitize_text_field($_GET['species']) : '';
             $from_date = isset($_GET['from']) ? sanitize_text_field($_GET['from']) : '';
             $to_date = isset($_GET['to']) ? sanitize_text_field($_GET['to']) : '';
-            
-            // Get export filename from WordPress options
-            $export_filename = get_option('abschuss_export_filename', 'abschuss_export');
             
             // Get database instance
             $database = abschussplan_hgmh()->database;

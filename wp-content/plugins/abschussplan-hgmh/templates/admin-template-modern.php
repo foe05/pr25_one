@@ -25,47 +25,6 @@ if (!defined('ABSPATH')) {
         <div id="post-body" class="metabox-holder columns-1">
             <div id="post-body-content">
 
-                <!-- Database Configuration Section -->
-                <div class="postbox">
-                    <div class="postbox-header">
-                        <h2 class="hndle">
-                            <span class="dashicons dashicons-database" style="margin-right: 5px;"></span>
-                            <?php echo esc_html__('Datenbank-Konfiguration', 'abschussplan-hgmh'); ?>
-                        </h2>
-                        <div class="handle-actions hide-if-no-js">
-                            <button type="button" class="handlediv" aria-expanded="true">
-                                <span class="screen-reader-text"><?php echo esc_html__('Umschalten', 'abschussplan-hgmh'); ?></span>
-                                <span class="toggle-indicator" aria-hidden="true"></span>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="inside">
-                        <form id="db-config-form">
-                            <?php wp_nonce_field('db_config_nonce', 'db_nonce'); ?>
-
-                            <table class="form-table" role="presentation">
-                                <tr>
-                                    <th scope="row">
-                                        <label for="export_filename"><?php echo esc_html__('Export-Dateiname', 'abschussplan-hgmh'); ?></label>
-                                    </th>
-                                    <td>
-                                        <input type="text" id="export_filename" name="export_filename" value="<?php echo esc_attr(get_option('abschuss_export_filename', 'abschuss_export')); ?>" class="regular-text" />
-                                        <p class="description">
-                                            <?php echo esc_html__('Dateiname fuer CSV-Exporte (ohne .csv Endung)', 'abschussplan-hgmh'); ?>
-                                        </p>
-                                    </td>
-                                </tr>
-                            </table>
-
-                            <p class="submit">
-                                <button type="submit" class="button button-primary">
-                                    <?php echo esc_html__('Konfiguration speichern', 'abschussplan-hgmh'); ?>
-                                </button>
-                            </p>
-                        </form>
-                    </div>
-                </div>
-
                 <!-- Category Limits Section -->
                 <div class="postbox">
                     <div class="postbox-header">
@@ -157,53 +116,6 @@ if (!defined('ABSPATH')) {
 
 <script>
 jQuery(document).ready(function($) {
-    // Database configuration form
-    $('#db-config-form').on('submit', function(e) {
-        e.preventDefault();
-
-        var $submitBtn = $(this).find('button[type="submit"]');
-        var originalText = $submitBtn.text();
-        $submitBtn.prop('disabled', true).text('<?php echo esc_js(__('Speichern...', 'abschussplan-hgmh')); ?>');
-
-        var formData = new FormData(this);
-        formData.append('action', 'save_db_config');
-        formData.append('nonce', $('#db_nonce').val());
-
-        $.ajax({
-            url: ajaxurl,
-            type: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            success: function(response) {
-                if (response.success) {
-                    $('#ahgmh-response')
-                        .removeClass('notice-error')
-                        .addClass('notice notice-success')
-                        .html('<p>' + response.data.message + '</p>')
-                        .show();
-                } else {
-                    $('#ahgmh-response')
-                        .removeClass('notice-success')
-                        .addClass('notice notice-error')
-                        .html('<p>' + response.data.message + '</p>')
-                        .show();
-                }
-            },
-            error: function() {
-                $('#ahgmh-response')
-                    .removeClass('notice-success')
-                    .addClass('notice notice-error')
-                    .html('<p><?php echo esc_js(__('Ein Fehler ist aufgetreten.', 'abschussplan-hgmh')); ?></p>')
-                    .show();
-            },
-            complete: function() {
-                $submitBtn.prop('disabled', false).text(originalText);
-                $('html, body').animate({ scrollTop: 0 }, 500);
-            }
-        });
-    });
-
     // Limits form
     $('#limits-form').on('submit', function(e) {
         e.preventDefault();

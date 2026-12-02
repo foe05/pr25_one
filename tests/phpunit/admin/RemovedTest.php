@@ -2,14 +2,15 @@
 /**
  * Zielzustand nach dem Entfernen funktionsloser und schaedlicher Teile (Spec "Gewollte Verhaltensaenderungen",
  * Entscheidung Johannes 01.12.2026): AJAX-Aktionen ohne Aufrufer, Schein-Auswahl SQLite/PostgreSQL samt
- * Verbindungstest, Tabellen-Umbenennung, Danger-Zone-Buttons ohne JS.
+ * Verbindungstest und Konfigurationsformular, Tabellen-Umbenennung, Bedienelemente ohne Funktion.
  *
  * Golden-frei: geprueft wird nur, dass die Aktionen nicht mehr registriert sind und die Bedienelemente nicht mehr
  * ausgegeben werden. Laeuft im Admin-Kontext (WP_ADMIN), weil die Admin-Klassen nur dort geladen werden.
+ * Jede verbotene Zeichenkette kam im Ausgangsstand (d294e0c) in der jeweiligen Ausgabe vor.
  */
 class RemovedTest extends AHGMH_TestCase {
 
-	/** Die 35 AJAX-Aktionen, die kein JS/Template des Plugins aufruft. */
+	/** Die 38 AJAX-Aktionen, die kein JS/Template des Plugins (mehr) aufruft. */
 	const REMOVED_ACTIONS = array(
 		'ahgmh_add_category',
 		'ahgmh_add_species',
@@ -46,10 +47,15 @@ class RemovedTest extends AHGMH_TestCase {
 		'save_species_limits',
 		'test_db_connection',
 		'update_jagdbezirk',
+		// Formular "Datenbank-Konfiguration" in [abschuss_admin] (schrieb nur ungelesene Optionen).
+		'save_db_config',
+		// Karte "Export-Konfiguration" auf der Import/Export-Seite (Knopf ohne JS).
+		'save_export_config',
+		'ahgmh_export_settings',
 	);
 
 	public function test_removed_actions_are_not_registered() {
-		$this->assertCount( 35, array_unique( self::REMOVED_ACTIONS ) );
+		$this->assertCount( 38, array_unique( self::REMOVED_ACTIONS ) );
 		// Gegenprobe: Admin-Kontext ist aktiv, lebende Aktionen sind registriert.
 		$this->assertNotFalse( has_action( 'wp_ajax_ahgmh_save_limits' ), 'Admin-Controller nicht geladen' );
 		$this->assertNotFalse( has_action( 'wp_ajax_save_limits' ), 'Form-Handler nicht geladen' );
@@ -60,35 +66,70 @@ class RemovedTest extends AHGMH_TestCase {
 		}
 	}
 
+	/**
+	 * Fall => [Ausgabe-Erzeuger, Zeichenketten, die bleiben (Gegenprobe), Zeichenketten, die fehlen muessen].
+	 */
+	private function ui_cases(): array {
+		return array(
+			'Einstellungen/Datenbank'    => array(
+				function () {
+					return $this->render_admin_page( 'abschussplan-hgmh-settings', array( 'tab' => 'database' ) );
+				},
+				array( 'Datenbank-Status', 'ahgmh-export-btn' ),
+				array(
+					// Tabellen-Umbenennung
+					'ahgmh-rename-table-form', 'Datenbankentabelle umbenennen', 'new_table_name',
+					// Danger-Zone (Buttons ohne JS)
+					'ahgmh-danger-zone', 'ahgmh-danger-btn', 'delete_all_submissions', 'delete_species_submissions',
+					'delete_daterange_submissions',
+					// Nie gezeigtes Limits-Modal
+					'limits-config-modal', 'save-limits-config',
+				),
+			),
+			'[abschuss_admin] als admin' => array(
+				function () {
+					return $this->render_abschuss_admin();
+				},
+				array( 'Abschussplan-Verwaltung', 'id="limits-form"' ),
+				array( 'db-config-form', 'db_type', 'db_nonce', 'save_db_config', 'export_filename', 'Datenbank-Konfiguration' ),
+			),
+			'Import/Export'              => array(
+				function () {
+					return $this->render_admin_page( 'abschussplan-hgmh-import', array() );
+				},
+				array( 'generateExportURL', 'export_abschuss_csv' ),
+				array( 'save_export_config', 'export_filename_pattern', 'export_include_time', 'Export-Einstellungen speichern' ),
+			),
+			'Dashboard'                  => array(
+				function () {
+					return $this->render_admin_page( 'abschussplan-hgmh', array() );
+				},
+				array( 'shortcode-code' ),
+				array( 'copy-shortcode' ),
+			),
+			'Meldungen'                  => array(
+				function () {
+					return $this->render_admin_page( 'abschussplan-hgmh-data', array() );
+				},
+				array( 'Aktuelle Auswahl exportieren', 'wp-list-table' ),
+				array( 'bulk-action-selector-top', 'bulk_delete', 'bulk_assign', 'id="doaction"', 'bulk-selected-count' ),
+			),
+			'Wildarten/Konfiguration'    => array(
+				function () {
+					return $this->render_admin_page( 'abschussplan-hgmh-wildarten', array( 'tab' => 'config' ) );
+				},
+				array( 'add-new-wildart' ),
+				array( 'new-wildart-form', 'save-new-wildart', 'cancel-new-wildart' ),
+			),
+		);
+	}
+
 	public function test_admin_ui_has_no_dead_controls() {
-		$outputs = array(
-			'Einstellungen/Datenbank'   => $this->render_settings_database(),
-			'[abschuss_admin] als admin' => $this->render_abschuss_admin(),
-		);
-
-		// Gegenprobe: es wurde wirklich die jeweilige Seite gerendert, und was eine Funktion hat, bleibt.
-		$this->assertStringContainsString( 'Datenbank-Status', $outputs['Einstellungen/Datenbank'] );
-		$this->assertStringContainsString( 'ahgmh-export-btn', $outputs['Einstellungen/Datenbank'] );
-		$this->assertStringContainsString( 'Abschussplan-Verwaltung', $outputs['[abschuss_admin] als admin'] );
-		$this->assertStringContainsString( 'id="limits-form"', $outputs['[abschuss_admin] als admin'] );
-		// Export-Dateiname wird ueber save_db_config gespeichert und von export_abschuss_csv gelesen -> bleibt.
-		$this->assertStringContainsString( 'name="export_filename"', $outputs['[abschuss_admin] als admin'] );
-
-		$forbidden = array(
-			// Tabellen-Umbenennung
-			'rename_table',
-			'new_table_name',
-			// Danger-Zone (Buttons ohne JS, Umfeld von ajax_danger_action)
-			'danger_action',
-			'ahgmh-danger-btn',
-			'delete_all_submissions',
-			'delete_species_submissions',
-			'delete_daterange_submissions',
-			// Schein-DB-Auswahl und Verbindungstest
-			'db_type',
-			'test_db_connection',
-		);
-		foreach ( $outputs as $label => $html ) {
+		foreach ( $this->ui_cases() as $label => list( $render, $kept, $forbidden ) ) {
+			$html = $render();
+			foreach ( $kept as $needle ) {
+				$this->assertStringContainsString( $needle, $html, "$label: Gegenprobe $needle fehlt" );
+			}
 			$this->assertDoesNotMatchRegularExpression( '/sqlite|postgres/i', $html, "$label enthaelt noch SQLite/PostgreSQL" );
 			foreach ( $forbidden as $needle ) {
 				$this->assertStringNotContainsString( $needle, $html, "$label enthaelt noch $needle" );
@@ -96,8 +137,8 @@ class RemovedTest extends AHGMH_TestCase {
 		}
 	}
 
-	/** Einstellungsseite, Tab "database", als Administrator ueber den Seiten-Hook (wie AdminPagesTest). */
-	private function render_settings_database(): string {
+	/** Admin-Seite als Administrator ueber den Seiten-Hook (wie AdminPagesTest). */
+	private function render_admin_page( string $slug, array $get ): string {
 		global $menu, $submenu, $admin_page_hooks, $_registered_pages, $_parent_pages;
 		$menu              = array();
 		$submenu           = array();
@@ -107,8 +148,7 @@ class RemovedTest extends AHGMH_TestCase {
 		wp_set_current_user( AHGMH_Test_Fixtures::user_id( 'admin' ) );
 		do_action( 'admin_menu' );
 
-		$slug     = 'abschussplan-hgmh-settings';
-		$_GET     = array( 'page' => $slug, 'tab' => 'database' );
+		$_GET     = array( 'page' => $slug ) + $get;
 		$_POST    = array();
 		$_REQUEST = $_GET;
 		$GLOBALS['plugin_page'] = $slug;

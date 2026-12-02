@@ -10,11 +10,14 @@ Teile, die erreichbar waren, aber nichts Sinnvolles taten oder Schaden anrichten
 
 - **Einstellungen → Datenbank, Bereich „Datenverwaltung“**: die Knöpfe „Alle Meldungen löschen“, „Wildart-Meldungen löschen“ und „Meldungen im Datumsbereich löschen“ samt Wildart-Auswahl und Datumsfeldern. Zu den Knöpfen gab es kein Skript, ein Klick tat nichts.
 - **Einstellungen → Datenbank, Formular „Datenbankentabelle umbenennen“**: Das Formular schickte nichts ab. Die dazugehörige Aktion hätte die Meldungstabelle umbenannt, obwohl das Plugin den Tabellennamen fest erwartet – danach hätte das Plugin nicht mehr funktioniert.
-- **Shortcode `[abschuss_admin]`, Kasten „Datenbank-Konfiguration“**: die Auswahl des Datenbanktyps (SQLite/PostgreSQL/MySQL), das Feld „SQLite Datei-Pfad“ und die PostgreSQL-Felder (Host, Port, Datenbankname, Benutzername). Das Plugin speichert immer in der WordPress-Datenbank; die Auswahl hatte keine Wirkung. Das Feld „Export-Dateiname“ und der Knopf „Konfiguration speichern“ bleiben, denn der Export-Dateiname wird beim CSV-Export verwendet.
+- **Shortcode `[abschuss_admin]`, Kasten „Datenbank-Konfiguration“** ganz: die Auswahl des Datenbanktyps (SQLite/PostgreSQL/MySQL), das Feld „SQLite Datei-Pfad“, die PostgreSQL-Felder (Host, Port, Datenbankname, Benutzername), das Feld „Export-Dateiname“ und der Knopf „Konfiguration speichern“. Das Plugin speichert immer in der WordPress-Datenbank; die Auswahl hatte keine Wirkung. Auch der Export-Dateiname wurde nur gespeichert, aber nirgends verwendet. Der Kasten „Abschuss-Kontingente (Soll) verwalten“ bleibt.
+- **Import/Export, Kasten „Export-Konfiguration“**: die Felder „Dateiname-Muster“ und „Uhrzeit in Dateinamen einschließen“ und der Knopf „Export-Einstellungen speichern“. Zu dem Knopf gab es kein Skript, gespeichert wurde nie etwas. Ein früher gespeichertes Muster verwendet der CSV-Export weiterhin.
+- **Dashboard, Shortcode-Referenz**: die Kopieren-Knöpfe neben jedem Shortcode. Sie hatten kein Skript; der Shortcode-Text selbst bleibt sichtbar und lässt sich markieren.
+- **Meldungen, Massenaktionen über der Tabelle**: die Auswahl „Massenaktionen“ („Löschen“, „Jagdbezirk zuweisen“), der immer gesperrte Knopf „Anwenden“ und die versteckte Anzeige „… ausgewählt“. Dazu gab es kein Skript. Die Ankreuzkästchen in der ersten Tabellenspalte bleiben vorerst, weil das Bearbeiten-Formular einer Meldung auf genau diese Spaltenzahl ausgelegt ist.
 
 **AJAX-Aktionen ohne Aufrufer**
 
-Kein Skript und keine Vorlage des Plugins hat diese Aktionen aufgerufen. Wer sie direkt aufruft, bekommt jetzt die WordPress-Standardantwort `0`.
+Diese Aktionen ruft kein Skript und keine Vorlage des Plugins mehr auf (fast alle wurden nie aufgerufen, `save_db_config` nur vom oben entfernten Kasten). Wer sie direkt aufruft, bekommt jetzt die WordPress-Standardantwort `0`.
 
 - `test_db_connection` – Verbindungstest zur Datenbank. Meldete bei PostgreSQL und MySQL immer Erfolg, ohne etwas zu prüfen.
 - `ahgmh_rename_table` – Meldungstabelle umbenennen (siehe oben).
@@ -32,11 +35,15 @@ Kein Skript und keine Vorlage des Plugins hat diese Aktionen aufgerufen. Wer sie
 - `ahgmh_edit_obmann_assignment` – Obmann-Zuweisung ändern.
 - `ahgmh_get_migration_status` – Stand der Datenbank-Migrationen abfragen.
 - `ahgmh_export_data`, `ahgmh_export_filtered`, `ahgmh_get_export_options` – Export mit Filtern und Auswahllisten für die Filter (exportiert wird weiter über `ahgmh_quick_export`, `export_abschuss_csv` und den Export-Link).
+- `save_db_config` – Datenbank-Konfiguration und Export-Dateiname aus `[abschuss_admin]` speichern (siehe oben; die gespeicherten Werte las niemand).
+- `save_export_config`, `ahgmh_export_settings` – Export-Einstellungen speichern (siehe oben; kein Knopf rief sie auf).
 
 **Intern**
 
 - Die Dateien `admin/controllers/class-limits-controller.php` (`AHGMH_Limits_Controller`) und `admin/services/class-limits-service.php` (`AHGMH_Limits_Service`) entfallen; sie wurden nur von zwei der entfernten Aktionen benutzt.
-- Die Option `abschuss_db_config` bleibt in bestehenden Datenbanken unverändert stehen; es gibt keine Migration.
+- Nie angezeigte, versteckte Oberflächenteile ohne Skript: das Fenster „Limits für Meldegruppe konfigurieren“ auf der Einstellungsseite und das Eingabefeld „Neue Wildart“ samt „Speichern“/„Abbrechen“ in der Wildarten-Konfiguration (eine neue Wildart wird weiter über den Knopf „Neue Wildart“ angelegt).
+- Nicht mehr benutzte Stilregeln für die entfernten Teile in `admin/assets/admin-modern.css`.
+- Die Optionen `abschuss_db_config`, `abschuss_export_filename`, `ahgmh_export_settings`, `ahgmh_export_filename_pattern` und `ahgmh_export_include_time` bleiben in bestehenden Datenbanken unverändert stehen; es gibt keine Migration.
 
 ---
 
