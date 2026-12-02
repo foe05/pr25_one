@@ -283,8 +283,7 @@ class AHGMH_REST_API {
         $species = $request->get_param('species');
         $meldegruppe = $request->get_param('meldegruppe');
 
-        $database = abschussplan_hgmh()->database;
-        $summary_data = $database->get_public_summary_data($species, $meldegruppe);
+        $summary_data = (new AHGMH_Summary_Service())->get_public_summary_data($species, $meldegruppe);
 
         return rest_ensure_response(array(
             'success' => true,

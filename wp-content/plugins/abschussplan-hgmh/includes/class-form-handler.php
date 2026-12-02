@@ -354,15 +354,15 @@ class AHGMH_Form_Handler {
             $selected_species = ''; // Reset to show all
         }
         
-        // Get database instance
-        $database = abschussplan_hgmh()->database;
+        // Get summary service
+        $summary_service = new AHGMH_Summary_Service();
         
         // Simple validation: jagdbezirk parameter is used directly without complex validation
         // as requested - no special validation needed for Umlaute or spaces
         
         // Get public summary data based on parameter combination  
         // NOTE: meldegruppe parameter now filters by jagdbezirk internally
-        $summary_data = $database->get_public_summary_data($selected_species, $selected_meldegruppe);
+        $summary_data = $summary_service->get_public_summary_data($selected_species, $selected_meldegruppe);
         
         // Extract data for template
         $categories = $summary_data['categories'];

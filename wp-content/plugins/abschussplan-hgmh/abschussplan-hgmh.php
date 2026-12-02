@@ -49,6 +49,8 @@ require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-wildart-repository.
 require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-meldegruppe-repository.php';
 // And the limits methods.
 require_once AHGMH_PLUGIN_DIR . 'includes/repositories/class-limits-repository.php';
+// Public summary (shortcode and REST); the handler forwards get_public_summary_data() to it.
+require_once AHGMH_PLUGIN_DIR . 'includes/services/class-summary-service.php';
 
 // Frontend shortcodes.
 require_once AHGMH_PLUGIN_DIR . 'frontend/shortcodes/class-table-shortcode.php';
