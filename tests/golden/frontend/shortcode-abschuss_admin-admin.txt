@@ -28,65 +28,12 @@
                             <table class="form-table" role="presentation">
                                 <tr>
                                     <th scope="row">
-                                        <label for="db_type">Datenbanktyp</label>
-                                    </th>
-                                    <td>
-                                        <select id="db_type" name="db_type" class="regular-text">
-                                            <option value="sqlite"  selected='selected'>
-                                                SQLite (Standard)                                            </option>
-                                            <option value="postgresql" >
-                                                PostgreSQL                                            </option>
-                                            <option value="mysql" >
-                                                MySQL                                            </option>
-                                        </select>
-                                        <p class="description">
-                                            Waehlen Sie den Datenbanktyp fuer die Speicherung der Abschussmeldungen.                                        </p>
-                                    </td>
-                                </tr>
-
-                                <tr id="sqlite-config" >
-                                    <th scope="row">
-                                        <label for="sqlite_file">SQLite Datei-Pfad</label>
-                                    </th>
-                                    <td>
-                                        <input type="text" id="sqlite_file" name="sqlite_file" value="abschuss_db.sqlite" class="regular-text" />
-                                        <p class="description">
-                                            Relativer oder absoluter Pfad zur Datenbank-Datei                                        </p>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <th scope="row">
                                         <label for="export_filename">Export-Dateiname</label>
                                     </th>
                                     <td>
                                         <input type="text" id="export_filename" name="export_filename" value="abschuss_export" class="regular-text" />
                                         <p class="description">
                                             Dateiname fuer CSV-Exporte (ohne .csv Endung)                                        </p>
-                                    </td>
-                                </tr>
-
-                                <tr id="postgresql-config" style="display: none;">
-                                    <th scope="row">PostgreSQL-Einstellungen</th>
-                                    <td>
-                                        <fieldset>
-                                            <p>
-                                                <label for="pg_host">Host</label><br>
-                                                <input type="text" id="pg_host" name="pg_host" value="localhost" class="regular-text" />
-                                            </p>
-                                            <p>
-                                                <label for="pg_port">Port</label><br>
-                                                <input type="number" id="pg_port" name="pg_port" value="5432" class="small-text" />
-                                            </p>
-                                            <p>
-                                                <label for="pg_dbname">Datenbankname</label><br>
-                                                <input type="text" id="pg_dbname" name="pg_dbname" value="" class="regular-text" />
-                                            </p>
-                                            <p>
-                                                <label for="pg_user">Benutzername</label><br>
-                                                <input type="text" id="pg_user" name="pg_user" value="" class="regular-text" />
-                                            </p>
-                                        </fieldset>
                                     </td>
                                 </tr>
                             </table>
@@ -374,13 +321,6 @@
 
 <script>
 jQuery(document).ready(function($) {
-    // Database type change handler
-    $('#db_type').change(function() {
-        var type = $(this).val();
-        $('#sqlite-config, #postgresql-config').hide();
-        $('#' + type + '-config').show();
-    });
-
     // Database configuration form
     $('#db-config-form').on('submit', function(e) {
         e.preventDefault();
