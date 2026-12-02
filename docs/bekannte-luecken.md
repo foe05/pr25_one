@@ -27,6 +27,22 @@ wurden deshalb nur dokumentiert, nicht behoben. Jeder Punkt hier ist eine Entsch
 7. **Verifizierungslink / öffentliches Formular:** Der Link leitet auf `/` um; die Meldung dazu liegt in einem
    globalen 60-Sekunden-Transient, den alle Besucher sehen können. Ein URL-Export mit falschem oder fremdem Nonce
    antwortet mit HTTP 500 (`wp_die`) statt 403.
+8. **Export-Dateien bleiben öffentlich im Upload-Ordner liegen.** `AHGMH_Export_Service::export_submissions`
+   (`P/admin/services/class-export-service.php:71-72`) schreibt jeden Export (Knopf „Schnell-Export“ =
+   `ahgmh_quick_export`, Export-Link `?ahgmh_export=1` über `admin_init`) als
+   `wp-content/uploads/JJJJ/MM/abschuss_export_<Datum>_<Uhrzeit>_<8 Zufallszeichen>.csv` (bzw. `.xls`) und gibt bzw.
+   leitet auf die öffentliche URL weiter (Zeile 97; `P/admin/controllers/class-export-controller.php:91` JSON, `:135` Redirect). Die
+   Datei enthält alle gefilterten Meldungen **mit interner Notiz** und, wo kein WordPress-Benutzer hinterlegt ist,
+   der **E-Mail-Adresse des Melders** im Feld „Erfasser“ (`class-export-service.php:129-130`, `189-190`, `215`).
+   Der Download braucht keine Anmeldung; wer die URL kennt (Browser-Verlauf, Proxy-/Server-Logs, weitergeleitete
+   Links, Verzeichnisanzeige, falls der Server sie für `uploads/` erlaubt), lädt die Datei.
+   Das geplante Löschen greift nicht: `schedule_cleanup` plant `ahgmh_cleanup_export_file` in einer Stunde
+   (`class-export-service.php:363-366`), der Callback wird aber nur in derselben Datei registriert
+   (`class-export-service.php:472`), und die Datei wird nur bei `is_admin()` geladen (`P/abschussplan-hgmh.php:71-77`).
+   WP-Cron läuft über `wp-cron.php`, dort ist `is_admin()` falsch – das Ereignis wird ohne Callback abgearbeitet und
+   verworfen, **die Dateien werden nie gelöscht** (Referenz `tests/golden/frontend/registrations-hooks.txt`: im
+   Frontend-Kontext kein Callback auf `ahgmh_cleanup_export_file`, im Admin-Kontext einer). Verhalten bewusst
+   unverändert.
 
 ## DATEN
 
