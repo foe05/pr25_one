@@ -43,7 +43,7 @@ Diese Aktionen ruft kein Skript und keine Vorlage des Plugins mehr auf (fast all
 - Die Dateien `admin/controllers/class-limits-controller.php` (`AHGMH_Limits_Controller`) und `admin/services/class-limits-service.php` (`AHGMH_Limits_Service`) entfallen; sie wurden nur von zwei der entfernten Aktionen benutzt.
 - Nie angezeigte, versteckte Oberflächenteile ohne Skript: das Fenster „Limits für Meldegruppe konfigurieren“ auf der Einstellungsseite und das Eingabefeld „Neue Wildart“ samt „Speichern“/„Abbrechen“ in der Wildarten-Konfiguration (eine neue Wildart wird weiter über den Knopf „Neue Wildart“ angelegt).
 - Nicht mehr benutzte Stilregeln für die entfernten Teile in `admin/assets/admin-modern.css`.
-- Die Optionen `abschuss_db_config`, `abschuss_export_filename`, `ahgmh_export_settings`, `ahgmh_export_filename_pattern` und `ahgmh_export_include_time` bleiben in bestehenden Datenbanken unverändert stehen; es gibt keine Migration.
+- Die Optionen `abschuss_db_config`, `abschuss_export_filename` (das entfernte Feld „Export-Dateiname“; die Deinstallation räumt stattdessen den nie vorhandenen Namen `ahgmh_export_filename` auf), `ahgmh_export_settings`, `ahgmh_export_filename_pattern` und `ahgmh_export_include_time` bleiben in bestehenden Datenbanken unverändert stehen; es gibt keine Migration. Gelesen werden weiterhin nur `ahgmh_export_filename_pattern` und `ahgmh_export_include_time` (CSV-Export); `abschuss_db_config`, `abschuss_export_filename` und `ahgmh_export_settings` liest kein Code mehr.
 
 ---
 
