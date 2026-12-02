@@ -587,32 +587,6 @@ class AHGMH_Form_Handler {
     }
 
     /**
-     * Get all available meldegruppen (wildart-specific or global)
-     * 
-     * @param string $species Optional species filter for wildart-specific mode
-     * @return array Available meldegruppen
-     */
-    private function get_available_meldegruppen($species = '') {
-        $meldegruppe_repo = new AHGMH_Meldegruppe_Repository();
-        
-        if ($meldegruppe_repo->is_wildart_specific_enabled()) {
-            // Return wildart-specific meldegruppen
-            if (!empty($species)) {
-                return $meldegruppe_repo->get_for_wildart_by_mode($species);
-            } else {
-                // If no species provided, return all wildart-specific meldegruppen
-                return $meldegruppe_repo->get_for_wildart_by_mode();
-            }
-        } else {
-            // Return global meldegruppen from jagdbezirke table
-            return $meldegruppe_repo->get_global_names();
-        }
-    }
-
-
-
-
-    /**
      * Render limits configuration for specific species
      * 
      * @param array $atts Shortcode attributes

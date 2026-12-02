@@ -22,13 +22,6 @@ class AHGMH_Meldegruppe_Repository {
     private $wpdb;
 
     /**
-     * Meldegruppen config table name
-     *
-     * @var string
-     */
-    private $table_name;
-
-    /**
      * Option key for meldegruppen configuration
      */
     private $meldegruppen_option_key = 'ahgmh_wildart_meldegruppen';
@@ -44,7 +37,6 @@ class AHGMH_Meldegruppe_Repository {
     public function __construct() {
         global $wpdb;
         $this->wpdb = $wpdb;
-        $this->table_name = $wpdb->prefix . 'ahgmh_meldegruppen_config';
     }
 
     /**
@@ -425,36 +417,6 @@ class AHGMH_Meldegruppe_Repository {
         }
 
         update_option($this->obmann_option_key, $updated_assignments);
-    }
-
-    /**
-     * Check if a meldegruppe has any data associated with it
-     * (Used for validation before deletion)
-     *
-     * @param string $wildart_name The wildart name
-     * @param string $meldegruppe_name The meldegruppe name
-     * @return bool True if has associated data, false otherwise
-     */
-    public function has_associated_data($wildart_name, $meldegruppe_name) {
-        $wildart_name = sanitize_text_field($wildart_name);
-        $meldegruppe_name = sanitize_text_field($meldegruppe_name);
-
-        // Check if there's an Obmann assigned
-        $obmann = $this->get_obmann($wildart_name, $meldegruppe_name);
-        if ($obmann !== null) {
-            return true;
-        }
-
-        // Check if there are limits configured in the database
-        $query = $this->wpdb->prepare(
-            "SELECT COUNT(*) FROM {$this->table_name}
-             WHERE wildart = %s AND meldegruppe = %s",
-            $wildart_name,
-            $meldegruppe_name
-        );
-
-        $count = $this->wpdb->get_var($query);
-        return $count > 0;
     }
 
     /**
