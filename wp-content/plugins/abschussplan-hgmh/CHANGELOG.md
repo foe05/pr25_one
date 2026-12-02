@@ -1,5 +1,45 @@
 # Changelog - Abschussplan HGMH
 
+## [Unveröffentlicht]
+
+### Entfernt
+
+Teile, die erreichbar waren, aber nichts Sinnvolles taten oder Schaden anrichten konnten (Entscheidung vom 01.12.2026). Sonst bleibt die Bedienung gleich; gespeicherte Daten und Einstellungen werden nicht angefasst.
+
+**Bedienelemente**
+
+- **Einstellungen → Datenbank, Bereich „Datenverwaltung“**: die Knöpfe „Alle Meldungen löschen“, „Wildart-Meldungen löschen“ und „Meldungen im Datumsbereich löschen“ samt Wildart-Auswahl und Datumsfeldern. Zu den Knöpfen gab es kein Skript, ein Klick tat nichts.
+- **Einstellungen → Datenbank, Formular „Datenbankentabelle umbenennen“**: Das Formular schickte nichts ab. Die dazugehörige Aktion hätte die Meldungstabelle umbenannt, obwohl das Plugin den Tabellennamen fest erwartet – danach hätte das Plugin nicht mehr funktioniert.
+- **Shortcode `[abschuss_admin]`, Kasten „Datenbank-Konfiguration“**: die Auswahl des Datenbanktyps (SQLite/PostgreSQL/MySQL), das Feld „SQLite Datei-Pfad“ und die PostgreSQL-Felder (Host, Port, Datenbankname, Benutzername). Das Plugin speichert immer in der WordPress-Datenbank; die Auswahl hatte keine Wirkung. Das Feld „Export-Dateiname“ und der Knopf „Konfiguration speichern“ bleiben, denn der Export-Dateiname wird beim CSV-Export verwendet.
+
+**AJAX-Aktionen ohne Aufrufer**
+
+Kein Skript und keine Vorlage des Plugins hat diese Aktionen aufgerufen. Wer sie direkt aufruft, bekommt jetzt die WordPress-Standardantwort `0`.
+
+- `test_db_connection` – Verbindungstest zur Datenbank. Meldete bei PostgreSQL und MySQL immer Erfolg, ohne etwas zu prüfen.
+- `ahgmh_rename_table` – Meldungstabelle umbenennen (siehe oben).
+- `ahgmh_danger_action` – Meldungen gesammelt löschen (alle, je Wildart oder je Zeitraum).
+- `ahgmh_toggle_wildart_specific` – zwischen gemeinsamen und wildartbezogenen Jagdbezirken umschalten; löschte dabei alle Meldungen.
+- `ahgmh_add_species`, `ahgmh_delete_species`, `save_species` – Wildarten anlegen, löschen und als Liste speichern (alter Weg).
+- `ahgmh_add_category`, `ahgmh_edit_category`, `ahgmh_delete_category`, `save_categories` – Kategorien anlegen, umbenennen, löschen und als Liste speichern (alter Weg).
+- `ahgmh_save_category_settings`, `save_species_limits`, `load_species_limits`, `ahgmh_save_species_default_limits` – Abschuss-Limits je Wildart speichern und laden (alter Weg).
+- `ahgmh_save_jagdbezirk_limits`, `ahgmh_load_jagdbezirk_limits`, `ahgmh_save_meldegruppe_limits`, `ahgmh_toggle_meldegruppe_custom_limits` – Abschuss-Limits je Meldegruppe speichern, laden und ein-/ausschalten (alter Weg).
+- `save_jagdbezirk`, `update_jagdbezirk`, `delete_jagdbezirk`, `delete_all_jagdbezirke` – Jagdbezirke anlegen, ändern, löschen und alle löschen (alter Weg; die Jagdbezirk-Seite nutzt `ahgmh_create_jagdbezirk`, `ahgmh_update_jagdbezirk` und `ahgmh_delete_jagdbezirk`).
+- `ahgmh_get_jagdbezirke`, `ahgmh_get_jagdbezirk_meldegruppen`, `ahgmh_get_jagdbezirk_statistics` – Jagdbezirke, Meldegruppen und Jagdbezirk-Zahlen abfragen.
+- `ahgmh_assign_jagdbezirk_meldegruppen`, `ahgmh_assign_jagdbezirk_meldegruppe` – Jagdbezirk Meldegruppen zuordnen (die Wildarten-Seite nutzt `ahgmh_save_meldegruppe_jagdbezirke`).
+- `ahgmh_load_wildart_jagdbezirke` – Jagdbezirk-Tabelle einer Wildart laden.
+- `ahgmh_change_wildart` – ausgewählte Wildart merken.
+- `ahgmh_edit_obmann_assignment` – Obmann-Zuweisung ändern.
+- `ahgmh_get_migration_status` – Stand der Datenbank-Migrationen abfragen.
+- `ahgmh_export_data`, `ahgmh_export_filtered`, `ahgmh_get_export_options` – Export mit Filtern und Auswahllisten für die Filter (exportiert wird weiter über `ahgmh_quick_export`, `export_abschuss_csv` und den Export-Link).
+
+**Intern**
+
+- Die Dateien `admin/controllers/class-limits-controller.php` (`AHGMH_Limits_Controller`) und `admin/services/class-limits-service.php` (`AHGMH_Limits_Service`) entfallen; sie wurden nur von zwei der entfernten Aktionen benutzt.
+- Die Option `abschuss_db_config` bleibt in bestehenden Datenbanken unverändert stehen; es gibt keine Migration.
+
+---
+
 ## [26.4.1] - 2026-05-15
 
 ### Geändert

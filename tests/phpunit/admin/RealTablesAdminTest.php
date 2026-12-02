@@ -1,8 +1,7 @@
 <?php
 /**
  * R9 im Admin-Kontext: AHGMH_Jagdbezirk_Repository::ensure_junction_table() (dbDelta, aufgerufen von
- * ahgmh_save_meldegruppe_jagdbezirke / ahgmh_assign_jagdbezirk_meldegruppe) laesst die echte,
- * gefuellte Zuordnungstabelle sichtbar.
+ * ahgmh_save_meldegruppe_jagdbezirke) laesst die echte, gefuellte Zuordnungstabelle sichtbar.
  */
 class RealTablesAdminTest extends AHGMH_TestCase {
 

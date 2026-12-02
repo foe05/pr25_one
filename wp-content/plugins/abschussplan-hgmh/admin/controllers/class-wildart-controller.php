@@ -54,7 +54,6 @@ class AHGMH_Wildart_Controller {
         add_action( 'wp_ajax_ahgmh_remove_obmann',            array( $this, 'ajax_remove_obmann' ) );
 
         // Jagdbezirk ↔ Meldegruppe assignment (Einrichtung tab)
-        add_action( 'wp_ajax_ahgmh_assign_jagdbezirk_meldegruppe', array( $this, 'ajax_assign_jagdbezirk_meldegruppe' ) );
         add_action( 'wp_ajax_ahgmh_save_meldegruppe_jagdbezirke', array( $this, 'ajax_save_meldegruppe_jagdbezirke' ) );
 
         // Keep DB tables in sync whenever Meldegruppen are saved via the Wildart-Config UI
@@ -331,36 +330,6 @@ class AHGMH_Wildart_Controller {
             ] );
         } else {
             wp_send_json_error( __( 'Fehler beim Entfernen der Obmann-Zuweisung', 'abschussplan-hgmh' ) );
-        }
-    }
-
-    /**
-     * AJAX: Assign a Jagdbezirk to one or more Meldegruppen (Einrichtung tab).
-     *
-     * POST: jagdbezirk_id (int), meldegruppe_ids (int[])
-     */
-    public function ajax_assign_jagdbezirk_meldegruppe() {
-        AHGMH_Validation_Service::verify_ajax_request();
-
-        $jagdbezirk_id  = absint( $_POST['jagdbezirk_id'] ?? 0 );
-        $meldegruppe_ids = isset( $_POST['meldegruppe_ids'] ) ? array_map( 'absint', (array) $_POST['meldegruppe_ids'] ) : [];
-
-        if ( $jagdbezirk_id <= 0 ) {
-            wp_send_json_error( __( 'Ungültige Jagdbezirk-ID', 'abschussplan-hgmh' ) );
-            return;
-        }
-
-        $repo   = new AHGMH_Jagdbezirk_Repository();
-        $result = $repo->assign_meldegruppen( $jagdbezirk_id, $meldegruppe_ids );
-
-        if ( $result ) {
-            wp_send_json_success( [
-                'message'        => __( 'Jagdbezirk-Zuweisung erfolgreich gespeichert', 'abschussplan-hgmh' ),
-                'jagdbezirk_id'  => $jagdbezirk_id,
-                'meldegruppe_ids' => $meldegruppe_ids,
-            ] );
-        } else {
-            wp_send_json_error( __( 'Fehler beim Speichern der Jagdbezirk-Zuweisung', 'abschussplan-hgmh' ) );
         }
     }
 

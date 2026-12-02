@@ -5,7 +5,6 @@
  * Uses WordPress-native postbox/metabox patterns for consistent UI.
  *
  * Expected variables:
- *   $db_config   - Database configuration array
  *   $categories  - Array of category names
  *   $counts      - Array of category => count
  *   $limits      - Array of category => limit
@@ -47,40 +46,6 @@ if (!defined('ABSPATH')) {
                             <table class="form-table" role="presentation">
                                 <tr>
                                     <th scope="row">
-                                        <label for="db_type"><?php echo esc_html__('Datenbanktyp', 'abschussplan-hgmh'); ?></label>
-                                    </th>
-                                    <td>
-                                        <select id="db_type" name="db_type" class="regular-text">
-                                            <option value="sqlite" <?php selected($db_config['type'], 'sqlite'); ?>>
-                                                <?php echo esc_html__('SQLite (Standard)', 'abschussplan-hgmh'); ?>
-                                            </option>
-                                            <option value="postgresql" <?php selected($db_config['type'], 'postgresql'); ?>>
-                                                <?php echo esc_html__('PostgreSQL', 'abschussplan-hgmh'); ?>
-                                            </option>
-                                            <option value="mysql" <?php selected($db_config['type'], 'mysql'); ?>>
-                                                <?php echo esc_html__('MySQL', 'abschussplan-hgmh'); ?>
-                                            </option>
-                                        </select>
-                                        <p class="description">
-                                            <?php echo esc_html__('Waehlen Sie den Datenbanktyp fuer die Speicherung der Abschussmeldungen.', 'abschussplan-hgmh'); ?>
-                                        </p>
-                                    </td>
-                                </tr>
-
-                                <tr id="sqlite-config" <?php echo ($db_config['type'] !== 'sqlite') ? 'style="display: none;"' : ''; ?>>
-                                    <th scope="row">
-                                        <label for="sqlite_file"><?php echo esc_html__('SQLite Datei-Pfad', 'abschussplan-hgmh'); ?></label>
-                                    </th>
-                                    <td>
-                                        <input type="text" id="sqlite_file" name="sqlite_file" value="<?php echo esc_attr($db_config['sqlite_file'] ?? 'abschuss_db.sqlite'); ?>" class="regular-text" />
-                                        <p class="description">
-                                            <?php echo esc_html__('Relativer oder absoluter Pfad zur Datenbank-Datei', 'abschussplan-hgmh'); ?>
-                                        </p>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <th scope="row">
                                         <label for="export_filename"><?php echo esc_html__('Export-Dateiname', 'abschussplan-hgmh'); ?></label>
                                     </th>
                                     <td>
@@ -88,30 +53,6 @@ if (!defined('ABSPATH')) {
                                         <p class="description">
                                             <?php echo esc_html__('Dateiname fuer CSV-Exporte (ohne .csv Endung)', 'abschussplan-hgmh'); ?>
                                         </p>
-                                    </td>
-                                </tr>
-
-                                <tr id="postgresql-config" <?php echo ($db_config['type'] !== 'postgresql') ? 'style="display: none;"' : ''; ?>>
-                                    <th scope="row"><?php echo esc_html__('PostgreSQL-Einstellungen', 'abschussplan-hgmh'); ?></th>
-                                    <td>
-                                        <fieldset>
-                                            <p>
-                                                <label for="pg_host"><?php echo esc_html__('Host', 'abschussplan-hgmh'); ?></label><br>
-                                                <input type="text" id="pg_host" name="pg_host" value="localhost" class="regular-text" />
-                                            </p>
-                                            <p>
-                                                <label for="pg_port"><?php echo esc_html__('Port', 'abschussplan-hgmh'); ?></label><br>
-                                                <input type="number" id="pg_port" name="pg_port" value="5432" class="small-text" />
-                                            </p>
-                                            <p>
-                                                <label for="pg_dbname"><?php echo esc_html__('Datenbankname', 'abschussplan-hgmh'); ?></label><br>
-                                                <input type="text" id="pg_dbname" name="pg_dbname" value="" class="regular-text" />
-                                            </p>
-                                            <p>
-                                                <label for="pg_user"><?php echo esc_html__('Benutzername', 'abschussplan-hgmh'); ?></label><br>
-                                                <input type="text" id="pg_user" name="pg_user" value="" class="regular-text" />
-                                            </p>
-                                        </fieldset>
                                     </td>
                                 </tr>
                             </table>
@@ -216,13 +157,6 @@ if (!defined('ABSPATH')) {
 
 <script>
 jQuery(document).ready(function($) {
-    // Database type change handler
-    $('#db_type').change(function() {
-        var type = $(this).val();
-        $('#sqlite-config, #postgresql-config').hide();
-        $('#' + type + '-config').show();
-    });
-
     // Database configuration form
     $('#db-config-form').on('submit', function(e) {
         e.preventDefault();

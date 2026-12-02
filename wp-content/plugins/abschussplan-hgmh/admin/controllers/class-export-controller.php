@@ -35,9 +35,6 @@ class AHGMH_Export_Controller {
      */
     private function register_ajax_handlers() {
         add_action('wp_ajax_ahgmh_quick_export', array($this, 'ajax_quick_export'));
-        add_action('wp_ajax_ahgmh_export_data', array($this, 'ajax_export_data'));
-        add_action('wp_ajax_ahgmh_export_filtered', array($this, 'ajax_export_filtered'));
-        add_action('wp_ajax_ahgmh_get_export_options', array($this, 'ajax_get_export_options'));
     }
 
     /**
@@ -73,122 +70,6 @@ class AHGMH_Export_Controller {
         } catch (Exception $e) {
             error_log('AHGMH Export Error: ' . $e->getMessage());
             wp_send_json_error(__('Fehler beim Export: ', 'abschussplan-hgmh') . esc_html($e->getMessage()));
-        }
-    }
-
-    /**
-     * AJAX: Export mit Filtern
-     */
-    public function ajax_export_data() {
-        // Nonce-Prüfung
-        if (!check_ajax_referer('ahgmh_admin_nonce', 'nonce', false)) {
-            wp_send_json_error(__('Sicherheitsprüfung fehlgeschlagen', 'abschussplan-hgmh'));
-            return;
-        }
-
-        // Berechtigungsprüfung
-        if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Keine Berechtigung für diese Aktion', 'abschussplan-hgmh'));
-            return;
-        }
-
-        try {
-            // Filter aus POST-Daten extrahieren
-            $filters = array(
-                'wildart' => sanitize_text_field($_POST['species'] ?? $_POST['wildart'] ?? ''),
-                'meldegruppe' => sanitize_text_field($_POST['meldegruppe'] ?? ''),
-                'date_from' => sanitize_text_field($_POST['date_from'] ?? ''),
-                'date_to' => sanitize_text_field($_POST['date_to'] ?? ''),
-                'status' => sanitize_text_field($_POST['status'] ?? ''),
-                'format' => sanitize_text_field($_POST['format'] ?? 'csv')
-            );
-
-            // Zentrale Export-Service verwenden
-            $result = $this->export_service->export_submissions($filters);
-
-            hege_send_log( 'export', array( 'species' => $filters['wildart'], 'format' => $filters['format'] ) );
-
-            if ($result['records'] === 0) {
-                wp_send_json_error(__('Keine Daten zum Exportieren gefunden', 'abschussplan-hgmh'));
-                return;
-            }
-
-            wp_send_json_success($result);
-
-        } catch (Exception $e) {
-            error_log('AHGMH Export Error: ' . $e->getMessage());
-            wp_send_json_error(__('Fehler beim Export: ', 'abschussplan-hgmh') . esc_html($e->getMessage()));
-        }
-    }
-
-    /**
-     * AJAX: Gefilterter Export (erweiterter Export)
-     */
-    public function ajax_export_filtered() {
-        // Nonce-Prüfung
-        if (!check_ajax_referer('ahgmh_admin_nonce', 'nonce', false)) {
-            wp_send_json_error(__('Sicherheitsprüfung fehlgeschlagen', 'abschussplan-hgmh'));
-            return;
-        }
-
-        // Berechtigungsprüfung
-        if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Keine Berechtigung für diese Aktion', 'abschussplan-hgmh'));
-            return;
-        }
-
-        try {
-            // Erweiterte Filter
-            $filters = array(
-                'wildart' => sanitize_text_field($_POST['wildart'] ?? ''),
-                'meldegruppe' => sanitize_text_field($_POST['meldegruppe'] ?? ''),
-                'date_from' => sanitize_text_field($_POST['date_from'] ?? ''),
-                'date_to' => sanitize_text_field($_POST['date_to'] ?? ''),
-                'status' => sanitize_text_field($_POST['status'] ?? ''),
-                'format' => sanitize_text_field($_POST['format'] ?? 'csv')
-            );
-
-            // Zentrale Export-Service verwenden
-            $result = $this->export_service->export_submissions($filters);
-
-            hege_send_log( 'export', array( 'species' => $filters['wildart'], 'format' => $filters['format'] ) );
-
-            wp_send_json_success($result);
-
-        } catch (Exception $e) {
-            error_log('AHGMH Export Error: ' . $e->getMessage());
-            wp_send_json_error(__('Fehler beim Export: ', 'abschussplan-hgmh') . esc_html($e->getMessage()));
-        }
-    }
-
-    /**
-     * AJAX: Export-Optionen abrufen (für Filter-Dropdowns)
-     */
-    public function ajax_get_export_options() {
-        // Nonce-Prüfung
-        if (!check_ajax_referer('ahgmh_admin_nonce', 'nonce', false)) {
-            wp_send_json_error(__('Sicherheitsprüfung fehlgeschlagen', 'abschussplan-hgmh'));
-            return;
-        }
-
-        // Berechtigungsprüfung
-        if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Keine Berechtigung für diese Aktion', 'abschussplan-hgmh'));
-            return;
-        }
-
-        try {
-            $options = array(
-                'wildarten' => $this->export_service->get_available_wildarten(),
-                'meldegruppen' => $this->export_service->get_available_meldegruppen(),
-                'statuses' => $this->export_service->get_available_statuses()
-            );
-
-            wp_send_json_success($options);
-
-        } catch (Exception $e) {
-            error_log('AHGMH Export Options Error: ' . $e->getMessage());
-            wp_send_json_error(__('Fehler beim Laden der Optionen', 'abschussplan-hgmh'));
         }
     }
 

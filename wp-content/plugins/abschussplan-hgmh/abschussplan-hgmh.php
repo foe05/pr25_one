@@ -69,7 +69,6 @@ if ( is_admin() ) {
     require_once AHGMH_PLUGIN_DIR . 'admin/services/class-wildart-service.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/services/class-jagdbezirk-service.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/services/class-export-service.php';
-    require_once AHGMH_PLUGIN_DIR . 'admin/services/class-limits-service.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/services/class-moderation-service.php';
 
     // Admin views.
@@ -80,7 +79,6 @@ if ( is_admin() ) {
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-wildart-controller.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-jagdbezirk-controller.php';
     require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-export-controller.php';
-    require_once AHGMH_PLUGIN_DIR . 'admin/controllers/class-limits-controller.php';
 
     // Legacy admin page (monolith -- provides menus and page rendering).
     require_once AHGMH_PLUGIN_DIR . 'admin/class-admin-page-modern.php';
@@ -228,7 +226,6 @@ class Abschussplan_HGMH {
         new AHGMH_Jagdbezirk_Controller();
         new AHGMH_Export_Controller();
         new AHGMH_Wildart_Controller();
-        new AHGMH_Limits_Controller();
     }
 
     /**

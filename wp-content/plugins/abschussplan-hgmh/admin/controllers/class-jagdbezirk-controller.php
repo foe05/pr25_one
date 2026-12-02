@@ -32,15 +32,11 @@ class AHGMH_Jagdbezirk_Controller {
      * Register AJAX handlers
      */
     private function register_ajax_handlers() {
-        add_action('wp_ajax_ahgmh_get_jagdbezirke', [$this, 'ajax_get_jagdbezirke']);
         add_action('wp_ajax_ahgmh_get_jagdbezirk', [$this, 'ajax_get_jagdbezirk']);
         add_action('wp_ajax_ahgmh_create_jagdbezirk', [$this, 'ajax_create_jagdbezirk']);
         add_action('wp_ajax_ahgmh_update_jagdbezirk', [$this, 'ajax_update_jagdbezirk']);
         add_action('wp_ajax_ahgmh_delete_jagdbezirk', [$this, 'ajax_delete_jagdbezirk']);
         add_action('wp_ajax_ahgmh_restore_jagdbezirk', [$this, 'ajax_restore_jagdbezirk']);
-        add_action('wp_ajax_ahgmh_assign_jagdbezirk_meldegruppen', [$this, 'ajax_assign_meldegruppen']);
-        add_action('wp_ajax_ahgmh_get_jagdbezirk_meldegruppen', [$this, 'ajax_get_meldegruppen']);
-        add_action('wp_ajax_ahgmh_get_jagdbezirk_statistics', [$this, 'ajax_get_statistics']);
     }
 
     /**
@@ -56,28 +52,6 @@ class AHGMH_Jagdbezirk_Controller {
         if (!current_user_can('manage_options')) {
             wp_send_json_error([
                 'message' => __('Unzureichende Berechtigungen.', 'abschussplan-hgmh')
-            ]);
-        }
-    }
-
-    /**
-     * AJAX: Get all Jagdbezirke
-     */
-    public function ajax_get_jagdbezirke() {
-        $this->verify_request();
-
-        try {
-            $include_inactive = isset($_POST['include_inactive']) && $_POST['include_inactive'] === 'true';
-            $jagdbezirke = $this->service->get_all(!$include_inactive);
-
-            wp_send_json_success([
-                'jagdbezirke' => $jagdbezirke,
-                'count' => count($jagdbezirke)
-            ]);
-
-        } catch (Exception $e) {
-            wp_send_json_error([
-                'message' => __('Fehler beim Laden der Jagdbezirke: ', 'abschussplan-hgmh') . esc_html($e->getMessage())
             ]);
         }
     }
@@ -243,79 +217,6 @@ class AHGMH_Jagdbezirk_Controller {
         } catch (Exception $e) {
             wp_send_json_error([
                 'message' => __('Fehler beim Wiederherstellen: ', 'abschussplan-hgmh') . esc_html($e->getMessage())
-            ]);
-        }
-    }
-
-    /**
-     * AJAX: Assign Meldegruppen to Jagdbezirk
-     */
-    public function ajax_assign_meldegruppen() {
-        $this->verify_request();
-
-        try {
-            $jagdbezirk_id = absint($_POST['jagdbezirk_id'] ?? 0);
-            $meldegruppe_ids = isset($_POST['meldegruppe_ids']) ? array_map('absint', (array) $_POST['meldegruppe_ids']) : [];
-
-            if ($jagdbezirk_id <= 0) {
-                wp_send_json_error([
-                    'message' => __('Ungueltige Jagdbezirk-ID.', 'abschussplan-hgmh')
-                ]);
-                return;
-            }
-
-            $result = $this->service->assign_meldegruppen($jagdbezirk_id, $meldegruppe_ids);
-
-            if ($result['success']) {
-                wp_send_json_success($result);
-            } else {
-                wp_send_json_error($result);
-            }
-
-        } catch (Exception $e) {
-            wp_send_json_error([
-                'message' => __('Fehler beim Zuweisen der Meldegruppen: ', 'abschussplan-hgmh') . esc_html($e->getMessage())
-            ]);
-        }
-    }
-
-    /**
-     * AJAX: Get all available Meldegruppen
-     */
-    public function ajax_get_meldegruppen() {
-        $this->verify_request();
-
-        try {
-            $meldegruppen = $this->service->get_all_meldegruppen();
-
-            wp_send_json_success([
-                'meldegruppen' => $meldegruppen,
-                'count' => count($meldegruppen)
-            ]);
-
-        } catch (Exception $e) {
-            wp_send_json_error([
-                'message' => __('Fehler beim Laden der Meldegruppen: ', 'abschussplan-hgmh') . esc_html($e->getMessage())
-            ]);
-        }
-    }
-
-    /**
-     * AJAX: Get Jagdbezirk statistics
-     */
-    public function ajax_get_statistics() {
-        $this->verify_request();
-
-        try {
-            $statistics = $this->service->get_statistics();
-
-            wp_send_json_success([
-                'statistics' => $statistics
-            ]);
-
-        } catch (Exception $e) {
-            wp_send_json_error([
-                'message' => __('Fehler beim Laden der Statistiken: ', 'abschussplan-hgmh') . esc_html($e->getMessage())
             ]);
         }
     }
