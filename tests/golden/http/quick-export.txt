@@ -3,5 +3,5 @@ falscher Nonce: 200 application/json; charset=UTF-8
 Nonce des Administrators in der Sitzung von besucher: 200
 {"success":false,"data":"Sicherheitspr\u00fcfung fehlgeschlagen"}
 Erfolg (admin, Rotwild, csv): 200 application/json; charset=UTF-8
-{"success":true,"data":{"download_url":"http:\/\/localhost:18425\/wp-content\/uploads\/2026\/12\/abschuss_export_<HEUTE>_<ZEIT>_<ZUFALL>.csv","filename":"abschuss_export_<HEUTE>_<ZEIT>_<ZUFALL>.csv","size":"<GROESSE>","records":22}}
+{"success":true,"data":{"download_url":"/wp-content/uploads/<JAHR>/<MONAT>/abschuss_export_<HEUTE>_<ZEIT>_<ZUFALL>.csv","filename":"abschuss_export_<HEUTE>_<ZEIT>_<ZUFALL>.csv","size":"<GROESSE>","records":22}}
 Download: 200 text/csv

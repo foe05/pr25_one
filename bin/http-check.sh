@@ -52,16 +52,25 @@ wpsql() {
 }
 
 # --- Normalisierung (Datum der Dev-Uhr, Zeit, Zufallsteil in Export-Dateinamen) -----------------------------------
-D1=$(date -u +%Y-%m-%d); D2=$(date -u +%d.%m.%Y); D3=$(date -u +%d.%m.%y); YM=$(date -u +%Y/%m)
-DB1=$(TZ=Europe/Berlin date +%Y-%m-%d); DB2=$(TZ=Europe/Berlin date +%d.%m.%Y); DB3=$(TZ=Europe/Berlin date +%d.%m.%y)
+# AHGMH_HTTP_FAKE_NOW="2027-01-15 10:00:00" setzt fuer die Normalisierung eine andere "heutige" Zeit (nur zum Testen der Regeln).
+NOW=${AHGMH_HTTP_FAKE_NOW:-now}
+D1=$(date -u -d "$NOW" +%Y-%m-%d); D2=$(date -u -d "$NOW" +%d\\.%m\\.%Y); D3=$(date -u -d "$NOW" +%d\\.%m\\.%y); YM=$(date -u -d "$NOW" +%Y/%m)
+DB1=$(TZ=Europe/Berlin date -d "$NOW" +%Y-%m-%d); DB2=$(TZ=Europe/Berlin date -d "$NOW" +%d\\.%m\\.%Y); DB3=$(TZ=Europe/Berlin date -d "$NOW" +%d\\.%m\\.%y)
+CUR_M=$(date -u -d "$NOW" +%-m); PM=$(date -u -d "$(date -u -d "$NOW" +%Y-%m-01) -1 month" +%Y-%m-%d); PREV_M=$(date -u -d "$PM" +%-m)
+CUR_Y=$(date -u -d "$NOW" +%Y); PREV_Y=$(date -u -d "$PM" +%Y)
 norm() {
+	# JSON-maskierte Schraegstriche (\/) zuerst zu / machen, damit die URL-Regeln auch in JSON greifen.
 	sed -E \
+		-e 's#\\/#/#g' \
 		-e "s/(^|[^0-9])($D1|$DB1|$D2|$DB2|$D3|$DB3)([^0-9]|\$)/\1<HEUTE>\3/g" \
 		-e "s/(^|[^0-9])($D1|$DB1|$D2|$DB2|$D3|$DB3)([^0-9]|\$)/\1<HEUTE>\3/g" \
 		-e 's/<HEUTE>_[0-9]{2}-[0-9]{2}-[0-9]{2}/<HEUTE>_<ZEIT>/g' \
 		-e 's/(<HEUTE>_<ZEIT>)_[A-Za-z0-9]{8}\./\1_<ZUFALL>./g' \
 		-e "s#/uploads/$YM/#/uploads/<JAHR>/<MONAT>/#g" \
-		-e "s#$BASE##g"
+		-e "s#$BASE##g" \
+		-e "s/MONTH\\(created_at\\) = '$CUR_M'/MONTH(created_at) = '<MONAT>'/g" \
+		-e "s/MONTH\\(created_at\\) = '$PREV_M'/MONTH(created_at) = '<VORMONAT>'/g" \
+		-e "s/YEAR\\(created_at\\) = '($CUR_Y|$PREV_Y)'/YEAR(created_at) = '<JAHR>'/g"
 }
 
 # --- Anmeldung ---------------------------------------------------------------------------------------------------------
@@ -216,10 +225,10 @@ awk '
 ' "$DLOG" | sed -E -e 's/[[:space:]]+/ /g' > "$T/debug.entries"
 grep -E 'abschussplan-hgmh|WordPress database error|hgmh_' "$T/debug.entries" \
 	| sed -E -e 's/ made by .*$//' -e 's#/var/www/html/wp-content/plugins/abschussplan-hgmh/#P/#g' -e 's/ on line [0-9]+//' -e 's/[[:space:]]+$//' \
-	| norm | sort | uniq -c | sed -E 's/^ *([0-9]+) /\1x /' > "$OUT/debug-log.txt"
+	| norm | LC_ALL=C sort | uniq -c | sed -E 's/^ *([0-9]+) /\1x /' > "$OUT/debug-log.txt"
 OTHER=$(grep -Evc 'abschussplan-hgmh|WordPress database error|hgmh_' "$T/debug.entries")
 echo "Hinweis: debug.log hatte $(wc -l < "$T/debug.entries") Eintraege, davon $OTHER ohne Plugin-Bezug (nicht verglichen)"
-[ "$OTHER" = 0 ] || grep -Ev 'abschussplan-hgmh|WordPress database error|hgmh_' "$T/debug.entries" | sed -E 's/^(.{0,200}).*/   \1/' | sort | uniq -c | head -n 10
+[ "$OTHER" = 0 ] || grep -Ev 'abschussplan-hgmh|WordPress database error|hgmh_' "$T/debug.entries" | sed -E 's/^(.{0,200}).*/   \1/' | LC_ALL=C sort | uniq -c | head -n 10
 
 # --- Vergleich ------------------------------------------------------------------------------------------------------------
 if [ -n "${AHGMH_HTTP_OUT:-}" ]; then mkdir -p "$AHGMH_HTTP_OUT" && cp -a "$OUT"/. "$AHGMH_HTTP_OUT"/ && echo "Ausgaben kopiert nach $AHGMH_HTTP_OUT"; fi
