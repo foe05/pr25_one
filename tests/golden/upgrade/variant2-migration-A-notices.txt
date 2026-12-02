@@ -1,0 +1,47 @@
+AHGMH Migration 002: Starting migration from v1 to v2 schema
+AHGMH Migration 002: Found 17 submissions to migrate
+AHGMH Migration 002: Starting Wildarten migration
+AHGMH Migration 002: Found 3 species to migrate
+AHGMH Migration 002: Created Wildart "Rotwild" (ID: 1)
+AHGMH Migration 002: Created Wildart "Damwild" (ID: 2)
+AHGMH Migration 002: Created Wildart "Rehwild Süd" (ID: 3)
+AHGMH Migration 002: Wildarten migration completed - Created: 3, Existing: 0
+AHGMH Migration 002: Starting Hierarchie migration
+AHGMH Migration 002: Found 7 Jagdbezirke to migrate
+AHGMH Migration 002: Created Meldegruppe "Gruppe A" for Wildart ID 1 (ID: 1)
+AHGMH Migration 002: Created Meldegruppe "Gruppe B" for Wildart ID 1 (ID: 2)
+AHGMH Migration 002: Created Meldegruppe "Nord" for Wildart ID 1 (ID: 3)
+AHGMH Migration 002: Created Meldegruppe "Süd" for Wildart ID 1 (ID: 4)
+AHGMH Migration 002: Created Meldegruppe "Nord (alt)" for Wildart ID 1 (ID: 5)
+AHGMH Migration 002: Created Meldegruppe "Ost" for Wildart ID 2 (ID: 6)
+AHGMH Migration 002: Hierarchie migration completed - Meldegruppen created: 6, Eigenjagdbezirke created: 7, Skipped: 0
+AHGMH Migration 002: Starting Submissions migration
+AHGMH Migration 002: Found 17 submissions to migrate
+AHGMH Migration 002: Skipping submission ID 6 - Could not resolve Eigenjagdbezirk "Nord" for Wildart ID 1
+AHGMH Migration 002: Skipping submission ID 7 - Could not resolve Eigenjagdbezirk "Süd" for Wildart ID 1
+AHGMH Migration 002: Skipping submission ID 8 - Could not resolve Eigenjagdbezirk "Nord (alt)" for Wildart ID 1
+AHGMH Migration 002: Skipping submission ID 9 - Could not resolve Eigenjagdbezirk "Nord" for Wildart ID 1
+AHGMH Migration 002: Skipping submission ID 11 - Could not resolve Eigenjagdbezirk "Ost" for Wildart ID 2
+AHGMH Migration 002: Created Meldegruppe "Nord" for submission 12
+AHGMH Migration 002: Created Eigenjagdbezirk "Eichenhain" for submission 12
+AHGMH Migration 002: Skipping submission ID 13 - Could not resolve Eigenjagdbezirk "West" for Wildart ID 2
+AHGMH Migration 002: Skipping submission ID 14 - Could not resolve Eigenjagdbezirk "Höhenzug" for Wildart ID 3
+AHGMH Migration 002: Skipping submission ID 15 - Could not resolve Eigenjagdbezirk "Talgrund" for Wildart ID 3
+AHGMH Migration 002: Created Meldegruppe "Gruppe B" for submission 16
+AHGMH Migration 002: Created Eigenjagdbezirk "Jagdbezirk 2" for submission 16
+AHGMH Migration 002: Skipping submission ID 17 - Wildart "Wildschwein" not found
+AHGMH Migration 002: Submissions migration completed - Migrated: 8, Skipped: 9
+AHGMH Migration 002 WARNING: Skipped 9 submissions due to missing references
+AHGMH Migration 002 WARNING: 9 of 17 submissions were skipped (missing references)
+AHGMH Migration 002 SUCCESS: Migrated 8 of 17 submissions (skipped: 9)
+AHGMH Migration 003: Found 9 jagdbezirke to migrate
+AHGMH Migration 004: Starting Obmann assignment synchronization
+AHGMH Migration 004: Migrated 0 legacy assignments from wp_options
+AHGMH Migration 004: Found 5 assignments to sync
+AHGMH Migration 004: Synced to DB - Meldegruppe ID 4 -> User 4
+AHGMH Migration 004: Synced to DB - Meldegruppe ID 6 -> User 3
+AHGMH Migration 004: Could not find meldegruppe in DB - Rehwild Süd/Talgrund
+AHGMH Migration 004: Could not find meldegruppe in DB - rehwildsd/Höhenzug
+AHGMH Migration 004: Synced to DB - Meldegruppe ID 3 -> User 2
+AHGMH Migration 004: Synced 3 assignments to database table
+AHGMH Migration 004: Completed successfully

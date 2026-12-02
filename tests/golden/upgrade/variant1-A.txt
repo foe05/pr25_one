@@ -1,0 +1,860 @@
+== Zustand (dump_state)
+== Tabellen
+-- hgmh_activity_log: 0 Zeilen
+-- hgmh_eigenjagdbezirke: 0 Zeilen
+-- hgmh_email_log: 0 Zeilen
+-- hgmh_jagdbezirk_meldegruppen: 0 Zeilen
+-- hgmh_meldegruppen: 0 Zeilen
+-- hgmh_meldegruppen_config: 0 Zeilen
+-- hgmh_meldegruppen_limits: 0 Zeilen
+-- hgmh_moderation_history: 0 Zeilen
+-- hgmh_submissions_v2: 0 Zeilen
+-- hgmh_wildarten: 0 Zeilen
+== Optionen (ahgmh_*, hgmh_*, abschuss_*)
+abschuss_category_allow_exceeding_rehwildsd = a:3:{s:7:"Rehkitz";b:0;s:9:"Schmalreh";b:1;s:16:"Bock & Jährling";b:0;}
+abschuss_category_limits = a:12:{s:14:"Wildkalb (AK0)";i:0;s:17:"Schmaltier (AK 1)";i:0;s:14:"Alttier (AK 2)";i:0;s:17:"Hirschkalb (AK 0)";i:0;s:20:"Schmalspießer (AK1)";i:0;s:20:"Junger Hirsch (AK 2)";i:0;s:25:"Mittelalter Hirsch (AK 3)";i:0;s:19:"Alter Hirsch (AK 4)";i:0;s:16:"Schaufler (AK 2)";i:0;s:7:"Rehkitz";i:6;s:9:"Schmalreh";i:4;s:16:"Bock & Jährling";i:5;}
+abschuss_category_limits_rehwildsd = a:3:{s:7:"Rehkitz";i:6;s:9:"Schmalreh";i:4;s:16:"Bock & Jährling";i:5;}
+ahgmh_categories_damwild = a:5:{i:0;s:14:"Wildkalb (AK0)";i:1;s:17:"Schmaltier (AK 1)";i:2;s:14:"Alttier (AK 2)";i:3;s:20:"Schmalspießer (AK1)";i:4;s:16:"Schaufler (AK 2)";}
+ahgmh_categories_rehwildsd = a:3:{i:0;s:7:"Rehkitz";i:1;s:9:"Schmalreh";i:2;s:16:"Bock & Jährling";}
+ahgmh_categories_rotwild = a:8:{i:0;s:14:"Wildkalb (AK0)";i:1;s:17:"Schmaltier (AK 1)";i:2;s:14:"Alttier (AK 2)";i:3;s:17:"Hirschkalb (AK 0)";i:4;s:20:"Schmalspießer (AK1)";i:5;s:20:"Junger Hirsch (AK 2)";i:6;s:25:"Mittelalter Hirsch (AK 3)";i:7;s:19:"Alter Hirsch (AK 4)";}
+ahgmh_db_version = 12
+ahgmh_limit_modes = a:2:{s:7:"Rotwild";s:21:"meldegruppen_specific";s:7:"Damwild";s:22:"hegegemeinschaft_total";}
+ahgmh_species = a:3:{i:0;s:7:"Rotwild";i:1;s:7:"Damwild";i:2;s:12:"Rehwild Süd";}
+ahgmh_wildart_limits = a:2:{s:7:"Rotwild";a:4:{s:4:"Nord";a:8:{s:14:"Wildkalb (AK0)";i:3;s:17:"Schmaltier (AK 1)";i:4;s:14:"Alttier (AK 2)";i:2;s:17:"Hirschkalb (AK 0)";i:3;s:20:"Schmalspießer (AK1)";i:2;s:20:"Junger Hirsch (AK 2)";i:1;s:25:"Mittelalter Hirsch (AK 3)";i:1;s:19:"Alter Hirsch (AK 4)";i:0;}s:4:"Süd";a:8:{s:14:"Wildkalb (AK0)";i:2;s:17:"Schmaltier (AK 1)";i:2;s:14:"Alttier (AK 2)";i:3;s:17:"Hirschkalb (AK 0)";i:2;s:20:"Schmalspießer (AK1)";i:1;s:20:"Junger Hirsch (AK 2)";i:1;s:25:"Mittelalter Hirsch (AK 3)";i:0;s:19:"Alter Hirsch (AK 4)";i:1;}s:10:"Nord (alt)";a:8:{s:14:"Wildkalb (AK0)";i:1;s:17:"Schmaltier (AK 1)";i:0;s:14:"Alttier (AK 2)";i:0;s:17:"Hirschkalb (AK 0)";i:0;s:20:"Schmalspießer (AK1)";i:1;s:20:"Junger Hirsch (AK 2)";i:0;s:25:"Mittelalter Hirsch (AK 3)";i:0;s:19:"Alter Hirsch (AK 4)";i:0;}s:5:"total";a:8:{s:14:"Wildkalb (AK0)";i:0;s:17:"Schmaltier (AK 1)";i:0;s:14:"Alttier (AK 2)";i:0;s:17:"Hirschkalb (AK 0)";i:0;s:20:"Schmalspießer (AK1)";i:0;s:20:"Junger Hirsch (AK 2)";i:0;s:25:"Mittelalter Hirsch (AK 3)";i:0;s:19:"Alter Hirsch (AK 4)";i:0;}}s:7:"Damwild";a:3:{s:3:"Ost";a:5:{s:14:"Wildkalb (AK0)";i:0;s:17:"Schmaltier (AK 1)";i:0;s:14:"Alttier (AK 2)";i:0;s:20:"Schmalspießer (AK1)";i:0;s:16:"Schaufler (AK 2)";i:0;}s:4:"West";a:5:{s:14:"Wildkalb (AK0)";i:0;s:17:"Schmaltier (AK 1)";i:0;s:14:"Alttier (AK 2)";i:0;s:20:"Schmalspießer (AK1)";i:0;s:16:"Schaufler (AK 2)";i:0;}s:5:"total";a:5:{s:14:"Wildkalb (AK0)";i:6;s:17:"Schmaltier (AK 1)";i:4;s:14:"Alttier (AK 2)";i:3;s:20:"Schmalspießer (AK1)";i:2;s:16:"Schaufler (AK 2)";i:1;}}}
+ahgmh_wildart_meldegruppen = a:3:{s:7:"Rotwild";a:3:{i:0;s:4:"Nord";i:1;s:4:"Süd";i:2;s:10:"Nord (alt)";}s:7:"Damwild";a:2:{i:0;s:3:"Ost";i:1;s:4:"West";}s:12:"Rehwild Süd";a:2:{i:0;s:9:"Höhenzug";i:1;s:8:"Talgrund";}}
+== User-Meta (ahgmh_*, hgmh_*)
+2 ahgmh_assigned_meldegruppe_rotwild = Nord
+3 ahgmh_assigned_meldegruppe_Damwild = Ost
+4 ahgmh_assigned_meldegruppe__rotwild = Süd
+5 ahgmh_assigned_meldegruppe_rehwildsd = Höhenzug
+6 ahgmh_assigned_meldegruppe_Rehwild Süd = Talgrund
+== Tabellen von 2.5.1 (ahgmh_*)
+-- ahgmh_jagdbezirke: 7 Zeilen
+{"id":"1","wildart":null,"jagdbezirk":"Jagdbezirk 1","meldegruppe":"Gruppe A","ungueltig":"0","active":"1","bemerkung":"Standard Jagdbezirk","created_at":"<HEUTE> <ZEIT>","updated_at":"<HEUTE> <ZEIT>"}
+{"id":"2","wildart":null,"jagdbezirk":"Jagdbezirk 2","meldegruppe":"Gruppe B","ungueltig":"0","active":"1","bemerkung":"Standard Jagdbezirk","created_at":"<HEUTE> <ZEIT>","updated_at":"<HEUTE> <ZEIT>"}
+{"id":"3","wildart":null,"jagdbezirk":"Jagdbezirk 3","meldegruppe":"Gruppe A","ungueltig":"1","active":"1","bemerkung":"Inaktiver Jagdbezirk","created_at":"<HEUTE> <ZEIT>","updated_at":"<HEUTE> <ZEIT>"}
+{"id":"4","wildart":null,"jagdbezirk":"Eichenhain","meldegruppe":"Nord","ungueltig":"0","active":"1","bemerkung":"Revier am Nordhang","created_at":"<HEUTE> <ZEIT>","updated_at":"<HEUTE> <ZEIT>"}
+{"id":"5","wildart":null,"jagdbezirk":"Bärental","meldegruppe":"Süd","ungueltig":"0","active":"1","bemerkung":"Wald & Feld, Grenze zur Gemeinde Süd","created_at":"<HEUTE> <ZEIT>","updated_at":"<HEUTE> <ZEIT>"}
+{"id":"6","wildart":null,"jagdbezirk":"Alte Mühle","meldegruppe":"Nord (alt)","ungueltig":"1","active":"1","bemerkung":"Stillgelegt zum 01.10.2026","created_at":"<HEUTE> <ZEIT>","updated_at":"<HEUTE> <ZEIT>"}
+{"id":"7","wildart":"Damwild","jagdbezirk":"Hirschgrund","meldegruppe":"Ost","ungueltig":"0","active":"1","bemerkung":"","created_at":"<HEUTE> <ZEIT>","updated_at":"<HEUTE> <ZEIT>"}
+-- ahgmh_meldegruppen_config: 0 Zeilen
+-- ahgmh_meldegruppen_limits: 0 Zeilen
+-- ahgmh_submissions: 17 Zeilen
+{"id":"1","user_id":"2","game_species":"Rotwild","field1":"2026-05-02","field2":"Schmaltier (AK 1)","field3":"1000101","field4":"","field5":"Eichenhain","created_at":"2026-05-02 18:12:00"}
+{"id":"2","user_id":"2","game_species":"Rotwild","field1":"2026-05-09","field2":"Wildkalb (AK0)","field3":"","field4":"Nachsuche mit Hund","field5":"Eichenhain","created_at":"2026-05-09 20:03:00"}
+{"id":"3","user_id":"1","game_species":"Rotwild","field1":"2026-05-16","field2":"Hirschkalb (AK 0)","field3":"1000103","field4":"","field5":"Bärental","created_at":"2026-05-17 09:30:00"}
+{"id":"4","user_id":"4","game_species":"Rotwild","field1":"2026-06-06","field2":"Schmalspießer (AK1)","field3":"1000104","field4":"","field5":"Alte Mühle","created_at":"2026-06-06 21:10:00"}
+{"id":"5","user_id":"1","game_species":"Rotwild","field1":"2026-06-13","field2":"Junger Hirsch (AK 2)","field3":"","field4":"","field5":"Jagdbezirk 1","created_at":"2026-06-13 22:01:00"}
+{"id":"6","user_id":"2","game_species":"Rotwild","field1":"2026-08-15","field2":"Alttier (AK 2)","field3":"1000106","field4":"Stück im Bärengrund geborgen, Gewicht 38 kg","field5":"Nord","created_at":"2026-08-15 19:15:00"}
+{"id":"7","user_id":"4","game_species":"Rotwild","field1":"2026-09-05","field2":"Schmaltier (AK 1)","field3":"","field4":"","field5":"Süd","created_at":"2026-09-05 18:00:00"}
+{"id":"8","user_id":"1","game_species":"Rotwild","field1":"2026-11-30","field2":"Alter Hirsch (AK 4)","field3":"1000108","field4":"","field5":"Nord (alt)","created_at":"2026-11-30 20:00:00"}
+{"id":"9","user_id":"2","game_species":"Rotwild","field1":"<HEUTE>","field2":"Wildkalb (AK0)","field3":"","field4":"","field5":"Nord","created_at":"<HEUTE> <ZEIT>"}
+{"id":"10","user_id":"3","game_species":"Damwild","field1":"2026-05-30","field2":"Schmaltier (AK 1)","field3":"2000110","field4":"","field5":"Hirschgrund","created_at":"2026-05-30 18:30:00"}
+{"id":"11","user_id":"3","game_species":"Damwild","field1":"2026-06-27","field2":"Schaufler (AK 2)","field3":"","field4":"","field5":"Ost","created_at":"2026-06-27 19:40:00"}
+{"id":"12","user_id":"1","game_species":"Damwild","field1":"2026-07-25","field2":"Hirschkalb (AK 0)","field3":"","field4":"","field5":"Eichenhain","created_at":"2026-07-25 20:10:00"}
+{"id":"13","user_id":"1","game_species":"Damwild","field1":"2026-10-17","field2":"Alttier (AK 2)","field3":"","field4":"","field5":"West","created_at":"2026-10-17 19:35:00"}
+{"id":"14","user_id":"5","game_species":"Rehwild Süd","field1":"2026-06-01","field2":"Rehkitz","field3":"3000114","field4":"","field5":"Höhenzug","created_at":"2026-06-01 06:50:00"}
+{"id":"15","user_id":"5","game_species":"Rehwild Süd","field1":"2026-07-08","field2":"Bock & Jährling","field3":"","field4":"Jährling, Gehörn 6 cm","field5":"Talgrund","created_at":"2026-07-08 21:20:00"}
+{"id":"16","user_id":"1","game_species":"Rehwild Süd","field1":"2026-09-12","field2":"Schmalreh","field3":"","field4":"","field5":"Jagdbezirk 2","created_at":"2026-09-12 19:00:00"}
+{"id":"17","user_id":"1","game_species":"Wildschwein","field1":"2026-10-24","field2":"Frischling","field3":"","field4":"","field5":"Eichenhain","created_at":"2026-10-24 17:55:00"}
+== Schema
+CREATE TABLE `wp_hgmh_activity_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `user_id` bigint DEFAULT NULL,
+  `user_email` varchar(255) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `ip_address_hash` varchar(64) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `action` varchar(100) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `entity_type` varchar(50) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `entity_id` bigint DEFAULT NULL,
+  `details` text COLLATE utf8mb4_unicode_520_ci,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `user_id` (`user_id`),
+  KEY `action` (`action`),
+  KEY `created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+CREATE TABLE `wp_hgmh_eigenjagdbezirke` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `meldegruppe_id` bigint NOT NULL,
+  `name` varchar(255) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_520_ci,
+  `is_active` tinyint(1) DEFAULT '1',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `meldegruppe_name` (`meldegruppe_id`,`name`),
+  KEY `meldegruppe_id` (`meldegruppe_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+CREATE TABLE `wp_hgmh_email_log` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `submission_id` bigint DEFAULT NULL,
+  `email_type` varchar(50) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `recipient_email` varchar(255) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `subject` varchar(255) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `body` text COLLATE utf8mb4_unicode_520_ci,
+  `status` varchar(20) COLLATE utf8mb4_unicode_520_ci DEFAULT 'sent',
+  `error_message` text COLLATE utf8mb4_unicode_520_ci,
+  `sent_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `submission_id` (`submission_id`),
+  KEY `email_type` (`email_type`),
+  KEY `recipient_email` (`recipient_email`),
+  KEY `sent_at` (`sent_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+CREATE TABLE `wp_hgmh_jagdbezirk_meldegruppen` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `jagdbezirk_id` bigint NOT NULL,
+  `meldegruppe_id` bigint NOT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `jagdbezirk_meldegruppe` (`jagdbezirk_id`,`meldegruppe_id`),
+  KEY `jagdbezirk_id` (`jagdbezirk_id`),
+  KEY `meldegruppe_id` (`meldegruppe_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+CREATE TABLE `wp_hgmh_meldegruppen` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `wildart_id` bigint NOT NULL,
+  `name` varchar(100) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `obmann_user_id` bigint DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT '1',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `wildart_name` (`wildart_id`,`name`),
+  KEY `wildart_id` (`wildart_id`),
+  KEY `obmann_user_id` (`obmann_user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+CREATE TABLE `wp_hgmh_meldegruppen_config` (
+  `id` mediumint NOT NULL AUTO_INCREMENT,
+  `wildart` varchar(50) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `meldegruppe` varchar(100) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `jagdbezirke` text COLLATE utf8mb4_unicode_520_ci,
+  `kategorie` varchar(100) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `limit_value` int DEFAULT NULL,
+  `limit_mode` enum('meldegruppen_specific','hegegemeinschaft_total') COLLATE utf8mb4_unicode_520_ci DEFAULT 'meldegruppen_specific',
+  `is_wildart_specific` tinyint(1) NOT NULL DEFAULT '0',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `wildart_idx` (`wildart`),
+  KEY `meldegruppe_idx` (`meldegruppe`),
+  KEY `wildart_meldegruppe_kategorie_idx` (`wildart`,`meldegruppe`,`kategorie`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+CREATE TABLE `wp_hgmh_meldegruppen_limits` (
+  `id` mediumint NOT NULL AUTO_INCREMENT,
+  `species` varchar(50) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `meldegruppe` varchar(100) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `category` varchar(100) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `max_count` int NOT NULL DEFAULT '0',
+  `allow_exceeding` tinyint(1) NOT NULL DEFAULT '0',
+  `has_custom_limits` tinyint(1) NOT NULL DEFAULT '0',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `unique_species_meldegruppe_category` (`species`,`meldegruppe`,`category`),
+  KEY `species_idx` (`species`),
+  KEY `meldegruppe_idx` (`meldegruppe`),
+  KEY `category_idx` (`category`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+CREATE TABLE `wp_hgmh_moderation_history` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `submission_id` bigint NOT NULL,
+  `action` varchar(50) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `performed_by_user_id` bigint DEFAULT NULL,
+  `performed_by_email` varchar(255) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `old_status` varchar(50) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `new_status` varchar(50) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `comment` text COLLATE utf8mb4_unicode_520_ci,
+  `performed_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `submission_id` (`submission_id`),
+  KEY `performed_by_user_id` (`performed_by_user_id`),
+  KEY `action` (`action`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+CREATE TABLE `wp_hgmh_submissions_v2` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `wildart_id` bigint NOT NULL,
+  `eigenjagdbezirk_id` bigint NOT NULL,
+  `category` varchar(100) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `harvest_date` datetime NOT NULL,
+  `wus_number` varchar(50) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `notes` text COLLATE utf8mb4_unicode_520_ci,
+  `internal_note` text COLLATE utf8mb4_unicode_520_ci,
+  `submitted_by_user_id` bigint DEFAULT NULL,
+  `submitted_by_email` varchar(255) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `submitted_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `status` varchar(50) COLLATE utf8mb4_unicode_520_ci DEFAULT 'pending_email',
+  `verification_token` varchar(64) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `verified_at` datetime DEFAULT NULL,
+  `approved_by_user_id` bigint DEFAULT NULL,
+  `approved_at` datetime DEFAULT NULL,
+  `approval_comment` text COLLATE utf8mb4_unicode_520_ci,
+  `time_to_email_verify` int DEFAULT NULL,
+  `time_to_approval` int DEFAULT NULL,
+  `total_processing_time` int DEFAULT NULL,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `wildart_id` (`wildart_id`),
+  KEY `eigenjagdbezirk_id` (`eigenjagdbezirk_id`),
+  KEY `status` (`status`),
+  KEY `harvest_date` (`harvest_date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+CREATE TABLE `wp_hgmh_wildarten` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `display_order` int DEFAULT '0',
+  `is_active` tinyint(1) DEFAULT '1',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `name` (`name`),
+  KEY `is_active` (`is_active`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+CREATE TABLE `wp_ahgmh_jagdbezirke` (
+  `id` mediumint NOT NULL AUTO_INCREMENT,
+  `wildart` varchar(255) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `jagdbezirk` varchar(255) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `meldegruppe` varchar(255) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `ungueltig` tinyint(1) NOT NULL DEFAULT '0',
+  `active` tinyint(1) NOT NULL DEFAULT '1',
+  `bemerkung` text COLLATE utf8mb4_unicode_520_ci,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `wildart_active` (`wildart`,`active`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+CREATE TABLE `wp_ahgmh_meldegruppen_config` (
+  `id` mediumint NOT NULL AUTO_INCREMENT,
+  `wildart` varchar(50) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `meldegruppe` varchar(100) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `jagdbezirke` text COLLATE utf8mb4_unicode_520_ci,
+  `kategorie` varchar(100) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `limit_value` int DEFAULT NULL,
+  `limit_mode` enum('meldegruppen_specific','hegegemeinschaft_total') COLLATE utf8mb4_unicode_520_ci DEFAULT 'meldegruppen_specific',
+  `is_wildart_specific` tinyint(1) NOT NULL DEFAULT '0',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `wildart_idx` (`wildart`),
+  KEY `meldegruppe_idx` (`meldegruppe`),
+  KEY `wildart_meldegruppe_kategorie_idx` (`wildart`,`meldegruppe`,`kategorie`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+CREATE TABLE `wp_ahgmh_meldegruppen_limits` (
+  `id` mediumint NOT NULL AUTO_INCREMENT,
+  `species` varchar(50) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `meldegruppe` varchar(100) COLLATE utf8mb4_unicode_520_ci DEFAULT NULL,
+  `category` varchar(100) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `max_count` int NOT NULL DEFAULT '0',
+  `allow_exceeding` tinyint(1) NOT NULL DEFAULT '0',
+  `has_custom_limits` tinyint(1) NOT NULL DEFAULT '0',
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `unique_species_meldegruppe_category` (`species`,`meldegruppe`,`category`),
+  KEY `species_idx` (`species`),
+  KEY `meldegruppe_idx` (`meldegruppe`),
+  KEY `category_idx` (`category`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+CREATE TABLE `wp_ahgmh_submissions` (
+  `id` mediumint NOT NULL AUTO_INCREMENT,
+  `user_id` bigint NOT NULL DEFAULT '0',
+  `game_species` varchar(100) COLLATE utf8mb4_unicode_520_ci NOT NULL DEFAULT 'Rotwild',
+  `field1` text COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `field2` text COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `field3` text COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `field4` text COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `field5` text COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+
+== [abschuss_summary species="Rotwild"] als anonym
+
+<div class="abschuss-summary-container">
+    
+    <div class="card">
+        <div class="card-header">
+            <h3 class="mb-0">Aktuelle Abschusszahlen</h3>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Kategorie</th>
+                            <th scope="col">Abschuss (Ist)</th>
+                            <th scope="col">Abschuss (Plan)</th>
+                            <th scope="col">Frei</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                                                <tr>
+                                <td>Wildkalb (AK0)</td>
+                                <td><strong>0</strong></td>
+                                <td>6</td>
+                                <td>
+                                                                            6                                                                    </td>
+                                <td>
+                                    <span class="badge ahgmh-status-badge bg-success text-white">
+                                        0.0%                                    </span>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <td>Schmaltier (AK 1)</td>
+                                <td><strong>0</strong></td>
+                                <td>6</td>
+                                <td>
+                                                                            6                                                                    </td>
+                                <td>
+                                    <span class="badge ahgmh-status-badge bg-success text-white">
+                                        0.0%                                    </span>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <td>Alttier (AK 2)</td>
+                                <td><strong>0</strong></td>
+                                <td>5</td>
+                                <td>
+                                                                            5                                                                    </td>
+                                <td>
+                                    <span class="badge ahgmh-status-badge bg-success text-white">
+                                        0.0%                                    </span>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <td>Hirschkalb (AK 0)</td>
+                                <td><strong>0</strong></td>
+                                <td>5</td>
+                                <td>
+                                                                            5                                                                    </td>
+                                <td>
+                                    <span class="badge ahgmh-status-badge bg-success text-white">
+                                        0.0%                                    </span>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <td>Schmalspießer (AK1)</td>
+                                <td><strong>0</strong></td>
+                                <td>4</td>
+                                <td>
+                                                                            4                                                                    </td>
+                                <td>
+                                    <span class="badge ahgmh-status-badge bg-success text-white">
+                                        0.0%                                    </span>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <td>Junger Hirsch (AK 2)</td>
+                                <td><strong>0</strong></td>
+                                <td>2</td>
+                                <td>
+                                                                            2                                                                    </td>
+                                <td>
+                                    <span class="badge ahgmh-status-badge bg-success text-white">
+                                        0.0%                                    </span>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <td>Mittelalter Hirsch (AK 3)</td>
+                                <td><strong>0</strong></td>
+                                <td>1</td>
+                                <td>
+                                                                            1                                                                    </td>
+                                <td>
+                                    <span class="badge ahgmh-status-badge bg-success text-white">
+                                        0.0%                                    </span>
+                                </td>
+                            </tr>
+                                                                                <tr>
+                                <td>Alter Hirsch (AK 4)</td>
+                                <td><strong>0</strong></td>
+                                <td>1</td>
+                                <td>
+                                                                            1                                                                    </td>
+                                <td>
+                                    <span class="badge ahgmh-status-badge bg-success text-white">
+                                        0.0%                                    </span>
+                                </td>
+                            </tr>
+                                            </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+== [abschuss_table] als admin
+
+<div class="abschuss-table-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Abschussmeldungen</h2>
+            </div>
+
+    <!-- Live region for moderation action feedback -->
+    <div aria-live="polite" class="visually-hidden" id="moderation-status-announcer"></div>
+
+            <div class="abschuss-empty" role="status">
+            <p>Keine Abschussmeldungen vorhanden.</p>
+        </div>
+    </div>
+
+<!-- Reject Submission Modal -->
+<div class="modal fade" id="rejectSubmissionModal" tabindex="-1" aria-labelledby="rejectSubmissionModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="rejectSubmissionModalLabel">Abschussmeldung ablehnen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+            </div>
+            <div class="modal-body">
+                <div id="reject-form-response" class="alert" role="alert" aria-live="polite" style="display: none;"></div>
+
+                <form id="reject-submission-form" data-submission-id="" novalidate>
+                    <input type="hidden" id="ahgmh_reject_nonce" name="ahgmh_reject_nonce" value="eb58b91b79" /><input type="hidden" name="_wp_http_referer" value="" />
+                    <div class="mb-3">
+                        <label for="reject-comment" class="form-label">Ablehnungsgrund (Pflichtfeld) <span class="text-danger" aria-hidden="true">*</span></label>
+                        <textarea class="form-control" id="reject-comment" name="comment" rows="4" required aria-required="true" placeholder="Bitte geben Sie einen Grund für die Ablehnung an..."></textarea>
+                        <div class="form-error" role="alert"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                <button type="button" class="btn btn-danger" id="confirm-reject-btn">Ablehnen bestätigen</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    'use strict';
+    document.querySelectorAll('.export-btn[data-species]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var species = this.getAttribute('data-species');
+            var exportUrl = 'http://example.org/wp-admin/admin-ajax.php?action=export_abschuss_csv';
+            if (species) {
+                exportUrl += '&species=' + encodeURIComponent(species);
+            }
+            window.location.href = exportUrl;
+        });
+    });
+})();
+</script>
+
+== Zaehlungen
+get_category_counts() => []
+get_category_counts('Rotwild') => []
+get_category_counts('Rotwild','Nord') => []
+get_category_counts('Rotwild','Süd') => []
+get_category_counts('Rotwild','Nord (alt)') => []
+get_category_counts('Rotwild','Ost') => []
+get_category_counts('Rotwild','Unbekannt') => []
+get_category_counts('Rotwild','','Eichenhain') => []
+get_category_counts('Rotwild','','Bärental') => []
+get_category_counts('Rotwild','','Alte Mühle') => []
+get_category_counts('Rotwild','','Hirschgrund') => []
+get_category_counts('Rotwild','','Jagdbezirk 1') => []
+get_category_counts('Rotwild','','Jagdbezirk 2') => []
+get_category_counts('Damwild') => []
+get_category_counts('Damwild','Ost') => []
+get_category_counts('Damwild','West') => []
+get_category_counts('Damwild','Nord') => []
+get_category_counts('Damwild','Unbekannt') => []
+get_category_counts('Damwild','','Eichenhain') => []
+get_category_counts('Damwild','','Bärental') => []
+get_category_counts('Damwild','','Alte Mühle') => []
+get_category_counts('Damwild','','Hirschgrund') => []
+get_category_counts('Damwild','','Jagdbezirk 1') => []
+get_category_counts('Damwild','','Jagdbezirk 2') => []
+get_category_counts('Rehwild Süd') => []
+get_category_counts('Rehwild Süd','Höhenzug') => []
+get_category_counts('Rehwild Süd','Talgrund') => []
+get_category_counts('Rehwild Süd','Nord') => []
+get_category_counts('Rehwild Süd','Unbekannt') => []
+get_category_counts('Rehwild Süd','','Eichenhain') => []
+get_category_counts('Rehwild Süd','','Bärental') => []
+get_category_counts('Rehwild Süd','','Alte Mühle') => []
+get_category_counts('Rehwild Süd','','Hirschgrund') => []
+get_category_counts('Rehwild Süd','','Jagdbezirk 1') => []
+get_category_counts('Rehwild Süd','','Jagdbezirk 2') => []
+get_category_counts('','','Eichenhain') => []
+get_category_counts('','','Bärental') => []
+get_category_counts('','','Alte Mühle') => []
+get_category_counts('','','Hirschgrund') => []
+get_category_counts('','','Jagdbezirk 1') => []
+get_category_counts('','','Jagdbezirk 2') => []
+get_category_counts('Wildschwein') => []
+count_submissions_by_species_category('Rotwild','Wildkalb (AK0)') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Wildkalb (AK0)','Nord') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Wildkalb (AK0)','Süd') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Wildkalb (AK0)','Nord (alt)') => 0
+count_submissions_by_species_category('Rotwild','Schmaltier (AK 1)') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Schmaltier (AK 1)','Nord') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Schmaltier (AK 1)','Süd') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Schmaltier (AK 1)','Nord (alt)') => 0
+count_submissions_by_species_category('Rotwild','Alttier (AK 2)') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Alttier (AK 2)','Nord') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Alttier (AK 2)','Süd') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Alttier (AK 2)','Nord (alt)') => 0
+count_submissions_by_species_category('Rotwild','Hirschkalb (AK 0)') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Hirschkalb (AK 0)','Nord') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Hirschkalb (AK 0)','Süd') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Hirschkalb (AK 0)','Nord (alt)') => 0
+count_submissions_by_species_category('Rotwild','Schmalspießer (AK1)') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Schmalspießer (AK1)','Nord') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Schmalspießer (AK1)','Süd') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Schmalspießer (AK1)','Nord (alt)') => 0
+count_submissions_by_species_category('Rotwild','Junger Hirsch (AK 2)') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Junger Hirsch (AK 2)','Nord') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Junger Hirsch (AK 2)','Süd') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Junger Hirsch (AK 2)','Nord (alt)') => 0
+count_submissions_by_species_category('Rotwild','Mittelalter Hirsch (AK 3)') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Mittelalter Hirsch (AK 3)','Nord') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Mittelalter Hirsch (AK 3)','Süd') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Mittelalter Hirsch (AK 3)','Nord (alt)') => 0
+count_submissions_by_species_category('Rotwild','Alter Hirsch (AK 4)') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Alter Hirsch (AK 4)','Nord') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Alter Hirsch (AK 4)','Süd') => 0
+count_submissions_by_species_category_meldegruppe('Rotwild','Alter Hirsch (AK 4)','Nord (alt)') => 0
+count_submissions_by_species_category('Damwild','Wildkalb (AK0)') => 0
+count_submissions_by_species_category_meldegruppe('Damwild','Wildkalb (AK0)','Ost') => 0
+count_submissions_by_species_category_meldegruppe('Damwild','Wildkalb (AK0)','West') => 0
+count_submissions_by_species_category('Damwild','Schmaltier (AK 1)') => 0
+count_submissions_by_species_category_meldegruppe('Damwild','Schmaltier (AK 1)','Ost') => 0
+count_submissions_by_species_category_meldegruppe('Damwild','Schmaltier (AK 1)','West') => 0
+count_submissions_by_species_category('Damwild','Alttier (AK 2)') => 0
+count_submissions_by_species_category_meldegruppe('Damwild','Alttier (AK 2)','Ost') => 0
+count_submissions_by_species_category_meldegruppe('Damwild','Alttier (AK 2)','West') => 0
+count_submissions_by_species_category('Damwild','Schmalspießer (AK1)') => 0
+count_submissions_by_species_category_meldegruppe('Damwild','Schmalspießer (AK1)','Ost') => 0
+count_submissions_by_species_category_meldegruppe('Damwild','Schmalspießer (AK1)','West') => 0
+count_submissions_by_species_category('Damwild','Schaufler (AK 2)') => 0
+count_submissions_by_species_category_meldegruppe('Damwild','Schaufler (AK 2)','Ost') => 0
+count_submissions_by_species_category_meldegruppe('Damwild','Schaufler (AK 2)','West') => 0
+count_submissions_by_species_category('Damwild','Hirschkalb (AK 0)') => 0
+count_submissions_by_species_category_meldegruppe('Damwild','Hirschkalb (AK 0)','Ost') => 0
+count_submissions_by_species_category_meldegruppe('Damwild','Hirschkalb (AK 0)','West') => 0
+count_submissions_by_species_category('Rehwild Süd','Rehkitz') => 0
+count_submissions_by_species_category_meldegruppe('Rehwild Süd','Rehkitz','Höhenzug') => 0
+count_submissions_by_species_category_meldegruppe('Rehwild Süd','Rehkitz','Talgrund') => 0
+count_submissions_by_species_category('Rehwild Süd','Schmalreh') => 0
+count_submissions_by_species_category_meldegruppe('Rehwild Süd','Schmalreh','Höhenzug') => 0
+count_submissions_by_species_category_meldegruppe('Rehwild Süd','Schmalreh','Talgrund') => 0
+count_submissions_by_species_category('Rehwild Süd','Bock & Jährling') => 0
+count_submissions_by_species_category_meldegruppe('Rehwild Süd','Bock & Jährling','Höhenzug') => 0
+count_submissions_by_species_category_meldegruppe('Rehwild Süd','Bock & Jährling','Talgrund') => 0
+count_submissions() => 0
+count_submissions(true) => 0
+count_submissions_this_month() => 0
+count_submissions_last_month() => 0
+count_submissions_this_month_by_status() => {"approved":0,"pending":0,"rejected":0,"total":0}
+get_status_counts_by_species() => []
+check_wildart_has_submissions('Rotwild') => false
+check_wildart_has_submissions('Damwild') => false
+check_wildart_has_submissions('Rehwild Süd') => false
+== Limits
+get_wildart_limit_mode('Rotwild') => "meldegruppen_specific"
+get_meldegruppen_limits('Rotwild') => []
+get_meldegruppen_allow_exceeding('Rotwild') => []
+get_meldegruppen_limits('Rotwild','Nord') => []
+meldegruppe_has_custom_limits('Rotwild','Nord') => false
+get_meldegruppen_limits('Rotwild','Süd') => []
+meldegruppe_has_custom_limits('Rotwild','Süd') => false
+get_meldegruppen_limits('Rotwild','Nord (alt)') => []
+meldegruppe_has_custom_limits('Rotwild','Nord (alt)') => false
+get_hegegemeinschaft_limit('Rotwild','Wildkalb (AK0)') => 0
+get_applicable_limit('Rotwild','','Wildkalb (AK0)') => 0
+get_applicable_limits('Rotwild','','Wildkalb (AK0)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord','Wildkalb (AK0)') => 0
+get_applicable_limits('Rotwild','Nord','Wildkalb (AK0)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Süd','Wildkalb (AK0)') => 0
+get_applicable_limits('Rotwild','Süd','Wildkalb (AK0)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord (alt)','Wildkalb (AK0)') => 0
+get_applicable_limits('Rotwild','Nord (alt)','Wildkalb (AK0)') => {"allow_exceeding":false,"limit":0}
+get_hegegemeinschaft_limit('Rotwild','Schmaltier (AK 1)') => 0
+get_applicable_limit('Rotwild','','Schmaltier (AK 1)') => 0
+get_applicable_limits('Rotwild','','Schmaltier (AK 1)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord','Schmaltier (AK 1)') => 0
+get_applicable_limits('Rotwild','Nord','Schmaltier (AK 1)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Süd','Schmaltier (AK 1)') => 0
+get_applicable_limits('Rotwild','Süd','Schmaltier (AK 1)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord (alt)','Schmaltier (AK 1)') => 0
+get_applicable_limits('Rotwild','Nord (alt)','Schmaltier (AK 1)') => {"allow_exceeding":false,"limit":0}
+get_hegegemeinschaft_limit('Rotwild','Alttier (AK 2)') => 0
+get_applicable_limit('Rotwild','','Alttier (AK 2)') => 0
+get_applicable_limits('Rotwild','','Alttier (AK 2)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord','Alttier (AK 2)') => 0
+get_applicable_limits('Rotwild','Nord','Alttier (AK 2)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Süd','Alttier (AK 2)') => 0
+get_applicable_limits('Rotwild','Süd','Alttier (AK 2)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord (alt)','Alttier (AK 2)') => 0
+get_applicable_limits('Rotwild','Nord (alt)','Alttier (AK 2)') => {"allow_exceeding":false,"limit":0}
+get_hegegemeinschaft_limit('Rotwild','Hirschkalb (AK 0)') => 0
+get_applicable_limit('Rotwild','','Hirschkalb (AK 0)') => 0
+get_applicable_limits('Rotwild','','Hirschkalb (AK 0)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord','Hirschkalb (AK 0)') => 0
+get_applicable_limits('Rotwild','Nord','Hirschkalb (AK 0)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Süd','Hirschkalb (AK 0)') => 0
+get_applicable_limits('Rotwild','Süd','Hirschkalb (AK 0)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord (alt)','Hirschkalb (AK 0)') => 0
+get_applicable_limits('Rotwild','Nord (alt)','Hirschkalb (AK 0)') => {"allow_exceeding":false,"limit":0}
+get_hegegemeinschaft_limit('Rotwild','Schmalspießer (AK1)') => 0
+get_applicable_limit('Rotwild','','Schmalspießer (AK1)') => 0
+get_applicable_limits('Rotwild','','Schmalspießer (AK1)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord','Schmalspießer (AK1)') => 0
+get_applicable_limits('Rotwild','Nord','Schmalspießer (AK1)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Süd','Schmalspießer (AK1)') => 0
+get_applicable_limits('Rotwild','Süd','Schmalspießer (AK1)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord (alt)','Schmalspießer (AK1)') => 0
+get_applicable_limits('Rotwild','Nord (alt)','Schmalspießer (AK1)') => {"allow_exceeding":false,"limit":0}
+get_hegegemeinschaft_limit('Rotwild','Junger Hirsch (AK 2)') => 0
+get_applicable_limit('Rotwild','','Junger Hirsch (AK 2)') => 0
+get_applicable_limits('Rotwild','','Junger Hirsch (AK 2)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord','Junger Hirsch (AK 2)') => 0
+get_applicable_limits('Rotwild','Nord','Junger Hirsch (AK 2)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Süd','Junger Hirsch (AK 2)') => 0
+get_applicable_limits('Rotwild','Süd','Junger Hirsch (AK 2)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord (alt)','Junger Hirsch (AK 2)') => 0
+get_applicable_limits('Rotwild','Nord (alt)','Junger Hirsch (AK 2)') => {"allow_exceeding":false,"limit":0}
+get_hegegemeinschaft_limit('Rotwild','Mittelalter Hirsch (AK 3)') => 0
+get_applicable_limit('Rotwild','','Mittelalter Hirsch (AK 3)') => 0
+get_applicable_limits('Rotwild','','Mittelalter Hirsch (AK 3)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord','Mittelalter Hirsch (AK 3)') => 0
+get_applicable_limits('Rotwild','Nord','Mittelalter Hirsch (AK 3)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Süd','Mittelalter Hirsch (AK 3)') => 0
+get_applicable_limits('Rotwild','Süd','Mittelalter Hirsch (AK 3)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord (alt)','Mittelalter Hirsch (AK 3)') => 0
+get_applicable_limits('Rotwild','Nord (alt)','Mittelalter Hirsch (AK 3)') => {"allow_exceeding":false,"limit":0}
+get_hegegemeinschaft_limit('Rotwild','Alter Hirsch (AK 4)') => 0
+get_applicable_limit('Rotwild','','Alter Hirsch (AK 4)') => 0
+get_applicable_limits('Rotwild','','Alter Hirsch (AK 4)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord','Alter Hirsch (AK 4)') => 0
+get_applicable_limits('Rotwild','Nord','Alter Hirsch (AK 4)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Süd','Alter Hirsch (AK 4)') => 0
+get_applicable_limits('Rotwild','Süd','Alter Hirsch (AK 4)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rotwild','Nord (alt)','Alter Hirsch (AK 4)') => 0
+get_applicable_limits('Rotwild','Nord (alt)','Alter Hirsch (AK 4)') => {"allow_exceeding":false,"limit":0}
+get_wildart_limit_mode('Damwild') => "meldegruppen_specific"
+get_meldegruppen_limits('Damwild') => []
+get_meldegruppen_allow_exceeding('Damwild') => []
+get_meldegruppen_limits('Damwild','Ost') => []
+meldegruppe_has_custom_limits('Damwild','Ost') => false
+get_meldegruppen_limits('Damwild','West') => []
+meldegruppe_has_custom_limits('Damwild','West') => false
+get_hegegemeinschaft_limit('Damwild','Wildkalb (AK0)') => 0
+get_applicable_limit('Damwild','','Wildkalb (AK0)') => 0
+get_applicable_limits('Damwild','','Wildkalb (AK0)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Damwild','Ost','Wildkalb (AK0)') => 0
+get_applicable_limits('Damwild','Ost','Wildkalb (AK0)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Damwild','West','Wildkalb (AK0)') => 0
+get_applicable_limits('Damwild','West','Wildkalb (AK0)') => {"allow_exceeding":false,"limit":0}
+get_hegegemeinschaft_limit('Damwild','Schmaltier (AK 1)') => 0
+get_applicable_limit('Damwild','','Schmaltier (AK 1)') => 0
+get_applicable_limits('Damwild','','Schmaltier (AK 1)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Damwild','Ost','Schmaltier (AK 1)') => 0
+get_applicable_limits('Damwild','Ost','Schmaltier (AK 1)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Damwild','West','Schmaltier (AK 1)') => 0
+get_applicable_limits('Damwild','West','Schmaltier (AK 1)') => {"allow_exceeding":false,"limit":0}
+get_hegegemeinschaft_limit('Damwild','Alttier (AK 2)') => 0
+get_applicable_limit('Damwild','','Alttier (AK 2)') => 0
+get_applicable_limits('Damwild','','Alttier (AK 2)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Damwild','Ost','Alttier (AK 2)') => 0
+get_applicable_limits('Damwild','Ost','Alttier (AK 2)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Damwild','West','Alttier (AK 2)') => 0
+get_applicable_limits('Damwild','West','Alttier (AK 2)') => {"allow_exceeding":false,"limit":0}
+get_hegegemeinschaft_limit('Damwild','Schmalspießer (AK1)') => 0
+get_applicable_limit('Damwild','','Schmalspießer (AK1)') => 0
+get_applicable_limits('Damwild','','Schmalspießer (AK1)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Damwild','Ost','Schmalspießer (AK1)') => 0
+get_applicable_limits('Damwild','Ost','Schmalspießer (AK1)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Damwild','West','Schmalspießer (AK1)') => 0
+get_applicable_limits('Damwild','West','Schmalspießer (AK1)') => {"allow_exceeding":false,"limit":0}
+get_hegegemeinschaft_limit('Damwild','Schaufler (AK 2)') => 0
+get_applicable_limit('Damwild','','Schaufler (AK 2)') => 0
+get_applicable_limits('Damwild','','Schaufler (AK 2)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Damwild','Ost','Schaufler (AK 2)') => 0
+get_applicable_limits('Damwild','Ost','Schaufler (AK 2)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Damwild','West','Schaufler (AK 2)') => 0
+get_applicable_limits('Damwild','West','Schaufler (AK 2)') => {"allow_exceeding":false,"limit":0}
+get_hegegemeinschaft_limit('Damwild','Hirschkalb (AK 0)') => 0
+get_applicable_limit('Damwild','','Hirschkalb (AK 0)') => 0
+get_applicable_limits('Damwild','','Hirschkalb (AK 0)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Damwild','Ost','Hirschkalb (AK 0)') => 0
+get_applicable_limits('Damwild','Ost','Hirschkalb (AK 0)') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Damwild','West','Hirschkalb (AK 0)') => 0
+get_applicable_limits('Damwild','West','Hirschkalb (AK 0)') => {"allow_exceeding":false,"limit":0}
+get_wildart_limit_mode('Rehwild Süd') => "meldegruppen_specific"
+get_meldegruppen_limits('Rehwild Süd') => []
+get_meldegruppen_allow_exceeding('Rehwild Süd') => []
+get_meldegruppen_limits('Rehwild Süd','Höhenzug') => []
+meldegruppe_has_custom_limits('Rehwild Süd','Höhenzug') => false
+get_meldegruppen_limits('Rehwild Süd','Talgrund') => []
+meldegruppe_has_custom_limits('Rehwild Süd','Talgrund') => false
+get_hegegemeinschaft_limit('Rehwild Süd','Rehkitz') => 0
+get_applicable_limit('Rehwild Süd','','Rehkitz') => 6
+get_applicable_limits('Rehwild Süd','','Rehkitz') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rehwild Süd','Höhenzug','Rehkitz') => 6
+get_applicable_limits('Rehwild Süd','Höhenzug','Rehkitz') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rehwild Süd','Talgrund','Rehkitz') => 6
+get_applicable_limits('Rehwild Süd','Talgrund','Rehkitz') => {"allow_exceeding":false,"limit":0}
+get_hegegemeinschaft_limit('Rehwild Süd','Schmalreh') => 0
+get_applicable_limit('Rehwild Süd','','Schmalreh') => 4
+get_applicable_limits('Rehwild Süd','','Schmalreh') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rehwild Süd','Höhenzug','Schmalreh') => 4
+get_applicable_limits('Rehwild Süd','Höhenzug','Schmalreh') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rehwild Süd','Talgrund','Schmalreh') => 4
+get_applicable_limits('Rehwild Süd','Talgrund','Schmalreh') => {"allow_exceeding":false,"limit":0}
+get_hegegemeinschaft_limit('Rehwild Süd','Bock & Jährling') => 0
+get_applicable_limit('Rehwild Süd','','Bock & Jährling') => 5
+get_applicable_limits('Rehwild Süd','','Bock & Jährling') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rehwild Süd','Höhenzug','Bock & Jährling') => 5
+get_applicable_limits('Rehwild Süd','Höhenzug','Bock & Jährling') => {"allow_exceeding":false,"limit":0}
+get_applicable_limit('Rehwild Süd','Talgrund','Bock & Jährling') => 5
+get_applicable_limits('Rehwild Süd','Talgrund','Bock & Jährling') => {"allow_exceeding":false,"limit":0}
+== Zusammenfassung
+get_public_summary_data() => {"allow_exceeding":{"Alter Hirsch (AK 4)":false,"Alttier (AK 2)":false,"Bock & Jährling":false,"Hirschkalb (AK 0)":false,"Junger Hirsch (AK 2)":false,"Mittelalter Hirsch (AK 3)":false,"Rehkitz":false,"Schaufler (AK 2)":false,"Schmalreh":true,"Schmalspießer (AK1)":false,"Schmaltier (AK 1)":false,"Wildkalb (AK0)":false},"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Hirschkalb (AK 0)","Schmalspießer (AK1)","Junger Hirsch (AK 2)","Mittelalter Hirsch (AK 3)","Alter Hirsch (AK 4)","Schaufler (AK 2)","Rehkitz","Schmalreh","Bock & Jährling"],"counts":{"Alter Hirsch (AK 4)":0,"Alttier (AK 2)":0,"Bock & Jährling":0,"Hirschkalb (AK 0)":0,"Junger Hirsch (AK 2)":0,"Mittelalter Hirsch (AK 3)":0,"Rehkitz":0,"Schaufler (AK 2)":0,"Schmalreh":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0},"limits":{"Alter Hirsch (AK 4)":1,"Alttier (AK 2)":8,"Bock & Jährling":0,"Hirschkalb (AK 0)":5,"Junger Hirsch (AK 2)":2,"Mittelalter Hirsch (AK 3)":1,"Rehkitz":0,"Schaufler (AK 2)":1,"Schmalreh":0,"Schmalspießer (AK1)":6,"Schmaltier (AK 1)":10,"Wildkalb (AK0)":12}}
+get_public_summary_data('Rotwild') => {"allow_exceeding":{"Alter Hirsch (AK 4)":false,"Alttier (AK 2)":false,"Hirschkalb (AK 0)":false,"Junger Hirsch (AK 2)":false,"Mittelalter Hirsch (AK 3)":false,"Schmalspießer (AK1)":false,"Schmaltier (AK 1)":false,"Wildkalb (AK0)":false},"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Hirschkalb (AK 0)","Schmalspießer (AK1)","Junger Hirsch (AK 2)","Mittelalter Hirsch (AK 3)","Alter Hirsch (AK 4)"],"counts":[],"limits":{"Alter Hirsch (AK 4)":1,"Alttier (AK 2)":5,"Hirschkalb (AK 0)":5,"Junger Hirsch (AK 2)":2,"Mittelalter Hirsch (AK 3)":1,"Schmalspießer (AK1)":4,"Schmaltier (AK 1)":6,"Wildkalb (AK0)":6}}
+get_public_summary_data('Rotwild','Nord') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Hirschkalb (AK 0)","Schmalspießer (AK1)","Junger Hirsch (AK 2)","Mittelalter Hirsch (AK 3)","Alter Hirsch (AK 4)"],"counts":[],"limits":{"Alter Hirsch (AK 4)":0,"Alttier (AK 2)":2,"Hirschkalb (AK 0)":3,"Junger Hirsch (AK 2)":1,"Mittelalter Hirsch (AK 3)":1,"Schmalspießer (AK1)":2,"Schmaltier (AK 1)":4,"Wildkalb (AK0)":3}}
+get_public_summary_data('Rotwild','Süd') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Hirschkalb (AK 0)","Schmalspießer (AK1)","Junger Hirsch (AK 2)","Mittelalter Hirsch (AK 3)","Alter Hirsch (AK 4)"],"counts":[],"limits":{"Alter Hirsch (AK 4)":1,"Alttier (AK 2)":3,"Hirschkalb (AK 0)":2,"Junger Hirsch (AK 2)":1,"Mittelalter Hirsch (AK 3)":0,"Schmalspießer (AK1)":1,"Schmaltier (AK 1)":2,"Wildkalb (AK0)":2}}
+get_public_summary_data('Rotwild','Nord (alt)') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Hirschkalb (AK 0)","Schmalspießer (AK1)","Junger Hirsch (AK 2)","Mittelalter Hirsch (AK 3)","Alter Hirsch (AK 4)"],"counts":[],"limits":{"Alter Hirsch (AK 4)":0,"Alttier (AK 2)":0,"Hirschkalb (AK 0)":0,"Junger Hirsch (AK 2)":0,"Mittelalter Hirsch (AK 3)":0,"Schmalspießer (AK1)":1,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":1}}
+get_public_summary_data('Rotwild','Eichenhain') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Hirschkalb (AK 0)","Schmalspießer (AK1)","Junger Hirsch (AK 2)","Mittelalter Hirsch (AK 3)","Alter Hirsch (AK 4)"],"counts":[],"limits":{"Alter Hirsch (AK 4)":0,"Alttier (AK 2)":0,"Hirschkalb (AK 0)":0,"Junger Hirsch (AK 2)":0,"Mittelalter Hirsch (AK 3)":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0}}
+get_public_summary_data('Rotwild','Bärental') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Hirschkalb (AK 0)","Schmalspießer (AK1)","Junger Hirsch (AK 2)","Mittelalter Hirsch (AK 3)","Alter Hirsch (AK 4)"],"counts":[],"limits":{"Alter Hirsch (AK 4)":0,"Alttier (AK 2)":0,"Hirschkalb (AK 0)":0,"Junger Hirsch (AK 2)":0,"Mittelalter Hirsch (AK 3)":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0}}
+get_public_summary_data('Rotwild','Alte Mühle') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Hirschkalb (AK 0)","Schmalspießer (AK1)","Junger Hirsch (AK 2)","Mittelalter Hirsch (AK 3)","Alter Hirsch (AK 4)"],"counts":[],"limits":{"Alter Hirsch (AK 4)":0,"Alttier (AK 2)":0,"Hirschkalb (AK 0)":0,"Junger Hirsch (AK 2)":0,"Mittelalter Hirsch (AK 3)":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0}}
+get_public_summary_data('Rotwild','Hirschgrund') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Hirschkalb (AK 0)","Schmalspießer (AK1)","Junger Hirsch (AK 2)","Mittelalter Hirsch (AK 3)","Alter Hirsch (AK 4)"],"counts":[],"limits":{"Alter Hirsch (AK 4)":0,"Alttier (AK 2)":0,"Hirschkalb (AK 0)":0,"Junger Hirsch (AK 2)":0,"Mittelalter Hirsch (AK 3)":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0}}
+get_public_summary_data('Rotwild','Jagdbezirk 1') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Hirschkalb (AK 0)","Schmalspießer (AK1)","Junger Hirsch (AK 2)","Mittelalter Hirsch (AK 3)","Alter Hirsch (AK 4)"],"counts":[],"limits":{"Alter Hirsch (AK 4)":0,"Alttier (AK 2)":0,"Hirschkalb (AK 0)":0,"Junger Hirsch (AK 2)":0,"Mittelalter Hirsch (AK 3)":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0}}
+get_public_summary_data('Rotwild','Jagdbezirk 2') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Hirschkalb (AK 0)","Schmalspießer (AK1)","Junger Hirsch (AK 2)","Mittelalter Hirsch (AK 3)","Alter Hirsch (AK 4)"],"counts":[],"limits":{"Alter Hirsch (AK 4)":0,"Alttier (AK 2)":0,"Hirschkalb (AK 0)":0,"Junger Hirsch (AK 2)":0,"Mittelalter Hirsch (AK 3)":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0}}
+get_public_summary_data('Damwild') => {"allow_exceeding":{"Alttier (AK 2)":false,"Schaufler (AK 2)":false,"Schmalspießer (AK1)":false,"Schmaltier (AK 1)":false,"Wildkalb (AK0)":false},"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Schmalspießer (AK1)","Schaufler (AK 2)"],"counts":[],"limits":{"Alttier (AK 2)":3,"Schaufler (AK 2)":1,"Schmalspießer (AK1)":2,"Schmaltier (AK 1)":4,"Wildkalb (AK0)":6}}
+get_public_summary_data('Damwild','Ost') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Schmalspießer (AK1)","Schaufler (AK 2)"],"counts":[],"limits":{"Alttier (AK 2)":0,"Schaufler (AK 2)":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0}}
+get_public_summary_data('Damwild','West') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Schmalspießer (AK1)","Schaufler (AK 2)"],"counts":[],"limits":{"Alttier (AK 2)":0,"Schaufler (AK 2)":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0}}
+get_public_summary_data('Damwild','Eichenhain') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Schmalspießer (AK1)","Schaufler (AK 2)"],"counts":[],"limits":{"Alttier (AK 2)":0,"Schaufler (AK 2)":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0}}
+get_public_summary_data('Damwild','Bärental') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Schmalspießer (AK1)","Schaufler (AK 2)"],"counts":[],"limits":{"Alttier (AK 2)":0,"Schaufler (AK 2)":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0}}
+get_public_summary_data('Damwild','Alte Mühle') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Schmalspießer (AK1)","Schaufler (AK 2)"],"counts":[],"limits":{"Alttier (AK 2)":0,"Schaufler (AK 2)":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0}}
+get_public_summary_data('Damwild','Hirschgrund') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Schmalspießer (AK1)","Schaufler (AK 2)"],"counts":[],"limits":{"Alttier (AK 2)":0,"Schaufler (AK 2)":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0}}
+get_public_summary_data('Damwild','Jagdbezirk 1') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Schmalspießer (AK1)","Schaufler (AK 2)"],"counts":[],"limits":{"Alttier (AK 2)":0,"Schaufler (AK 2)":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0}}
+get_public_summary_data('Damwild','Jagdbezirk 2') => {"allow_exceeding":[],"categories":["Wildkalb (AK0)","Schmaltier (AK 1)","Alttier (AK 2)","Schmalspießer (AK1)","Schaufler (AK 2)"],"counts":[],"limits":{"Alttier (AK 2)":0,"Schaufler (AK 2)":0,"Schmalspießer (AK1)":0,"Schmaltier (AK 1)":0,"Wildkalb (AK0)":0}}
+get_public_summary_data('Rehwild Süd') => {"allow_exceeding":{"Bock & Jährling":false,"Rehkitz":false,"Schmalreh":true},"categories":["Rehkitz","Schmalreh","Bock & Jährling"],"counts":[],"limits":{"Bock & Jährling":0,"Rehkitz":0,"Schmalreh":0}}
+get_public_summary_data('Rehwild Süd','Höhenzug') => {"allow_exceeding":{"Bock & Jährling":false,"Rehkitz":false,"Schmalreh":true},"categories":["Rehkitz","Schmalreh","Bock & Jährling"],"counts":[],"limits":{"Bock & Jährling":0,"Rehkitz":0,"Schmalreh":0}}
+get_public_summary_data('Rehwild Süd','Talgrund') => {"allow_exceeding":{"Bock & Jährling":false,"Rehkitz":false,"Schmalreh":true},"categories":["Rehkitz","Schmalreh","Bock & Jährling"],"counts":[],"limits":{"Bock & Jährling":0,"Rehkitz":0,"Schmalreh":0}}
+get_public_summary_data('Rehwild Süd','Eichenhain') => {"allow_exceeding":{"Bock & Jährling":false,"Rehkitz":false,"Schmalreh":true},"categories":["Rehkitz","Schmalreh","Bock & Jährling"],"counts":[],"limits":{"Bock & Jährling":0,"Rehkitz":0,"Schmalreh":0}}
+get_public_summary_data('Rehwild Süd','Bärental') => {"allow_exceeding":{"Bock & Jährling":false,"Rehkitz":false,"Schmalreh":true},"categories":["Rehkitz","Schmalreh","Bock & Jährling"],"counts":[],"limits":{"Bock & Jährling":0,"Rehkitz":0,"Schmalreh":0}}
+get_public_summary_data('Rehwild Süd','Alte Mühle') => {"allow_exceeding":{"Bock & Jährling":false,"Rehkitz":false,"Schmalreh":true},"categories":["Rehkitz","Schmalreh","Bock & Jährling"],"counts":[],"limits":{"Bock & Jährling":0,"Rehkitz":0,"Schmalreh":0}}
+get_public_summary_data('Rehwild Süd','Hirschgrund') => {"allow_exceeding":{"Bock & Jährling":false,"Rehkitz":false,"Schmalreh":true},"categories":["Rehkitz","Schmalreh","Bock & Jährling"],"counts":[],"limits":{"Bock & Jährling":0,"Rehkitz":0,"Schmalreh":0}}
+get_public_summary_data('Rehwild Süd','Jagdbezirk 1') => {"allow_exceeding":{"Bock & Jährling":false,"Rehkitz":false,"Schmalreh":true},"categories":["Rehkitz","Schmalreh","Bock & Jährling"],"counts":[],"limits":{"Bock & Jährling":0,"Rehkitz":0,"Schmalreh":0}}
+get_public_summary_data('Rehwild Süd','Jagdbezirk 2') => {"allow_exceeding":{"Bock & Jährling":false,"Rehkitz":false,"Schmalreh":true},"categories":["Rehkitz","Schmalreh","Bock & Jährling"],"counts":[],"limits":{"Bock & Jährling":0,"Rehkitz":0,"Schmalreh":0}}
+== Berechtigungen
+-- admin (1)
+is_vorstand => true
+get_user_wildarten => []
+get_user_assignments => []
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+can_access_shortcode('abschuss_form') => true
+can_access_shortcode('abschuss_table') => true
+-- obmann_rot (2)
+is_vorstand => false
+get_user_wildarten => ["Rotwild"]
+get_user_assignments => {"Rotwild":"Nord"}
+get_user_meldegruppe('Rotwild') => "Nord"
+is_obmann_for_wildart('Rotwild') => true
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+can_access_shortcode('abschuss_form') => true
+can_access_shortcode('abschuss_table') => true
+-- obmann_dam (3)
+is_vorstand => false
+get_user_wildarten => []
+get_user_assignments => []
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+can_access_shortcode('abschuss_form') => false
+can_access_shortcode('abschuss_table') => false
+-- obmann_sued (4)
+is_vorstand => false
+get_user_wildarten => []
+get_user_assignments => []
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+can_access_shortcode('abschuss_form') => false
+can_access_shortcode('abschuss_table') => false
+-- obmann_reh (5)
+is_vorstand => false
+get_user_wildarten => ["Rehwild Süd"]
+get_user_assignments => {"Rehwild Süd":"Höhenzug"}
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+get_user_meldegruppe('Rehwild Süd') => "Höhenzug"
+is_obmann_for_wildart('Rehwild Süd') => true
+can_access_shortcode('abschuss_form') => true
+can_access_shortcode('abschuss_table') => true
+-- obmann_alt (6)
+is_vorstand => false
+get_user_wildarten => []
+get_user_assignments => []
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+can_access_shortcode('abschuss_form') => false
+can_access_shortcode('abschuss_table') => false
+-- besucher (7)
+is_vorstand => false
+get_user_wildarten => []
+get_user_assignments => []
+get_user_meldegruppe('Rotwild') => ""
+is_obmann_for_wildart('Rotwild') => false
+get_user_meldegruppe('Damwild') => ""
+is_obmann_for_wildart('Damwild') => false
+get_user_meldegruppe('Rehwild Süd') => ""
+is_obmann_for_wildart('Rehwild Süd') => false
+can_access_shortcode('abschuss_form') => false
+can_access_shortcode('abschuss_table') => false
+-- anonym (0)
+is_vorstand => false
+get_user_wildarten => []
+get_user_assignments => []
+get_user_meldegruppe('Rotwild') => false
+is_obmann_for_wildart('Rotwild') => false
+get_user_meldegruppe('Damwild') => false
+is_obmann_for_wildart('Damwild') => false
+get_user_meldegruppe('Rehwild Süd') => false
+is_obmann_for_wildart('Rehwild Süd') => false
+can_access_shortcode('abschuss_form') => false
+can_access_shortcode('abschuss_table') => false
+-- get_users_by_meldegruppe (als admin)
+get_users_by_meldegruppe('Rotwild','Nord') => ["2"]
+get_users_by_meldegruppe('Rotwild','Süd') => []
+get_users_by_meldegruppe('Rotwild','Nord (alt)') => []
+get_users_by_meldegruppe('Damwild','Ost') => ["3"]
+get_users_by_meldegruppe('Damwild','West') => []
+get_users_by_meldegruppe('Rehwild Süd','Höhenzug') => ["5"]
+get_users_by_meldegruppe('Rehwild Süd','Talgrund') => []

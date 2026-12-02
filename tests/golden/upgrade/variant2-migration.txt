@@ -1,0 +1,4 @@
+migrate_to(1) => {"success":true,"final_version":1,"log":["✅ Migration 1: create new schema - SUCCESS"]}
+migrate_to(2) => {"success":true,"final_version":2,"log":["✅ Migration 2: migrate existing data - SUCCESS"]}
+migrate_to(3) => {"success":true,"final_version":3,"log":["✅ Migration 3: create jagdbezirk meldegruppen junction - SUCCESS"]}
+migrate_to(4) => {"success":true,"final_version":4,"log":["✅ Migration 4: sync obmann assignments - SUCCESS"]}
