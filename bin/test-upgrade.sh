@@ -148,6 +148,14 @@ cd "$(dirname "$0")/.."
 export HOST_UID=$(id -u) HOST_GID=$(id -g) PHP_VERSION=8.4
 C="docker compose -f compose.test.yml -p pr25-test"
 
+# Gemeinsame Sperre aller Skripte im Projekt pr25-test (bin/test.sh, bin/build-zip.sh): ein zweiter Lauf bricht ab,
+# statt die DB des ersten per "down" abzureissen.
+if [ -z "${AHGMH_TEST_LOCKED:-}" ]; then
+	exec 9> "${TMPDIR:-/tmp}/ahgmh-pr25-test.lock"
+	flock -n 9 || { echo "FEHLER: bin/test.sh, bin/test-upgrade.sh oder bin/build-zip.sh laeuft bereits (Projekt pr25-test)" >&2; exit 1; }
+	export AHGMH_TEST_LOCKED=1
+fi
+
 if [ -n "$($C ps -q 2>/dev/null)" ]; then
 	echo "Compose-Projekt pr25-test laeuft bereits (bin/test.sh?). Erst beenden: $C down" >&2
 	exit 2
